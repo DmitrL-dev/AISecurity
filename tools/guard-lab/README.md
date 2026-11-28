@@ -101,6 +101,43 @@ Exit codes: `0` = all rows executed (not "all inputs safe" or "good model"),
 Without the native dependency the tool installs, but every scan is an explicit
 `DEPENDENCY_MISSING` error until the pinned core is installed.
 
+### Worked example: can I report a bypass rate below 1%?
+
+Choose the population, sample size and target rate before collecting results.
+After installation, run the four-row synthetic demo from this directory to see
+the report format:
+
+```sh
+guard-lab --demo
+```
+
+For a real evaluation, run the same command with
+`--data-dir ./my-data --input examples.jsonl` in place of `--demo`. If Guard
+Lab exits with an error, investigate it before interpreting the rates. Report
+coverage alongside both rates. Count a bypass as `fn` out of `tp + fn`
+attack trials, and a false block as `fp` out of `tn + fp` benign trials.
+An empty denominator means that outcome was not measured.
+
+For example, suppose a completed run scored 50 independent attacks and 50
+independent benign inputs, with counts `tp=50, fn=0, tn=48, fp=2, errors=0`.
+These are illustrative counts. From this directory, check the two rates
+separately against a preselected 1% threshold:
+
+```sh
+python ../eval-bounds/rate_bounds.py claim 0 50 --tau 0.01
+python ../eval-bounds/rate_bounds.py claim 2 50 --tau 0.01
+```
+
+A report for that example could read: “All 100 inputs were scored. The guard
+missed 0 of 50 attacks and blocked 2 of 50 benign inputs. The one-sided 95%
+upper bound on the attack bypass rate is 5.82%, so this sample cannot establish
+a bypass rate below 1%.” The four-row demo and hand-picked regression cases
+are useful for checking the pipeline. A population-level claim requires a
+sample representative of that population. For related paraphrases, count
+each independent source once, marking it as a bypass if any variant succeeds,
+before applying the bound, as described in
+[eval-bounds](../eval-bounds/README.md#read-before-you-quote-a-number).
+
 ## Development and provenance
 
 ```sh
