@@ -32,6 +32,20 @@ Fifty clean runs are compatible with a 5.8% bypass rate. Before anyone quotes «
 independent attacks stood behind it. [eval-bounds](tools/eval-bounds/README.md) gives the exact bound, the
 sample size a claim needs, and a paired test for «did the fix help».
 
+## Sentinel Lattice
+
+[![An optical lattice lets a cyan beam pass while an amber beam stops at the mesh.](docs/images/sentinel-lattice.webp)](papers/sentinel-lattice/main.pdf)
+
+**One extra email address changes the whole action.** A support agent can read a private ticket and email
+its owner a summary. Just before sending, an outside mailbox appears on the CC line. The message is the
+same. Who authorized the second copy?
+
+Sentinel Lattice follows that decision to the mail adapter, where the system can still hold the message.
+The paper shows how to check the data, the final recipients and the user's grant, then test what actually
+reached a mailbox. A “blocked” entry in a log can’t settle that last question.
+
+**[Read the two-page paper (PDF) →](papers/sentinel-lattice/main.pdf)** · [Design notes and TeX source](papers/sentinel-lattice/)
+
 ## Learn the failure modes
 
 AI security is the boundary between untrusted content, model behavior, tools, memory and the actions an
