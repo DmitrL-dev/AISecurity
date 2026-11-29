@@ -1,6 +1,8 @@
 # Sentinel Lattice
 
-**Maintainer's note, November 2026.** The [original paper](main.pdf) describes an early research design. Its [architecture table](sections/architecture.tex) distinguishes the implemented pattern scanner from layers that were still proposals. The [evaluation](sections/evaluation.tex) reports a simulation of the proposed stack. The often-quoted 98.5% figure applies to that simulation. We have no measured production detection rate or universal ceiling to report from this experiment.
+**November 2026 revision.** Read [Sentinel Lattice: Information Flow at the Action Boundary](main.pdf) or its [TeX source](main.tex). The paper follows one support-ticket example from a proposed disclosure through authorization to an observable delivery outcome. The [evaluation section](sections/evaluation.tex) gives paired test cases for a delivery adapter.
+
+The [original paper and source](https://github.com/DmitrL-dev/AISecurity/tree/df722a791d7d7671d01ed04ed2f52b1897423c29/papers/sentinel-lattice) remain available at their historical revision. Its 98.5% figure refers to a simulation of the proposed cascade. It is not a production detection rate.
 
 ## How the design evolved
 
