@@ -32,3 +32,12 @@ Prompt brief: recompose the glass-boundary identity into a roughly 1.91:1 social
 card; large off-white AISecurity wordmark on the left, the same two-line mint
 headline and “LEARN / INSPECT / EVALUATE”; three glass planes and mint/amber light
 on the right; safe text margins, no extra badges, metrics or interface mockup.
+
+## Sentinel Lattice paper illustration
+
+`sentinel-lattice.webp` is conceptual artwork for the README annotation. OpenAI's
+built-in image generator produced the original on 2026-11-28. The brief called
+for a tabletop optical experiment with a cyan beam passing through a titanium
+lattice and an amber beam stopping at its surface, on a midnight-blue background.
+The WebP preserves the composition. The accompanying Markdown describes the
+actual mail-delivery example and links to the paper.
