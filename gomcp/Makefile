@@ -3,9 +3,9 @@
 VERSION ?= $(shell grep 'Version.*=' internal/application/tools/system_service.go | head -1 | cut -d'"' -f2)
 BINARY = gomcp
 SOC_BINARY = syntrex-soc
-LDFLAGS = -ldflags "-X github.com/sentinel-community/gomcp/internal/application/tools.Version=$(VERSION) \
-	-X github.com/sentinel-community/gomcp/internal/application/tools.GitCommit=$(shell git rev-parse --short HEAD 2>/dev/null || echo unknown) \
-	-X github.com/sentinel-community/gomcp/internal/application/tools.BuildDate=$(shell date -u +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || echo unknown)"
+LDFLAGS = -ldflags "-X github.com/syntrex/gomcp/internal/application/tools.Version=$(VERSION) \
+	-X github.com/syntrex/gomcp/internal/application/tools.GitCommit=$(shell git rev-parse --short HEAD 2>/dev/null || echo unknown) \
+	-X github.com/syntrex/gomcp/internal/application/tools.BuildDate=$(shell date -u +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || echo unknown)"
 
 # --- Build ---
 

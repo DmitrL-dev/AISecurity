@@ -18,6 +18,7 @@ Protecting a live application? **[Spectorn](https://spectorn.ai/)** is the maint
 | Understand prompt injection, RAG, agent and memory attacks | [Academy in English](docs/academy/en/index.md) · [Академия на русском](docs/academy/ru/index.md) | A browser |
 | Decide whether an agent may act on content it retrieved | [60-second decision room](https://dmitrl-dev.github.io/AISecurity/agent-action-room.html) | One minute |
 | Find dangerous skills already installed in your coding agent | [skill-check](tools/skill-check/README.md) | Node 20, no dependencies |
+| Give your coding agent a memory that outlives the session | [gomcp-memory](gomcp/cmd/gomcp-memory/README.md) | One program, macOS, Linux or Windows |
 | Know whether the hook guarding your agent works | [Hook Lab](tools/hook-lab/README.md) | One command, Python only |
 | Know whether «none of 50 attacks got through» proves anything | [eval-bounds](tools/eval-bounds/README.md) | One command, Python only |
 | Measure a guard on your own labelled prompts | [Guard Lab](tools/guard-lab/README.md#install-linux-x86-64--python-311) | Linux x86-64, Python 3.11 |
@@ -51,6 +52,13 @@ a single command from its cases.
 ```bash
 python3 tools/hook-lab/hook_lab.py --demo
 ```
+
+## New: a memory for your coding agent
+
+A new session does not know why the main branch is frozen or that you asked for short answers.
+[gomcp-memory](gomcp/cmd/gomcp-memory/README.md) keeps such notes in one file on your computer and shares them
+between Claude Code, Codex and other MCP clients. It refuses recognisable passwords and keys, and text the agent
+read somewhere can't become a rule for every session. [На русском](gomcp/cmd/gomcp-memory/README.ru.md)
 
 ## Sentinel Lattice
 
@@ -114,6 +122,7 @@ It is where we teach the problem and publish the tools to check anyone's claims 
 | [Academy](docs/academy/en/index.md), English and Russian | Maintained |
 | [skill-check](tools/skill-check/README.md) and its plugin for Claude Code and Codex | New, maintained, tested in CI |
 | [Hook Lab](tools/hook-lab/README.md) | New, maintained, tested in CI |
+| [gomcp-memory](gomcp/cmd/gomcp-memory/README.md), memory for coding agents | New, maintained, tested in CI |
 | [eval-bounds](tools/eval-bounds/README.md) | Maintained, tested in CI |
 | [Guard Lab](tools/guard-lab/README.md) | Maintained |
 | [Public core 2.0.1](sentinel-core/) | Frozen legacy snapshot; 48 authored regression cases, not a detection benchmark |

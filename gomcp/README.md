@@ -4,6 +4,17 @@ High-performance Go-native MCP server for the RLM Toolkit. Replaces the Python F
 
 This is the full source of GoMCP as it runs inside [Spectorn](https://spectorn.ai) as of 2026-11-16: the memory server and its tools, plus the SOC, sensor and runtime-guard components that grew around it. It replaces the incomplete snapshot that lived in this directory before. The Go module path is still `github.com/syntrex/gomcp`, so build it from this directory (`make build` or `go build ./cmd/gomcp`) rather than with `go install`. Go 1.26 or newer is required (see `go.mod`). Licensed under Apache-2.0 like the rest of this repository.
 
+> **Just want memory for Claude Code or Codex?** Take [gomcp-memory](cmd/gomcp-memory/README.md): five tools, one
+> file, ready programs for macOS, Linux and Windows. The server described below is the full one, for people who
+> study or extend it.
+
+> [!WARNING]
+> Started without `-managed-memory`, the full server has a kill switch. It creates `.sentinel_key` in the folder it
+> was started from. If that file disappears for three seconds, for example after `git clean`, the server overwrites
+> the headers of the fact database and the cache with random bytes and exits, and the memory may be lost. Keep a
+> copy of the data folder, or start it with `-managed-memory`, which turns off the kill switch together with the
+> genome, heartbeat and peer sync.
+
 ## Features
 
 - **Hierarchical Persistent Memory** — 4-level fact hierarchy (L0 Project → L1 Domain → L2 Module → L3 Snippet)
@@ -51,10 +62,13 @@ Add to `~/.config/opencode/opencode.json`:
 | `-rlm-dir` | `.rlm` | Path to `.rlm` data directory |
 | `-cache-path` | `<rlm-dir>/cache.db` | Path to bbolt hot cache file |
 | `-session` | `default` | Session ID for auto-restore |
-| `-python` | `python` | Path to Python interpreter (for NLP bridge) |
-| `-bridge-script` | _(empty)_ | Path to Python bridge script (enables NLP tools) |
 | `-no-context` | `false` | Disable Proactive Context Engine |
 | `-no-boot-memory` | `false` | Exclude persisted L0 facts and session summaries from MCP initialize instructions. The Spectorn gateway always sets this and retrieves memory through bounded tools; standalone behavior is unchanged by default. |
+| `-managed-memory` | `false` | Memory only: no genome, heartbeat, kill switch, peer sync or context engine |
+| `-tenant-id`, `-project-id` | `local`, `default` | Which tenant and project the memory belongs to |
+| `-hosted` | `false` | Refuse to start without an explicit tenant and project |
+| `-http-port` | `0` | Port of the SOC API, 0 turns it off |
+| `-ui` | `false` | Terminal dashboard instead of the MCP server |
 
 ## Tools (40+ total)
 
@@ -112,61 +126,10 @@ Add to `~/.config/opencode/opencode.json`:
 | `version` | Server version, git commit, build date |
 | `dashboard` | Aggregate system dashboard with all metrics |
 
-### Python Bridge (11 tools, optional)
+### Removed Python bridge
 
-Requires `-bridge-script` flag. Delegates to a Python subprocess for NLP operations.
-Uses `all-MiniLM-L6-v2` (sentence-transformers) for embeddings (384 dimensions).
-
-| Tool | Description |
-|------|-------------|
-| `semantic_search` | Vector similarity search across facts |
-| `compute_embedding` | Compute embedding vector for text |
-| `reindex_embeddings` | Reindex all fact embeddings |
-| `consolidate_facts` | Consolidate duplicate/similar facts via NLP |
-| `enterprise_context` | Enterprise-level context summary |
-| `route_context` | Intent-based context routing |
-| `discover_deep` | Deep discovery of related facts and patterns |
-| `extract_from_conversation` | Extract facts from conversation text |
-| `index_embeddings` | Batch index embeddings for facts |
-| `build_communities` | Graph clustering of fact communities |
-| `check_python_bridge` | Check Python bridge availability |
-
-#### Setting Up the Python Bridge
-
-```bash
-# 1. Install Python dependencies
-pip install -r scripts/requirements-bridge.txt
-
-# 2. Run GoMCP with the bridge
-./gomcp -rlm-dir /path/to/.rlm -bridge-script scripts/rlm_bridge.py
-
-# 3. (Optional) Reindex embeddings for existing facts
-#    Call via MCP: reindex_embeddings tool with force=true
-```
-
-OpenCode config with bridge:
-
-```json
-{
-  "mcpServers": {
-    "gomcp": {
-      "type": "stdio",
-      "command": "C:/path/to/gomcp.exe",
-      "args": [
-        "-rlm-dir", "C:/project/.rlm",
-        "-bridge-script", "C:/path/to/gomcp/scripts/rlm_bridge.py"
-      ]
-    }
-  }
-}
-```
-
-**Protocol**: GoMCP spawns `python rlm_bridge.py` as a subprocess per call,
-sends `{"method": "...", "params": {...}}` on stdin, reads `{"result": ...}` from stdout.
-The bridge reads the same SQLite database as GoMCP (WAL mode, concurrent-safe).
-
-**Environment**: Set `RLM_DIR` to override the `.rlm` directory path for the bridge.
-If unset, the bridge walks up from its script location looking for `.rlm/`.
+The Python bridge was removed in v3.0. `semantic_search`, `compute_embedding` and `reindex_embeddings` now use the
+built-in FTS5 embedder; the other tools of the bridge are still listed and answer `deprecated`.
 
 ## MCP Resources
 
@@ -190,7 +153,7 @@ internal/
 ├── infrastructure/             External adapters
 │   ├── sqlite/                 SQLite repos (facts, sessions, causal, crystals, interaction log)
 │   ├── cache/                  BoltDB hot cache for L0 facts
-│   └── pybridge/               Python subprocess bridge (JSON-RPC)
+│   └── pybridge/               Leftover of the removed Python bridge
 ├── application/                Use cases
 │   ├── tools/                  Tool service layer (fact, session, causal, crystal, system)
 │   ├── resources/              MCP resource provider
@@ -296,7 +259,7 @@ Compatible with existing RLM Python databases (schema v2.0.0).
 
 ```bash
 # Prerequisites
-# Go 1.25+
+# Go 1.26+
 
 # Run all tests
 make test
@@ -332,8 +295,9 @@ make clean
 ### Build with Version Info
 
 ```bash
-go build -ldflags "-X tools.GitCommit=$(git rev-parse --short HEAD) \
-                    -X tools.BuildDate=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+pkg=github.com/syntrex/gomcp/internal/application/tools
+go build -ldflags "-X $pkg.GitCommit=$(git rev-parse --short HEAD) \
+                    -X $pkg.BuildDate=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
   -o gomcp ./cmd/gomcp/
 ```
 
