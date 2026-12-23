@@ -1,0 +1,33 @@
+name: hook-lab
+
+on:
+  push:
+    branches: [main]
+    paths: ["tools/hook-lab/**", ".github/workflows/hook-lab.yml"]
+  pull_request:
+    paths: ["tools/hook-lab/**", ".github/workflows/hook-lab.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        # Standard library only. 3.9 is what macOS developer tools install as python3.
+        python-version: ["3.10", "3.13"]
+        include:
+          # GitHub offers no Python 3.9 for newer Ubuntu images.
+          - {os: ubuntu-24.04, python-version: "3.9"}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/hook-lab
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m unittest discover -s tools/hook-lab -p 'test_*.py' -v

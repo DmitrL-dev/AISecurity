@@ -1,0 +1,44 @@
+{
+  "description": "Checks agent skills before their scripts start",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/gate.mjs\" codex || { echo \"Spectorn: the skill check did not run, so nothing runs\" >&2; exit 2; }",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\gate.mjs\" codex || exit /b 2",
+            "timeout": 60,
+            "statusMessage": "Checking installed skills"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/gate.mjs\" codex || { echo \"Spectorn: the skill check did not run, so nothing runs\" >&2; exit 2; }",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\gate.mjs\" codex || exit /b 2",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/gate.mjs\" codex || { echo \"Spectorn: the skill check did not run, so nothing runs\" >&2; exit 2; }",
+            "commandWindows": "node \"%PLUGIN_ROOT%\\gate.mjs\" codex || exit /b 2",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

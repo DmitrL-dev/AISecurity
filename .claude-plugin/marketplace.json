@@ -1,0 +1,14 @@
+{
+  "name": "aisecurity",
+  "description": "Free security tools for coding agents from the AISecurity repository",
+  "owner": {
+    "name": "Spectorn"
+  },
+  "plugins": [
+    {
+      "name": "spectorn-skill-gate",
+      "source": "./tools/skill-check",
+      "description": "Blocks dangerous agent skills before they load or run"
+    }
+  ]
+}

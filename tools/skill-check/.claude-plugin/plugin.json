@@ -1,0 +1,11 @@
+{
+  "name": "spectorn-skill-gate",
+  "version": "0.2.0",
+  "description": "Blocks dangerous agent skills before they load or run. Works on this computer and sends nothing out.",
+  "author": {
+    "name": "Spectorn"
+  },
+  "types": "./types/index.d.ts",
+  "homepage": "https://github.com/DmitrL-dev/AISecurity/tree/main/tools/skill-check",
+  "license": "Apache-2.0"
+}

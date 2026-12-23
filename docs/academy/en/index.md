@@ -15,6 +15,7 @@ then explore the exercises. You do not need to install anything to read the acad
 | [RAG and untrusted documents](beginner/09-rag-security.md) | What retrieval can bring into the context |
 | [Tool-using agents](intermediate/agentic/tool-using-agents.md) | Where model output becomes an action |
 | [Agent memory](intermediate/agentic/memory.md) | How stored context becomes an attack surface |
+| [Malicious skills](intermediate/agentic/malicious-skills.md) | How an installed skill gets your agent to run a stranger's code |
 
 ## Follow a track
 

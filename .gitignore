@@ -112,11 +112,13 @@ assets/
 _archive/
 demos/
 tools/
-# Only curated tools are public: the local evaluation package and the bounds calculator.
+# Only curated tools are public: the evaluation package, the bounds calculator and the two agent checks.
 !/tools/
 /tools/*
 !/tools/guard-lab/
 !/tools/eval-bounds/
+!/tools/skill-check/
+!/tools/hook-lab/
 strike-force/
 benchmarks/
 monitoring/
