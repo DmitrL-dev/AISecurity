@@ -28,7 +28,7 @@ Hands-on understanding of how attacks work.
 ### Agentic Security
 Securing AI agents, tools, and multi-agent systems.
 
-- [Architectures](agentic/react-pattern.md) · [Multi-Agent](agentic/multi-agent.md) · [Memory](agentic/memory.md) · [Trust Zones](agentic/trust-zones.md)
+- [Architectures](agentic/react-pattern.md) · [Multi-Agent](agentic/multi-agent.md) · [Memory](agentic/memory.md) · [Trust Zones](agentic/trust-zones.md) · [Malicious Skills](agentic/malicious-skills.md)
 - [MCP](agentic/mcp.md) · [A2A](agentic/a2a.md) · [OpenAI Functions](agentic/openai-functions.md) · [Authorization](agentic/authorization.md)
 
 ### Defense Strategies

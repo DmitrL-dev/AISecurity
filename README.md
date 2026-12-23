@@ -17,6 +17,8 @@ Protecting a live application? **[Spectorn](https://spectorn.ai/)** is the maint
 | --- | --- | --- |
 | Understand prompt injection, RAG, agent and memory attacks | [Academy in English](docs/academy/en/index.md) · [Академия на русском](docs/academy/ru/index.md) | A browser |
 | Decide whether an agent may act on content it retrieved | [60-second decision room](https://dmitrl-dev.github.io/AISecurity/agent-action-room.html) | One minute |
+| Find dangerous skills already installed in your coding agent | [skill-check](tools/skill-check/README.md) | Node 20, no dependencies |
+| Know whether the hook guarding your agent works | [Hook Lab](tools/hook-lab/README.md) | One command, Python only |
 | Know whether «none of 50 attacks got through» proves anything | [eval-bounds](tools/eval-bounds/README.md) | One command, Python only |
 | Measure a guard on your own labelled prompts | [Guard Lab](tools/guard-lab/README.md#install-linux-x86-64--python-311) | Linux x86-64, Python 3.11 |
 | Protect a live application | [Spectorn](https://spectorn.ai/) | The maintained product |
@@ -31,6 +33,24 @@ $ python3 tools/eval-bounds/rate_bounds.py claim 0 50 --tau 0.01
 Fifty clean runs are compatible with a 5.8% bypass rate. Before anyone quotes «blocks 99%», ask how many
 independent attacks stood behind it. [eval-bounds](tools/eval-bounds/README.md) gives the exact bound, the
 sample size a claim needs, and a paired test for «did the fix help».
+
+## New: check your coding agent
+
+**What is installed in it?** In December 2026 thousands of malicious skills reached the skills.sh listings, and
+the agent ran their script without asking. [skill-check](tools/skill-check/README.md) looks through the skills
+already on your computer, notices files that change later, and as a plugin keeps a dangerous skill from starting.
+
+```bash
+node tools/skill-check/skill-check.mjs
+```
+
+**Does its guard work?** A hook against `rm -rf` may miss `rm -r -f`, block a commit message that only mentions
+it, or let everything through when it crashes. [Hook Lab](tools/hook-lab/README.md) shows which, without running
+a single command from its cases.
+
+```bash
+python3 tools/hook-lab/hook_lab.py --demo
+```
 
 ## Sentinel Lattice
 
@@ -57,6 +77,7 @@ permissions, RAG, detection engineering and research, with exercises beside the 
 | Instructions hidden in data | [Prompt injection](docs/academy/en/beginner/01-prompt-injection.md) | [Prompt injection](docs/academy/ru/beginner/01-prompt-injection.md) |
 | Documents retrieved into context | [RAG security](docs/academy/en/beginner/09-rag-security.md) | [Безопасность RAG](docs/academy/ru/beginner/09-rag-security.md) |
 | Model output becoming an action | [Tool-using agents](docs/academy/en/intermediate/agentic/tool-using-agents.md) | [Агенты с инструментами](docs/academy/ru/intermediate/agentic/tool-using-agents.md) |
+| Skills installed from a catalogue | [Malicious skills](docs/academy/en/intermediate/agentic/malicious-skills.md) | [Вредоносные скиллы](docs/academy/ru/intermediate/agentic/malicious-skills.md) |
 | Context stored for future use | [Agent memory](docs/academy/en/intermediate/agentic/memory.md) | [Память агентов](docs/academy/ru/intermediate/agentic/memory.md) |
 
 [Hands-on labs](docs/academy/en/labs/index.md) · [Agent action evaluation checklist](docs/agent-action-evaluation.md)
@@ -91,7 +112,9 @@ It is where we teach the problem and publish the tools to check anyone's claims 
 | Part | Status |
 | --- | --- |
 | [Academy](docs/academy/en/index.md), English and Russian | Maintained |
-| [eval-bounds](tools/eval-bounds/README.md) | New, maintained, tested in CI |
+| [skill-check](tools/skill-check/README.md) and its plugin for Claude Code and Codex | New, maintained, tested in CI |
+| [Hook Lab](tools/hook-lab/README.md) | New, maintained, tested in CI |
+| [eval-bounds](tools/eval-bounds/README.md) | Maintained, tested in CI |
 | [Guard Lab](tools/guard-lab/README.md) | Maintained |
 | [Public core 2.0.1](sentinel-core/) | Frozen legacy snapshot; 48 authored regression cases, not a detection benchmark |
 | Engine catalogue, research notes, older articles | Historical; earlier figures are not current performance claims |

@@ -28,7 +28,7 @@
 ### Безопасность агентов
 Защита AI-агентов, инструментов и мульти-агентных систем.
 
-- [Архитектуры](agentic/react-pattern.md) · [Мульти-агент](agentic/multi-agent.md) · [Память](agentic/memory.md) · [Зоны доверия](agentic/trust-zones.md)
+- [Архитектуры](agentic/react-pattern.md) · [Мульти-агент](agentic/multi-agent.md) · [Память](agentic/memory.md) · [Зоны доверия](agentic/trust-zones.md) · [Вредоносные скиллы](agentic/malicious-skills.md)
 - [MCP](agentic/mcp.md) · [A2A](agentic/a2a.md) · [Авторизация](agentic/authorization.md)
 
 ### Стратегии защиты
