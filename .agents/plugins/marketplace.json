@@ -1,0 +1,20 @@
+{
+  "name": "aisecurity",
+  "interface": {
+    "displayName": "AISecurity"
+  },
+  "plugins": [
+    {
+      "name": "spectorn-skill-gate",
+      "source": {
+        "source": "local",
+        "path": "./tools/skill-check"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Security"
+    }
+  ]
+}

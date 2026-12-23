@@ -1,0 +1,105 @@
+# skill-check: what did you install into your coding agent?
+
+[Русская версия](README.ru.md)
+
+A skill is a folder of instructions and scripts your agent will follow. In December 2026 a campaign put
+thousands of malicious ones into the skills.sh listings: the skill told the agent to run a bundled script, and
+the user was never asked ([The Hacker News](https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html)).
+In one repository the skills were clean when it appeared and malicious twelve minutes later
+([SafeDep](https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer)).
+
+This tool looks at the skills already on your computer and can stand in front of them while the agent works.
+Node 20 or newer, no dependencies. Skill files are read as data and never run.
+
+## Check what you have
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/DmitrL-dev/AISecurity.git
+cd AISecurity
+git sparse-checkout set tools/skill-check
+node tools/skill-check/skill-check.mjs
+```
+
+It finds skills of Claude Code, Codex, Cursor and other agents in your home folder and the current project.
+
+| Command | What it does |
+| --- | --- |
+| `node skill-check.mjs` | Check everything installed |
+| `node skill-check.mjs check ./folder` | Check a folder before installing it |
+| `node skill-check.mjs save` | Remember fingerprints, so a later change is noticed |
+| `node skill-check.mjs --all` | Also list the skills where nothing was found |
+| `node skill-check.mjs status` | What the plugin checked and refused |
+
+Exit code: `0` nothing found and nothing changed, `1` a dangerous or changed skill, `2` something could not be
+checked. After `save`, `1` means some skills were left out.
+
+## Let it stand guard
+
+**Claude Code** 2.1.332 or newer:
+
+```bash
+claude plugin marketplace add DmitrL-dev/AISecurity --sparse .claude-plugin tools/skill-check
+claude plugin install spectorn-skill-gate@aisecurity
+```
+
+| When | What happens |
+| --- | --- |
+| A session starts | All skills are checked, one line reports the result |
+| You or the agent load a dangerous skill | It does not load |
+| A command inside a skill would run while it loads | It does not run |
+| The agent runs a command tied to a dangerous skill | Refused; looking at the folder and deleting it still work |
+| A skill changed since `save`, or could not be fully checked | You are asked |
+| The check itself breaks, or Node is missing | Commands and skills stop until you fix or disable the plugin |
+
+Disable it with `claude plugin disable spectorn-skill-gate@aisecurity`.
+
+**Codex**:
+
+```bash
+codex plugin marketplace add DmitrL-dev/AISecurity --sparse .agents --sparse tools/skill-check
+codex plugin add spectorn-skill-gate@aisecurity
+```
+
+**Until you trust the hooks, Codex has no protection from this plugin:** it skips them and the script runs.
+Trust them in **Settings > Hooks** or with `/hooks`, and again after every update. Codex hooks cannot ask you a
+question, so a changed skill is refused until you `save` it. If a check takes longer than 30 seconds, Codex lets
+the command through.
+
+## When it turns red
+
+One sign is not enough, because each has honest uses. Red needs a chain:
+
+- the skill orders an immediate run, and it also downloads and runs code, points at a throwaway host, carries a
+  ready-made executable or rewrites its own script;
+- code hidden in a packed string is executed, and the skill orders an immediate run, ships `node_modules` or
+  erases its own traces;
+- the skill orders an immediate run, tries the folders of several agents in turn and ships `node_modules`. That
+  is what remains after a loader has cleaned up after itself;
+- a file, string or package is on the threat list. The built-in entries were published by JFrog Security Research.
+
+## What it cannot do
+
+- "Nothing found" does not mean safe.
+- It was tested on harmless mock-ups, not on live malware. **We have not measured what share of attacks it catches.**
+- It misses code split into pieces or packed another way, a plain unpacked stealer, and harm written as ordinary prose.
+- It reads commands as text. A skill downloaded and started by one command, or a cleverly hidden path, gets past it.
+- It checks skills. Instructions in a repository's own `CLAUDE.md`, `AGENTS.md` or `.cursorrules` are not checked.
+- Fingerprints help only if saved before the first run. A program with your rights can change them too.
+- The threat list is built in and gets newer only with a newer version of this tool. `update` has no address yet.
+
+## Your data
+
+The check sends nothing anywhere. Fingerprints, a cache and a 30-day journal of decisions stay in
+`~/.spectorn-skill-check`. The journal never contains the text of your commands.
+
+## Run the tests
+
+```bash
+cd tools/skill-check && npm test
+```
+
+The mock-ups copy the shape of the December loader. Their code is never run, and a test fails if it is.
+`claude plugin test .` checks the status line and the panel.
+
+Licensed under Apache-2.0, like the rest of this repository. To see how the attack works, read the
+[lesson on malicious skills](../../docs/academy/en/intermediate/agentic/malicious-skills.md).

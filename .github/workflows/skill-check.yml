@@ -1,0 +1,31 @@
+name: skill-check
+
+on:
+  push:
+    branches: [main]
+    paths: ["tools/skill-check/**", ".claude-plugin/**", ".agents/**", ".github/workflows/skill-check.yml"]
+  pull_request:
+    paths: ["tools/skill-check/**", ".claude-plugin/**", ".agents/**", ".github/workflows/skill-check.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # The December 2026 campaign aimed at Windows, so Windows is not optional here.
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node-version: ["20", "24"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/skill-check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: npm test
+        working-directory: tools/skill-check
