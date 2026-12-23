@@ -21,7 +21,8 @@ jobs:
         # Standard library only. 3.9 is what macOS developer tools install as python3.
         python-version: ["3.10", "3.13"]
         include:
-          - {os: ubuntu-latest, python-version: "3.9"}
+          # GitHub offers no Python 3.9 for newer Ubuntu images.
+          - {os: ubuntu-24.04, python-version: "3.9"}
     steps:
       - uses: actions/checkout@v4
         with:
