@@ -6,7 +6,7 @@ You added a hook so the agent cannot run `rm -rf`. Does it also stop `rm -r -f`?
 that only mentions the command? And if the hook crashes, is the command blocked or does it run?
 
 Hook Lab sends your hook the same events Claude Code or Codex would, and reads the answers.
-One file, standard library only, Python 3.9 or newer.
+One script and a list of cases, standard library only, Python 3.9 or newer.
 
 ```console
 $ python3 hook_lab.py --demo --only delete,"only mentions it"
