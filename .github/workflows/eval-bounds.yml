@@ -3,9 +3,9 @@ name: eval-bounds
 on:
   push:
     branches: [main]
-    paths: ["tools/eval-bounds/**", ".github/workflows/eval-bounds.yml"]
+    paths: ["tools/eval-bounds/**", "docs/eval-bounds*.html", "docs/assets/*-bounds.*", ".github/workflows/eval-bounds.yml"]
   pull_request:
-    paths: ["tools/eval-bounds/**", ".github/workflows/eval-bounds.yml"]
+    paths: ["tools/eval-bounds/**", "docs/eval-bounds*.html", "docs/assets/*-bounds.*", ".github/workflows/eval-bounds.yml"]
 
 permissions:
   contents: read
@@ -21,7 +21,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: tools/eval-bounds
+          sparse-checkout: |
+            tools/eval-bounds
+            docs/assets
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}

@@ -10,6 +10,9 @@ $ python3 rate_bounds.py claim 0 50 --tau 0.01
 No. Fifty clean runs are compatible with a true bypass rate of 5.8%. To claim «under 1%» you need at least
 299 independent attacks and no bypass. One file, standard library only, Python 3.10+.
 
+**No Python at hand?** The same calculation runs [in the browser](https://dmitrl-dev.github.io/AISecurity/eval-bounds.html)
+([на русском](https://dmitrl-dev.github.io/AISecurity/eval-bounds-ru.html)). Your numbers stay on the page.
+
 ## Three questions it answers
 
 **Does my result support the claim?**
@@ -57,7 +60,8 @@ python3 -m unittest discover -s tools/eval-bounds -p 'test_*.py'
 ```
 
 They check the bounds against a published red-team sample-size table recomputed independently, against a
-brute-force binomial sum for every count up to 40, and the command-line exit codes.
+brute-force binomial sum for every count up to 40, and the command-line exit codes. With Node installed they
+also run the browser page's arithmetic and compare it with the Python version.
 
 ## License
 

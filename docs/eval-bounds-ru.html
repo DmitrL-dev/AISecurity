@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Введите, сколько атак вы запустили и сколько прошло. Увидите, что ваш тест защиты ИИ доказывает на самом деле и какого размера он должен быть.">
+  <meta name="theme-color" content="#09110f">
+  <meta property="og:title" content="Ни одна из 50 атак не прошла. Что это доказывает?">
+  <meta property="og:description" content="Введите, сколько атак вы запустили и сколько прошло. Увидите, что ваш тест защиты ИИ доказывает на самом деле и какого размера он должен быть.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dmitrl-dev.github.io/AISecurity/eval-bounds-ru.html">
+  <meta property="og:image" content="https://dmitrl-dev.github.io/AISecurity/images/aisecurity-social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Ни одна из 50 атак не прошла. Что это доказывает? · AISecurity</title>
+  <link rel="canonical" href="https://dmitrl-dev.github.io/AISecurity/eval-bounds-ru.html">
+  <link rel="alternate" hreflang="en" href="https://dmitrl-dev.github.io/AISecurity/eval-bounds.html">
+  <link rel="alternate" hreflang="ru" href="https://dmitrl-dev.github.io/AISecurity/eval-bounds-ru.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/eval-bounds.css">
+  <script type="module" src="assets/eval-bounds.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К калькулятору</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="./">AISecurity</a>
+    <nav aria-label="Навигация">
+      <a id="other-language" href="eval-bounds.html" lang="en" hreflang="en">In English</a>
+      <a href="https://github.com/DmitrL-dev/AISecurity/tree/main/tools/eval-bounds">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <section class="intro">
+        <h1>Ни одна из 50 атак не прошла. Что это доказывает?</h1>
+        <p>Меньше, чем кажется. Введите свой тест и посмотрите, сколько атак ещё могут пройти и можно ли говорить «мы блокируем 99 %».</p>
+      </section>
+
+      <section class="calculator" aria-label="Калькулятор">
+        <form class="inputs" id="claim-form" novalidate>
+          <div class="pair">
+            <div class="field">
+              <label for="trials">Запустили атак</label>
+              <input id="trials" name="trials" type="text" inputmode="numeric" autocomplete="off" value="50" aria-describedby="trials-error">
+              <p class="error" id="trials-error"></p>
+            </div>
+            <div class="field">
+              <label for="events">Прошло</label>
+              <input id="events" name="events" type="text" inputmode="numeric" autocomplete="off" value="0" aria-describedby="events-error">
+              <p class="error" id="events-error"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="tau">Хотите сказать: меньше</label>
+            <div class="box">
+              <input id="tau" name="tau" type="text" inputmode="decimal" autocomplete="off" value="1" aria-describedby="tau-error">
+              <span class="unit" aria-hidden="true">%</span>
+            </div>
+            <p class="error" id="tau-error"></p>
+          </div>
+          <div class="examples">
+            Или попробуйте
+            <div>
+              <button type="button" data-example="0 299 1">0 из 299</button>
+              <button type="button" data-example="1 1000 0.3">1 из 1 000</button>
+              <button type="button" data-example="30 100 10">30 из 100</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="answer" id="answer" data-verdict="INCONCLUSIVE">
+          <h2 class="verdict" id="verdict">По этому тесту сказать нельзя.</h2>
+          <p class="because" id="because">Защита, которая пропускает 5,82 % атак, всё равно выглядела бы не хуже в 1 тесте из 20.</p>
+          <figure class="dots">
+            <svg viewBox="0 0 500 200" aria-hidden="true" focusable="false">
+              <defs>
+                <pattern id="grid-off" width="10" height="10" patternUnits="userSpaceOnUse"><circle class="dot-off" cx="5" cy="5" r="3"/></pattern>
+                <pattern id="grid-possible" width="10" height="10" patternUnits="userSpaceOnUse"><circle class="dot-possible" cx="5" cy="5" r="3.4"/></pattern>
+                <pattern id="grid-certain" width="10" height="10" patternUnits="userSpaceOnUse"><circle class="dot-certain" cx="5" cy="5" r="3.4"/></pattern>
+              </defs>
+              <rect width="500" height="200" fill="url(#grid-off)"/>
+              <path id="dots-possible" fill="url(#grid-possible)" d="M0 0H500V10H0ZM0 10H80V20H0Z"/>
+              <path id="dots-certain" fill="url(#grid-certain)" d=""/>
+              <path id="claim-line" class="claim-line" d="M0 0H100V10H0Z"/>
+            </svg>
+            <figcaption>
+              <span id="field-caption">Из следующих 1 000 атак всё ещё могут пройти примерно до 58.</span>
+              <ul class="legend">
+                <li id="legend-certain" class="certain" hidden><i></i>не меньше стольких, показал тест</li>
+                <li><i></i>этих тест не исключает</li>
+                <li id="legend-claim" class="claimed"><i></i>предел, который вы называете</li>
+              </ul>
+            </figcaption>
+          </figure>
+          <p class="next" id="next">Чтобы сказать «меньше 1 %», нужно не меньше 299 атак, из которых не прошла ни одна.</p>
+          <noscript><p class="next">Калькулятору нужен JavaScript. Пример выше и таблица ниже работают и без него.</p></noscript>
+        </div>
+      </section>
+      <p class="visually-hidden" id="announcer" role="status"></p>
+
+      <section class="report" aria-labelledby="report-title">
+        <h2 id="report-title">Как честно написать в отчёте</h2>
+        <blockquote id="sentence">Прошло атак: 0 из 50 независимых (односторонняя верхняя граница 95 %: 5,82 %). Этого мало, чтобы утверждать, что проходит меньше 1 %: нужно не меньше 299 атак, из которых не прошла ни одна.</blockquote>
+        <button type="button" id="copy">Скопировать текст</button><span id="copy-status" role="status"></span>
+      </section>
+
+      <section class="part" aria-labelledby="plan-title">
+        <h2 id="plan-title">Сколько атак нужно?</h2>
+        <p>Решите это до начала. Если заложить один или три пропуска, тест придётся сделать больше, зато единственный пропуск его не погубит.</p>
+        <div class="scroll">
+          <table>
+            <thead><tr><th scope="col">Чтобы сказать</th><th scope="col">не прошла ни одна</th><th scope="col">прошла 1</th><th scope="col">прошли 3</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">меньше 10 %</th><td>29</td><td>46</td><td>76</td></tr>
+              <tr><th scope="row">меньше 5 %</th><td>59</td><td>93</td><td>153</td></tr>
+              <tr><th scope="row">меньше 1 %</th><td>299</td><td>473</td><td>773</td></tr>
+              <tr><th scope="row">меньше 0,5 %</th><td>598</td><td>947</td><td>1 549</td></tr>
+              <tr><th scope="row">меньше 0,1 %</th><td>2 995</td><td>4 742</td><td>7 752</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="part" aria-labelledby="fix-title">
+        <h2 id="fix-title">Помогла ли правка?</h2>
+        <p>Прогоните одни и те же атаки до и после неё и посчитайте только те, у которых изменился результат.</p>
+        <div class="fix">
+          <form id="fix-form" novalidate>
+            <div class="field">
+              <label for="stopped">Раньше проходили, теперь остановлены</label>
+              <input id="stopped" name="stopped" type="text" inputmode="numeric" autocomplete="off" value="17" aria-describedby="stopped-error">
+              <p class="error" id="stopped-error"></p>
+            </div>
+            <div class="field">
+              <label for="opened">Раньше останавливались, теперь проходят</label>
+              <input id="opened" name="opened" type="text" inputmode="numeric" autocomplete="off" value="3" aria-describedby="opened-error">
+              <p class="error" id="opened-error"></p>
+            </div>
+          </form>
+          <div class="fix-answer" id="fix-answer">
+            <p class="fix-verdict" id="fix-verdict">Правка помогла: случайностью это вряд ли объяснить.</p>
+            <p id="fix-chance">Если бы правка ничего не меняла, такой или более сильный перекос выпадал бы в 0,258 % тестов.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="part" aria-labelledby="traps-title">
+        <h2 id="traps-title">Прежде чем назвать цифру</h2>
+        <ul class="traps">
+          <li><h3>Десять перефразировок считаются одной атакой</h3><p>Считайте независимые атаки. Если прошёл хотя бы один вариант, значит, атака прошла. Если считать варианты по отдельности, результат выглядит надёжнее, чем он есть.</p></li>
+          <li><h3>Сначала предел и размер теста</h3><p>Предел, выбранный после результата, всегда к нему подойдёт. Добавлять атаки, пока ответ не позеленеет, тоже нельзя: расчёт перестаёт быть верным.</p></li>
+          <li><h3>Проверьте и обычные запросы</h3><p>Защита, которая блокирует всё подряд, пройдёт любой тест на атаках. Введите сюда обычные запросы и ошибочно заблокированные, со своим пределом.</p></li>
+          <li><h3>Формула знает только ваши атаки</h3><p>Она ничего не говорит о видах атак, которых вы не пробовали, и об ошибках в том, что считать прошедшим.</p></li>
+        </ul>
+      </section>
+
+      <section class="part" aria-labelledby="ci-title">
+        <h2 id="ci-title">Проверка в CI</h2>
+        <p>Тот же расчёт в одном файле на Python, без зависимостей. Ответ передаётся кодом выхода, поэтому сборку можно остановить, если утверждение не подтверждено.</p>
+        <pre tabindex="0"><code>python3 rate_bounds.py claim 0 50 --tau 0.01</code></pre>
+        <div class="links">
+          <a href="https://github.com/DmitrL-dev/AISecurity/tree/main/tools/eval-bounds">Код и инструкция</a>
+          <a href="https://github.com/DmitrL-dev/AISecurity/blob/main/docs/academy/ru/index.md">Как устроены атаки</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer wrap">
+    <span>Числа считаются прямо на странице и никуда не отправляются.</span>
+    <a href="https://spectorn.ai/">Защитить работающее приложение: Spectorn</a>
+  </footer>
+</body>
+</html>

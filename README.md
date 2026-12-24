@@ -20,7 +20,7 @@ Protecting a live application? **[Spectorn](https://spectorn.ai/)** is the maint
 | Find dangerous skills already installed in your coding agent | [skill-check](tools/skill-check/README.md) | Node 20, no dependencies |
 | Give your coding agent a memory that outlives the session | [gomcp-memory](gomcp/cmd/gomcp-memory/README.md) | One program, macOS, Linux or Windows |
 | Know whether the hook guarding your agent works | [Hook Lab](tools/hook-lab/README.md) | One command, Python only |
-| Know whether «none of 50 attacks got through» proves anything | [eval-bounds](tools/eval-bounds/README.md) | One command, Python only |
+| Know whether «none of 50 attacks got through» proves anything | [Calculator in the browser](https://dmitrl-dev.github.io/AISecurity/eval-bounds.html) · [на русском](https://dmitrl-dev.github.io/AISecurity/eval-bounds-ru.html) | Three numbers, nothing to install |
 | Measure a guard on your own labelled prompts | [Guard Lab](tools/guard-lab/README.md#install-linux-x86-64--python-311) | Linux x86-64, Python 3.11 |
 | Protect a live application | [Spectorn](https://spectorn.ai/) | The maintained product |
 
@@ -33,7 +33,8 @@ $ python3 tools/eval-bounds/rate_bounds.py claim 0 50 --tau 0.01
 
 Fifty clean runs are compatible with a 5.8% bypass rate. Before anyone quotes «blocks 99%», ask how many
 independent attacks stood behind it. [eval-bounds](tools/eval-bounds/README.md) gives the exact bound, the
-sample size a claim needs, and a paired test for «did the fix help».
+sample size a claim needs, and a paired test for «did the fix help». The same numbers are
+[in the browser](https://dmitrl-dev.github.io/AISecurity/eval-bounds.html), with a sentence ready for your report.
 
 ## New: check your coding agent
 
@@ -123,7 +124,7 @@ It is where we teach the problem and publish the tools to check anyone's claims 
 | [skill-check](tools/skill-check/README.md) and its plugin for Claude Code and Codex | New, maintained, tested in CI |
 | [Hook Lab](tools/hook-lab/README.md) | New, maintained, tested in CI |
 | [gomcp-memory](gomcp/cmd/gomcp-memory/README.md), memory for coding agents | New, maintained, tested in CI |
-| [eval-bounds](tools/eval-bounds/README.md) | Maintained, tested in CI |
+| [eval-bounds](tools/eval-bounds/README.md) and its [browser page](https://dmitrl-dev.github.io/AISecurity/eval-bounds.html) | Maintained, tested in CI |
 | [Guard Lab](tools/guard-lab/README.md) | Maintained |
 | [Public core 2.0.1](sentinel-core/) | Frozen legacy snapshot; 48 authored regression cases, not a detection benchmark |
 | Engine catalogue, research notes, older articles | Historical; earlier figures are not current performance claims |
