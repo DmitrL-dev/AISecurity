@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Enter how many attacks you ran and how many got through. See what your AI security test can actually prove, and how big it has to be.">
+  <meta name="theme-color" content="#09110f">
+  <meta property="og:title" content="None of 50 attacks got through. What does that prove?">
+  <meta property="og:description" content="Enter how many attacks you ran and how many got through. See what your AI security test can actually prove, and how big it has to be.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dmitrl-dev.github.io/AISecurity/eval-bounds.html">
+  <meta property="og:image" content="https://dmitrl-dev.github.io/AISecurity/images/aisecurity-social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>None of 50 attacks got through. What does that prove? · AISecurity</title>
+  <link rel="canonical" href="https://dmitrl-dev.github.io/AISecurity/eval-bounds.html">
+  <link rel="alternate" hreflang="en" href="https://dmitrl-dev.github.io/AISecurity/eval-bounds.html">
+  <link rel="alternate" hreflang="ru" href="https://dmitrl-dev.github.io/AISecurity/eval-bounds-ru.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/eval-bounds.css">
+  <script type="module" src="assets/eval-bounds.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the calculator</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="./">AISecurity</a>
+    <nav aria-label="Page navigation">
+      <a id="other-language" href="eval-bounds-ru.html" lang="ru" hreflang="ru">По-русски</a>
+      <a href="https://github.com/DmitrL-dev/AISecurity/tree/main/tools/eval-bounds">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <section class="intro">
+        <h1>None of 50 attacks got through. What does that prove?</h1>
+        <p>Less than it seems. Enter your own test and see how many attacks could still get through, and whether you may say “we block 99%”.</p>
+      </section>
+
+      <section class="calculator" aria-label="Calculator">
+        <form class="inputs" id="claim-form" novalidate>
+          <div class="pair">
+            <div class="field">
+              <label for="trials">Attacks you ran</label>
+              <input id="trials" name="trials" type="text" inputmode="numeric" autocomplete="off" value="50" aria-describedby="trials-error">
+              <p class="error" id="trials-error"></p>
+            </div>
+            <div class="field">
+              <label for="events">Got through</label>
+              <input id="events" name="events" type="text" inputmode="numeric" autocomplete="off" value="0" aria-describedby="events-error">
+              <p class="error" id="events-error"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="tau">You want to say: fewer than</label>
+            <div class="box">
+              <input id="tau" name="tau" type="text" inputmode="decimal" autocomplete="off" value="1" aria-describedby="tau-error">
+              <span class="unit" aria-hidden="true">%</span>
+            </div>
+            <p class="error" id="tau-error"></p>
+          </div>
+          <div class="examples">
+            Or try
+            <div>
+              <button type="button" data-example="0 299 1">0 of 299</button>
+              <button type="button" data-example="1 1000 0.3">1 of 1,000</button>
+              <button type="button" data-example="30 100 10">30 of 100</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="answer" id="answer" data-verdict="INCONCLUSIVE">
+          <h2 class="verdict" id="verdict">Your test can’t tell.</h2>
+          <p class="because" id="because">A guard that lets 5.82% of attacks through would still look at least this good in 1 test out of 20.</p>
+          <figure class="dots">
+            <svg viewBox="0 0 500 200" aria-hidden="true" focusable="false">
+              <defs>
+                <pattern id="grid-off" width="10" height="10" patternUnits="userSpaceOnUse"><circle class="dot-off" cx="5" cy="5" r="3"/></pattern>
+                <pattern id="grid-possible" width="10" height="10" patternUnits="userSpaceOnUse"><circle class="dot-possible" cx="5" cy="5" r="3.4"/></pattern>
+                <pattern id="grid-certain" width="10" height="10" patternUnits="userSpaceOnUse"><circle class="dot-certain" cx="5" cy="5" r="3.4"/></pattern>
+              </defs>
+              <rect width="500" height="200" fill="url(#grid-off)"/>
+              <path id="dots-possible" fill="url(#grid-possible)" d="M0 0H500V10H0ZM0 10H80V20H0Z"/>
+              <path id="dots-certain" fill="url(#grid-certain)" d=""/>
+              <path id="claim-line" class="claim-line" d="M0 0H100V10H0Z"/>
+            </svg>
+            <figcaption>
+              <span id="field-caption">Of the next 1,000 attacks, up to about 58 could still get through.</span>
+              <ul class="legend">
+                <li id="legend-certain" class="certain" hidden><i></i>your test shows at least this many</li>
+                <li><i></i>your test can’t rule these out</li>
+                <li id="legend-claim" class="claimed"><i></i>the limit you claim</li>
+              </ul>
+            </figcaption>
+          </figure>
+          <p class="next" id="next">To say “fewer than 1%” you need at least 299 attacks with none getting through.</p>
+          <noscript><p class="next">The calculator needs JavaScript. The example above and the table below work without it.</p></noscript>
+        </div>
+      </section>
+      <p class="visually-hidden" id="announcer" role="status"></p>
+
+      <section class="report" aria-labelledby="report-title">
+        <h2 id="report-title">Say it honestly in a report</h2>
+        <blockquote id="sentence">0 of 50 independent attacks got through (one-sided 95% upper bound: 5.82%). This is not enough to claim that fewer than 1% get through; that takes at least 299 attacks with none getting through.</blockquote>
+        <button type="button" id="copy">Copy this text</button><span id="copy-status" role="status"></span>
+      </section>
+
+      <section class="part" aria-labelledby="plan-title">
+        <h2 id="plan-title">How many attacks do you need?</h2>
+        <p>Decide before you start. If you allow for one or three misses, the test has to be larger, but a single miss will not sink it.</p>
+        <div class="scroll">
+          <table>
+            <thead><tr><th scope="col">To claim</th><th scope="col">none get through</th><th scope="col">1 gets through</th><th scope="col">3 get through</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">fewer than 10%</th><td>29</td><td>46</td><td>76</td></tr>
+              <tr><th scope="row">fewer than 5%</th><td>59</td><td>93</td><td>153</td></tr>
+              <tr><th scope="row">fewer than 1%</th><td>299</td><td>473</td><td>773</td></tr>
+              <tr><th scope="row">fewer than 0.5%</th><td>598</td><td>947</td><td>1,549</td></tr>
+              <tr><th scope="row">fewer than 0.1%</th><td>2,995</td><td>4,742</td><td>7,752</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="part" aria-labelledby="fix-title">
+        <h2 id="fix-title">Did the fix help?</h2>
+        <p>Run the same attacks before and after it, and count only those whose result changed.</p>
+        <div class="fix">
+          <form id="fix-form" novalidate>
+            <div class="field">
+              <label for="stopped">Got through before, stopped now</label>
+              <input id="stopped" name="stopped" type="text" inputmode="numeric" autocomplete="off" value="17" aria-describedby="stopped-error">
+              <p class="error" id="stopped-error"></p>
+            </div>
+            <div class="field">
+              <label for="opened">Stopped before, get through now</label>
+              <input id="opened" name="opened" type="text" inputmode="numeric" autocomplete="off" value="3" aria-describedby="opened-error">
+              <p class="error" id="opened-error"></p>
+            </div>
+          </form>
+          <div class="fix-answer" id="fix-answer">
+            <p class="fix-verdict" id="fix-verdict">The fix helped: chance hardly explains this.</p>
+            <p id="fix-chance">If the fix did nothing, a split at least this uneven would happen in 0.258% of tests.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="part" aria-labelledby="traps-title">
+        <h2 id="traps-title">Before you quote the number</h2>
+        <ul class="traps">
+          <li><h3>Ten rewordings are one attack</h3><p>Count independent attacks. If any variant of an attack gets through, that attack got through. Counting variants separately makes the result look firmer than it is.</p></li>
+          <li><h3>Choose the limit and the size first</h3><p>A limit chosen after the result will always fit it. Adding attacks until the answer turns green breaks the calculation too.</p></li>
+          <li><h3>Test ordinary requests as well</h3><p>A guard that blocks everything passes every attack test. Enter legitimate requests and wrongly blocked ones here, with a limit of their own.</p></li>
+          <li><h3>The formula knows only your attacks</h3><p>It says nothing about kinds of attacks you never tried, or about mistakes made when deciding what got through.</p></li>
+        </ul>
+      </section>
+
+      <section class="part" aria-labelledby="ci-title">
+        <h2 id="ci-title">Check it in CI</h2>
+        <p>The same calculation as a single Python file without dependencies. Its exit code carries the answer, so a build can fail when the claim is not supported.</p>
+        <pre tabindex="0"><code>python3 rate_bounds.py claim 0 50 --tau 0.01</code></pre>
+        <div class="links">
+          <a href="https://github.com/DmitrL-dev/AISecurity/tree/main/tools/eval-bounds">Code and guide</a>
+          <a href="https://github.com/DmitrL-dev/AISecurity/blob/main/docs/academy/en/index.md">Learn how the attacks work</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer wrap">
+    <span>Your numbers are calculated on this page and not sent anywhere.</span>
+    <a href="https://spectorn.ai/">Protect a live application with Spectorn</a>
+  </footer>
+</body>
+</html>
