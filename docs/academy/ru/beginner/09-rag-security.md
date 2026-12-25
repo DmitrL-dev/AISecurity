@@ -1,4 +1,4 @@
-# 📚 Урок 3.2: RAG Security
+# RAG и чужие документы
 
 > **Время: 20 минут** | Уровень: Advanced Beginner
 
@@ -198,8 +198,8 @@ fn safe_rag_chat(engine: &SentinelEngine, query: &str) -> String {
 
 </details>
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [3.3: Detection Engineering](./10-detection-engineering.md)
+**Дальше:** [Защита чат-бота](05-protecting-chatbot.md)

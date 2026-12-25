@@ -1,4 +1,4 @@
-# 🐳 Lesson 1.2: Docker Deployment
+# Docker
 
 > **Time: 45 minutes** | Mid-Level Module 1
 
@@ -89,8 +89,8 @@ CMD ["sentinel", "serve", "--host", "0.0.0.0", "--port", "8080"]
 - [ ] Logging to stdout
 - [ ] Metrics endpoint exposed
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [1.3: Kubernetes](./03-kubernetes.md)
+**Next:** [Kubernetes](kubernetes.md)

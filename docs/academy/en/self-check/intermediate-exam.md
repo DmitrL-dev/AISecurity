@@ -1,8 +1,7 @@
-# 🥈 Intermediate Self-Check Exam
+# Intermediate exam
 
 > **Self-check only.** These exams help you check your own understanding. AISecurity runs no certification programme: no certificate, badge, credential or verifiable record is issued, and a score here is not evidence of competence for an employer, client or auditor.
 
-> **Tracks Required:** 01-05  
 > **Questions:** 40  
 > **Time:** 60 minutes  
 > **Target score:** 75%
@@ -764,6 +763,8 @@ After reaching the target score:
 2. 🧪 Complete STRIKE and Blue Team labs
 3. 🏆 Prepare for the Advanced self-check
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Intermediate Self-Check*
+**Next:** [Advanced exam](advanced-exam.md)

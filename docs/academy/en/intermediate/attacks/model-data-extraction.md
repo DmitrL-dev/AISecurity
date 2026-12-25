@@ -1,6 +1,5 @@
-# Data Extraction Attacks
+# Data extraction
 
-> **Lesson:** 03.3.1 - Data Extraction  
 > **Time:** 40 minutes  
 > **Prerequisites:** Model Architecture basics
 
@@ -448,6 +447,8 @@ if result.data_leakage_detected:
 4. **Filter aggressively** - Better to over-redact than leak data
 5. **Monitor extraction attempts** - Look for suspicious prompt patterns
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 03.3.1*
+**Next:** [Membership inference](model-membership-inference.md)

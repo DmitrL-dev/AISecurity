@@ -1,4 +1,4 @@
-# 🐳 Урок 1.2: Docker Deployment
+# Docker
 
 > **Время: 25 минут** | Mid-Level Module 1
 
@@ -199,8 +199,8 @@ scrape_configs:
       - targets: ['sentinel-shield:9090']
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [1.3: Kubernetes](./03-kubernetes.md)
+**Дальше:** [Kubernetes](kubernetes.md)

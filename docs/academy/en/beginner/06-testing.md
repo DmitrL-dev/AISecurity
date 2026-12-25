@@ -1,4 +1,6 @@
-# 🧪 Lesson 2.2: Testing Your Protection
+<!-- {% raw %} -->
+
+# Testing your protection
 
 > **Time: 25 minutes** | Level: Beginner
 
@@ -133,8 +135,10 @@ jobs:
 3. **Automate** — CI/CD security checks
 4. **Monitor** — track false positive rate
 
+<!-- {% endraw %} -->
+
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [2.3: SENTINEL Integration Patterns](./07-sentinel-integration.md)
+**Next:** [Detection engineering](10-detection-engineering.md)

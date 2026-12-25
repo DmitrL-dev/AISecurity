@@ -1,4 +1,4 @@
-# 📊 Lesson 2.1: SIEM Integration
+# SIEM
 
 > **Time: 40 minutes** | Mid-Level Module 2
 
@@ -76,8 +76,8 @@ index=sentinel event_type=threat_detected
 | sort -count
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [2.2: SOAR Playbooks](./06-soar-playbooks.md)
+**Next:** [SOAR playbooks](soar-playbooks.md)

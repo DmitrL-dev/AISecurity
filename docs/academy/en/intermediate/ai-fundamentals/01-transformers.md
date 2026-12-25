@@ -1,10 +1,7 @@
-﻿# Transformer Architecture
+# Transformers
 
 > **Level:** Beginner  
 > **Time:** 60 minutes  
-> **Track:** 01 — AI Fundamentals  
-> **Module:** 01.1 — Model Types  
-> **Version:** 1.0
 
 ---
 
@@ -30,7 +27,6 @@ After completing this lesson, you will be able to:
 - Python and PyTorch/TensorFlow basics
 
 **Lessons:**
-- [00. Welcome to AI Security Academy](../../00-introduction/00-welcome.md)
 
 ---
 
@@ -727,9 +723,9 @@ What is the key difference between Decoder and Encoder?
 
 | Engine | Description | Lesson |
 |--------|-------------|--------|
-| `AttentionPatternDetector` | Analyze attention patterns for anomaly detection | [Advanced Detection](../../06-advanced-detection/) |
-| `HiddenStateForensics` | Model hidden state forensics | [Advanced Detection](../../06-advanced-detection/) |
-| `TokenFlowAnalyzer` | Analyze information flow between tokens | [Advanced Detection](../../06-advanced-detection/) |
+| `AttentionPatternDetector` | Analyze attention patterns for anomaly detection | Advanced Detection |
+| `HiddenStateForensics` | Model hidden state forensics | Advanced Detection |
+| `TokenFlowAnalyzer` | Analyze information flow between tokens | Advanced Detection |
 
 ### External Resources
 
@@ -758,12 +754,8 @@ In this lesson we learned:
 
 **Key takeaway:** Transformer is the foundation of modern LLMs. Understanding its architecture is critically important for understanding both the capabilities and vulnerabilities of AI systems.
 
----
-
-## Next Lesson
-
-→ [02. Encoder-Only Models: BERT, RoBERTa](02-encoder-only.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 01: AI Fundamentals | Module 01.1: Model Types*
+**Next:** [Encoder-only models](02-encoder-only.md)

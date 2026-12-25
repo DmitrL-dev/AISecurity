@@ -1,6 +1,5 @@
-# Semantic Analysis for Detection
+# Semantic analysis
 
-> **Lesson:** 05.1.2 - Semantic Analysis  
 > **Time:** 40 minutes  
 > **Prerequisites:** Pattern Matching basics
 
@@ -344,6 +343,8 @@ def process_input(text: str):
 4. **Combine methods** - Hybrid is more robust
 5. **Detect anomalies** - Unknown attacks via outlier detection
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 05.1.2*
+**Next:** [Behavioural analysis](behavioral-analysis.md)

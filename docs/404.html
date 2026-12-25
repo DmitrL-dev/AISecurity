@@ -1,0 +1,32 @@
+---
+layout: null
+permalink: /404.html
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found · AISecurity</title>
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/academy.css' | relative_url }}">
+</head>
+<body class="home">
+  <header class="masthead wrap"><p class="brand"><a class="wordmark" href="{{ '/' | relative_url }}">AISecurity</a></p></header>
+  <main class="wrap">
+    {%- for lang in site.data.academy_text limit: 2 %}{% assign t = lang[1] %}
+    {%- capture root %}/academy/{{ lang[0] }}/{% endcapture %}
+    <section lang="{{ lang[0] }}">
+      <h{{ forloop.index }}>{{ t.missing }}</h{{ forloop.index }}>
+      <p class="lead">{{ t.missing_text }}</p>
+      <form class="search" role="search" action="{{ root | relative_url }}" method="get">
+        <input type="search" name="q" aria-label="{{ t.search }}" placeholder="{{ t.search }}" autocomplete="off" required>
+        <button>{{ t.find }}</button>
+      </form>
+    </section>
+    {%- endfor %}
+  </main>
+</body>
+</html>

@@ -1,9 +1,8 @@
-# Lab 002: Attack Detection
+# Detecting attacks
 
 > **Level:** Intermediate  
 > **Time:** 45 minutes  
 > **Type:** Blue Team Lab  
-> **Version:** 3.0 (API Aligned)
 
 ---
 
@@ -387,12 +386,8 @@ print(f"F1 Score:  {metrics.f1:.2%}")
 | Slow scanning | Too many engines | Use `engines=["injection"]` |
 | No findings | Mismatched patterns | Check attack format |
 
----
-
-## Next Lab
-
-→ Lab 003: Incident Response
+<!-- next -->
 
 ---
 
-*AI Security Academy | SENTINEL Blue Team Labs*
+**Next:** [Custom rules](lab-003-custom-rules.md)

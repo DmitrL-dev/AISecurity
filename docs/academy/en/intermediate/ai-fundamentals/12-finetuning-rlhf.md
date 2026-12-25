@@ -1,10 +1,7 @@
-﻿# Fine-tuning and RLHF
+# Fine-tuning and RLHF
 
 > **Level:** Beginner  
 > **Time:** 50 minutes  
-> **Track:** 01 — AI Fundamentals  
-> **Module:** 01.2 — Training Lifecycle  
-> **Version:** 1.0
 
 ---
 
@@ -441,12 +438,8 @@ In this lesson we learned:
 4. **DPO:** Direct optimization without reward model
 5. **Security:** Reward hacking, RM attacks, sycophancy
 
----
-
-## Next Lesson
-
-→ [03. Inference and Deployment](03-inference-deployment.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 01: AI Fundamentals | Module 01.2: Training Lifecycle*
+**Next:** [Training and security](18-training.md)

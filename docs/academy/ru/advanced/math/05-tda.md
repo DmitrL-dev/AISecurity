@@ -1,4 +1,4 @@
-# 🧮 Урок 2.1: Topological Data Analysis
+# Топологический анализ данных
 
 > **Время: 60 минут** | Expert Module 2 — Strange Math™
 
@@ -205,8 +205,8 @@ fn main() {
 }
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [2.2: Sheaf Coherence](./06-sheaf-coherence.md)
+**Дальше:** [TDA подробно](intro-tda.md)

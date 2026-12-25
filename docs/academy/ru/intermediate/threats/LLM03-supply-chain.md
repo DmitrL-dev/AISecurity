@@ -1,6 +1,5 @@
-# LLM03: Supply Chain Vulnerabilities
+# LLM03: Цепочка поставок
 
-> **Урок:** 02.1.3 - Supply Chain  
 > **OWASP ID:** LLM03  
 > **Время:** 45 минут  
 > **Уровень риска:** High
@@ -389,6 +388,8 @@ for batch in &training_data {
 4. **Continuous monitoring** - Мониторьте поведение модели post-deployment
 5. **Keep updated** - Следите за security advisories
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Урок 02.1.3*
+**Дальше:** [LLM04: Отравление данных и модели](LLM04-data-model-poisoning.md)

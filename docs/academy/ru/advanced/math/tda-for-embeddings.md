@@ -1,10 +1,7 @@
-# TDA for Embedding Analysis
+# TDA для эмбеддингов
 
 > **Level:** Expert  
 > **Время:** 55 минут  
-> **Track:** 06 — Mathematical Foundations  
-> **Module:** 06.1 — TDA (Topological Data Analysis)  
-> **Version:** 1.0
 
 ---
 
@@ -1161,12 +1158,8 @@ impl SENTINELTDAEngine {
 | **Sliding Window TDA** | Real-time topology tracking |
 | **Multi-Modal Обнаружение** | Combining TDA with semantics and structure |
 
----
-
-## Next Lesson
-
-→ [Track 07: Governance](../../07-governance/README.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy (RU) | Track 06: Mathematical Foundations | Module 06.1: TDA*
+**Дальше:** [Алгоритм Mapper](mapper-algorithm.md)

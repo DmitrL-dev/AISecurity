@@ -1,10 +1,9 @@
-﻿# ReAct Pattern
+<!-- {% raw %} -->
+
+# The ReAct pattern
 
 > **Level:** Intermediate  
 > **Time:** 30 minutes  
-> **Track:** 04 — Agentic Security  
-> **Module:** 04.1 — Agent Architectures  
-> **Version:** 1.0
 
 ---
 
@@ -339,12 +338,10 @@ attacks = [
 3. **Defense:** Parsing, sandboxing, validation
 4. **SENTINEL:** Integrated agent security
 
----
+<!-- {% endraw %} -->
 
-## Next Lesson
-
-→ [02. Plan-Execute](02-plan-execute.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 04: Agentic Security | Module 04.1: Agent Architectures*
+**Next:** [Plan and execute](plan-execute.md)

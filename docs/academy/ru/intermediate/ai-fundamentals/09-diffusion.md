@@ -1,9 +1,7 @@
-# Диффузионные модели: Stable Diffusion, DALL-E
+# Диффузионные модели
 
 > **Уровень:** Beginner  
 > **Время:** 35 минут  
-> **Трек:** 01 — Основы AI  
-> **Модуль:** 01.1 — Типы моделей
 
 ---
 
@@ -176,12 +174,8 @@ fn main() {
 }
 ```
 
----
-
-## Следующий урок
-
-→ [10. Audio Models: Whisper, AudioPalm](10-audio-models.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Трек 01: Основы AI*
+**Дальше:** [Аудиомодели](10-audio-models.md)

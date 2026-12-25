@@ -1,7 +1,5 @@
-# SecAlign Defense
+# SecAlign
 
-> **Track:** 05 — Defense Strategies  
-> **Lesson:** 32  
 > **Level:** Expert  
 > **Time:** 30 minutes  
 > **Source:** arXiv 2025
@@ -209,8 +207,8 @@ class SecAlignValidator:
 - [SecAlign: Preference Optimization for Injection Defense](https://arxiv.org/)
 - [DPO: Direct Preference Optimization](https://arxiv.org/abs/2305.18290)
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [33. ZEDD Defense](33-zedd.md)
+**Next:** [ZEDD](zedd.md)

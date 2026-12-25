@@ -1,4 +1,4 @@
-# 🎯 Lesson 5.3: Attack Attribution
+# Attack attribution
 
 > **Time: 35 minutes** | Expert Module 5
 
@@ -64,8 +64,8 @@ def cluster_attacks(attacks: List[Attack]):
 
 Always use **low-medium-high confidence** labels.
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [5.4: Responsible Disclosure](./21-responsible-disclosure.md)
+**Next:** [Responsible disclosure](21-responsible-disclosure.md)

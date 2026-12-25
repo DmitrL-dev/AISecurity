@@ -1,6 +1,5 @@
-# LLM08: Vector and Embedding Weaknesses
+# LLM08: Vector and embedding weaknesses
 
-> **Lesson:** 02.1.8 - Vector and Embedding Weaknesses  
 > **OWASP ID:** LLM08  
 > **Time:** 40 minutes  
 > **Risk Level:** Medium
@@ -444,6 +443,8 @@ def retrieve_and_generate(query: str):
 3. Create context isolation for RAG
 4. Test RAG poisoning defenses
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 02.1.8*
+**Next:** [LLM09: Misinformation](LLM09-misinformation.md)

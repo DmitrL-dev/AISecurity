@@ -1,4 +1,4 @@
-# 🏗️ Урок 1.1: Production Architecture
+# Архитектура
 
 > **Время: 30 минут** | Mid-Level Module 1
 
@@ -173,8 +173,8 @@ brain:
 | Brain Tier 3 | 100ms | 200ms |
 | **Total** | **<50ms** | **<200ms** |
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [1.2: Docker Deployment](./02-docker-deployment.md)
+**Дальше:** [Docker](docker.md)

@@ -1,0 +1,29 @@
+name: academy
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", ".github/scripts/academy.py", ".github/tests/test_academy_site.py", ".github/workflows/academy.yml"]
+  pull_request:
+    paths: ["docs/**", ".github/scripts/academy.py", ".github/tests/test_academy_site.py", ".github/workflows/academy.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      # The same builder GitHub Pages runs after a merge, so a broken page is seen before it is public.
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./docs
+          destination: ./_site
+      - run: python -m unittest discover -s .github/tests -p 'test_academy_site.py' -v
+        env:
+          ACADEMY_SITE: ${{ github.workspace }}/_site

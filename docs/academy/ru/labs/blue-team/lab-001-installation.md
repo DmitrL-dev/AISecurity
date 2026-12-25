@@ -1,9 +1,8 @@
-# Лаб 001: Установка SENTINEL
+# Установка Sentinel
 
 > **Уровень:** Начинающий  
 > **Время:** 30 минут  
 > **Тип:** Blue Team Lab  
-> **Версия:** 3.0 (API Aligned)
 
 ---
 
@@ -350,12 +349,8 @@ fn main() {
 | Высокие false positives | Порог слишком низкий | Настройте в конфиге sentinel |
 | Медленное сканирование | Слишком много engines | Укажите `engines=["injection"]` |
 
----
-
-## Следующая лаборатория
-
-→ [Лаб 002: Детекция атак](lab-002-attack-detection.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | SENTINEL Blue Team Labs*
+**Дальше:** [Обнаружение атак](lab-002-attack-detection.md)

@@ -1,4 +1,4 @@
-# 🌀 Урок 2.2: Sheaf Coherence
+# Согласованность пучков
 
 > **Время: 60 минут** | Expert Module 2 — Strange Math™
 
@@ -202,8 +202,8 @@ Injection: Discontinuous jumps = sheaf obstruction
 | Explainable | ✅ | ❌ | ✅ |
 | Novel attacks | ❌ | ⚠️ | ✅ |
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [2.3: Hyperbolic Geometry](./07-hyperbolic-geometry.md)
+**Дальше:** [Гиперболическая геометрия](07-hyperbolic-geometry.md)

@@ -1,7 +1,5 @@
-# Invisible Prompts (Невидимые промпты)
+# Невидимые промпты
 
-> **Трек:** 03 — Векторы атак  
-> **Урок:** 04  
 > **Уровень:** Средний  
 > **Время:** 25 минут  
 > **Источник:** arXiv 2025, Mindgard
@@ -121,8 +119,8 @@ fn sanitize(text: &str) -> String {
 - [arXiv: Invisible Prompt Injection](https://arxiv.org/)
 - [Unicode Security](https://unicode.org/reports/tr36/)
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [05. Character Obfuscation](05-character-obfuscation.md)
+**Дальше:** [Защита от инъекций](prompt-injection-defense.md)

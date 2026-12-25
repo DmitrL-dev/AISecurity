@@ -1,10 +1,7 @@
-# Audit Trail для AI систем
+# Журнал аудита
 
 > **Уровень:** Продвинутый  
 > **Время:** 45 минут  
-> **Трек:** 07 — Governance  
-> **Модуль:** 07.2 — Audit  
-> **Версия:** 1.0
 
 ---
 
@@ -686,12 +683,8 @@ impl SENTINELAuditEngine {
 | **Logger** | Async логирование с convenience методами |
 | **Analyzer** | Security summary, anomaly detection |
 
----
-
-## Следующий урок
-
-→ [Трек 08: Research](../../08-research/README.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Трек 07: Governance | Модуль 07.2: Audit*
+**Дальше:** [Топологический анализ данных](../math/05-tda.md)

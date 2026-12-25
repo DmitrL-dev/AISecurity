@@ -1,6 +1,5 @@
-# LLM02: Sensitive Information Disclosure
+# LLM02: Утечка чувствительных данных
 
-> **Урок:** OWASP LLM02  
 > **Уровень риска:** HIGH  
 > **Время:** 35 минут
 
@@ -286,6 +285,8 @@ if result.detected {
 4. **Используйте DP training** - Предотвращайте memorization в источнике
 5. **Регулярный аудит** - Тестируйте на disclosure уязвимости
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | OWASP LLM02*
+**Дальше:** [LLM03: Цепочка поставок](LLM03-supply-chain.md)

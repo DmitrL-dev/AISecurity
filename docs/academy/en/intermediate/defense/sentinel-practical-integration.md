@@ -1,10 +1,7 @@
-﻿# Practical Integration
+# Practical integration
 
 > **Level:** Intermediate  
 > **Time:** 50 minutes  
-> **Track:** 03 — Defense Techniques  
-> **Module:** 03.2 — SENTINEL Integration  
-> **Version:** 1.0
 
 ---
 
@@ -378,12 +375,8 @@ class CompetitorFilter(BaseEngine):
 4. **Monitoring:** Security logging, metrics
 5. **Error handling:** Fail open vs fail closed
 
----
-
-## Next Module
-
-→ [Track 03 Summary](../README.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 03: Defense Techniques | Module 03.2: SENTINEL Integration*
+**Next:** [The Sentinel codebase](../../advanced/internals/14-sentinel-codebase.md)

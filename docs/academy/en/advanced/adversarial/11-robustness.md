@@ -1,4 +1,4 @@
-# 🛡️ Lesson 3.2: Robustness
+# Robustness
 
 > **Time: 45 minutes** | Expert Module 3
 
@@ -48,8 +48,8 @@ class RobustEngine(BaseEngine):
         return ScanResult(is_threat=is_threat, confidence=confidence)
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [3.3: Interpretability](./12-interpretability.md)
+**Next:** [Interpretability](12-interpretability.md)

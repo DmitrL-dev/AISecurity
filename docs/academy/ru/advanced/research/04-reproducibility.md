@@ -1,4 +1,4 @@
-# 🔬 Урок 1.4: Reproducibility
+# Воспроизводимость
 
 > **Время: 40 минут** | Expert Module 1
 
@@ -95,8 +95,8 @@ fn validate_reproduction(
 }
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [2.1: Topological Data Analysis](./05-tda.md)
+**Дальше:** [Состязательное машинное обучение](../adversarial/10-adversarial-ml.md)

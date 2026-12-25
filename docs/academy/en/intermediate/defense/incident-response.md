@@ -1,6 +1,5 @@
-# Incident Response for AI Systems
+# Incident response
 
-> **Lesson:** 05.3.2 - AI Incident Response  
 > **Time:** 40 minutes  
 > **Prerequisites:** Monitoring basics
 
@@ -484,6 +483,8 @@ async def handle_incident(incident):
 4. **Investigate thoroughly** - Understand the full picture
 5. **Learn continuously** - Improve from every incident
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 05.3.2*
+**Next:** [Monitoring and observability](observability.md)

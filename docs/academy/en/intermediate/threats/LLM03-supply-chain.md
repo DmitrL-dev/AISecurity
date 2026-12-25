@@ -1,6 +1,5 @@
-# LLM03: Supply Chain Vulnerabilities
+# LLM03: Supply chain
 
-> **Lesson:** 02.1.3 - Supply Chain  
 > **OWASP ID:** LLM03  
 > **Time:** 45 minutes  
 > **Risk Level:** High
@@ -374,6 +373,8 @@ if not result.is_safe:
 - "Poisoning Web-Scale Training Datasets" (Carlini et al.)
 - "BadNets: Identifying Vulnerabilities in the ML Pipeline" (Gu et al.)
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 02.1.3*
+**Next:** [LLM04: Data and model poisoning](LLM04-data-model-poisoning.md)

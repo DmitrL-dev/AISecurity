@@ -1,4 +1,4 @@
-# 📊 Lesson 4.4: Reporting
+# Reporting
 
 > **Time: 25 minutes** | Mid-Level Module 4
 
@@ -90,11 +90,8 @@ distributor.email(
 
 Congratulations on completing the **Mid-Level Path**!
 
-### Next Steps
-
-- **[Expert Path](../expert/en/)** — Research, Strange Math, contributions
-- **[Self-check exams](../../self-check/index.md)** — test your understanding (no certificate is issued)
+<!-- next -->
 
 ---
 
-*Congratulations on completing the Mid-Level Academy!*
+**Next:** [Neural networks](../ai-fundamentals/17-neural-networks.md)

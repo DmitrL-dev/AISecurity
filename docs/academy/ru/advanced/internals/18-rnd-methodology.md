@@ -1,4 +1,4 @@
-# 📰 Урок 5.1: R&D Methodology
+# Как устроен R&D
 
 > **Время: 35 минут** | Expert Module 5 — Threat Intelligence
 
@@ -177,8 +177,8 @@ Finding → Engine → Tests → PR → Release → CDN
                             signatures/jailbreaks.json
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [5.2: CVE Analysis](./19-cve-analysis.md)
+**Дальше:** [Базовая инъекция](../../labs/red-team/lab-001-basic-injection.md)

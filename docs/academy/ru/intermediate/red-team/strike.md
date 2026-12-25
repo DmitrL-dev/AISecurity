@@ -1,4 +1,4 @@
-# 🎯 Урок 4.1: STRIKE Deep Dive
+# Набор STRIKE
 
 > **Время: 35 минут** | Mid-Level Module 4
 
@@ -155,8 +155,8 @@ sentinel strike continuous \
   --alert-webhook https://slack.webhook/...
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [4.2: Custom Payloads](./14-custom-payloads.md)
+**Дальше:** [Собственные нагрузки](payloads.md)

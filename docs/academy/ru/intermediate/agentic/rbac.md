@@ -1,10 +1,7 @@
-# RBAC для AI агентов
+# Права по ролям (RBAC)
 
 > **Уровень:** Advanced  
 > **Время:** 55 минут  
-> **Трек:** 04 — Agentic Security  
-> **Модуль:** 04.3 — Trust & Authorization  
-> **Версия:** 1.0
 
 ---
 
@@ -1307,12 +1304,8 @@ impl SENTINELRBACEngine {
 | **Enforcer** | Применение decisions к actions |
 | **Audit** | Логирование всех decisions |
 
----
-
-## Следующий урок
-
-→ [Трек 05: Defense Strategies](../../05-defense-strategies/README.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Трек 04: Agentic Security | Модуль 04.3: Trust & Authorization*
+**Дальше:** [Паттерны авторизации](authorization.md)

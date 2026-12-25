@@ -1,6 +1,5 @@
-# Neural Networks for Security Practitioners
+# Neural networks
 
-> **Lesson:** 01.1.1 - Neural Network Fundamentals  
 > **Time:** 45 minutes  
 > **Level:** Beginner
 
@@ -298,6 +297,8 @@ class OutputMonitor:
 3. Attempt a gradient-based attack
 4. Measure memorization vs. generalization
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 01.1.1*
+**Next:** [Transformers](01-transformers.md)

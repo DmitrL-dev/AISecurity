@@ -1,0 +1,14 @@
+{%- assign lang = include.lang -%}
+[
+{%- assign comma = '' -%}
+{%- for tr in site.data.academy -%}{%- for mo in tr.modules -%}{%- for le in mo.lessons -%}
+{%- unless le[lang] -%}{%- continue -%}{%- endunless -%}
+{%- capture path -%}academy/{{ lang }}/{{ le.path }}.md{%- endcapture -%}
+{%- assign doc = site.pages | where: 'path', path | first -%}
+{%- assign html = doc.content | split: '<!-- next -->' | first | markdownify -%}
+{%- capture heads -%}{%- assign bits = html | split: '<h' -%}{%- for bit in bits offset: 1 -%}{%- assign level = bit | slice: 0 -%}{%- if level == '2' or level == '3' -%}{{ bit | split: '</h' | first | prepend: '<h' | strip_html | strip }}¦{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{{ comma }}
+{"url":{{ le.path | append: '.html' | jsonify }},"title":{{ le[lang] | jsonify }},"place":{{ tr.title[lang] | append: ' / ' | append: mo.title[lang] | jsonify }},"heads":{{ heads | jsonify }},"text":{{ html | strip_html | normalize_whitespace | truncate: 2500, '' | jsonify }}}
+{%- assign comma = ',' -%}
+{%- endfor -%}{%- endfor -%}{%- endfor %}
+]

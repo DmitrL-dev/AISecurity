@@ -1,4 +1,4 @@
-# 🎯 Урок 5.3: Attack Attribution
+# Кто атаковал
 
 > **Время: 35 минут** | Expert Module 5
 
@@ -98,8 +98,8 @@ fn cluster_attacks(attacks: &[Attack]) -> Vec<Vec<&Attack>> {
 
 Always use **low-medium-high confidence** labels.
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [5.4: Responsible Disclosure](./21-responsible-disclosure.md)
+**Дальше:** [Ответственное раскрытие](21-responsible-disclosure.md)

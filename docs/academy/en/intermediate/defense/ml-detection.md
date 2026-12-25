@@ -1,4 +1,4 @@
-# 🤖 Lesson 3.2: ML-based Detection
+# ML-based detection
 
 > **Time: 40 minutes** | Mid-Level Module 3
 
@@ -89,8 +89,8 @@ trainer = Trainer(
 trainer.train()
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [3.3: Performance Tuning](./11-performance-tuning.md)
+**Next:** [Fewer false positives](false-positives.md)

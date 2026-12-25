@@ -1,4 +1,4 @@
-# 🔮 Lesson 2.1: Topological Data Analysis
+# Topological data analysis
 
 > **Time: 50 minutes** | Expert Module 2 — Strange Math™
 
@@ -63,8 +63,8 @@ class TDADetector(BaseEngine):
 Normal text: embeddings form smooth manifold (few holes)
 Injection: sudden semantic shifts create "holes" in topology
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [2.2: Sheaf Coherence](./06-sheaf-coherence.md)
+**Next:** [TDA in depth](intro-tda.md)

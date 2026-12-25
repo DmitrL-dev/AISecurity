@@ -1,6 +1,5 @@
-# Persistent Homology for Attack Detection
+# Homology for detection
 
-> **Lesson:** 06.2.2 - Persistent Homology  
 > **Time:** 45 minutes  
 > **Prerequisites:** TDA Introduction
 
@@ -346,6 +345,8 @@ let results: Vec<_> = texts.iter()
 4. **Monitor in real-time** - Detect topology changes
 5. **Combine with other methods** - Part of defense-in-depth
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 06.2.2*
+**Next:** [Sheaf coherence](06-sheaf-coherence.md)

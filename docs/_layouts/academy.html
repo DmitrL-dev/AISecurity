@@ -1,0 +1,181 @@
+{%- comment -%} One layout for every page under academy/. The menu and the order come from _data/academy.yml. {%- endcomment -%}
+{%- assign parts = page.path | split: '/' -%}
+{%- assign lang = parts[1] -%}
+{%- if lang == 'ru' -%}{%- assign other = 'en' -%}{%- else -%}{%- assign lang = 'en' -%}{%- assign other = 'ru' -%}{%- endif -%}
+{%- assign t = site.data.academy_text[lang] -%}
+{%- assign prefix = 'academy/' | append: lang | append: '/' -%}
+{%- assign key = page.path | remove_first: prefix | remove: '.md' -%}
+{%- assign root = '/' | append: prefix | relative_url -%}
+{%- assign other_root = '/academy/' | append: other | append: '/' | relative_url -%}
+{%- assign previous = nil -%}{%- assign next = nil -%}{%- assign current = nil -%}{%- assign last = nil -%}
+{%- for tr in site.data.academy -%}{%- for mo in tr.modules -%}{%- for le in mo.lessons -%}
+  {%- unless le[lang] -%}{%- continue -%}{%- endunless -%}
+  {%- if current and next == nil -%}{%- assign next = le -%}{%- endif -%}
+  {%- if le.path == key -%}{%- assign current = le -%}{%- assign track = tr -%}{%- assign module = mo -%}{%- assign previous = last -%}{%- endif -%}
+  {%- assign last = le -%}
+{%- endfor -%}{%- endfor -%}{%- endfor -%}
+{%- if current == nil -%}{%- for tr in site.data.academy -%}{%- assign index = tr.id | append: '/index' -%}{%- if key == index -%}{%- assign track = tr -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+{%- assign home = false -%}{%- if key == 'index' -%}{%- assign home = true -%}{%- endif -%}
+{%- if current -%}{%- assign title = current[lang] -%}{%- elsif track -%}{%- assign title = track.title[lang] -%}{%- else -%}{%- assign title = t.home_title -%}{%- endif -%}
+{%- assign translated = true -%}{%- if current -%}{%- unless current[other] -%}{%- assign translated = false -%}{%- endunless -%}{%- endif -%}
+{%- assign other_url = page.url | remove_first: '/' | remove_first: prefix | prepend: other_root -%}
+{%- unless translated -%}{%- assign other_url = other_root -%}{%- endunless -%}
+{%- assign body = content | split: '<!-- next -->' | first -%}
+{%- assign heading_end = '</h1>' -%}
+{%- if body contains heading_end -%}{%- assign rest = body | split: heading_end -%}{%- assign first = rest | first | append: heading_end -%}{%- assign body = body | remove_first: first -%}{%- endif -%}
+{%- for note in t.notes -%}
+  {%- assign from = '<p>[!' | append: note[0] | append: ']' -%}
+  {%- capture to -%}<p class="note">{{ note[1] }}</p><p>{%- endcapture -%}
+  {%- assign body = body | replace: from, to -%}
+{%- endfor -%}
+{%- capture table -%}<div class="table" role="region" aria-label="{{ t.table }}" tabindex="0"><table>{%- endcapture -%}
+{%- assign body = body | replace: '<table>', table | replace: '</table>', '</table></div>' -%}
+{%- if current -%}
+  {%- assign summary = body | split: '</h2>' -%}{%- assign lead = module.title[lang] | append: '. ' | append: t.description | truncate: 155 -%}
+  {%- for chunk in summary offset: 1 -%}
+    {%- assign plain = chunk | split: '<h2' | first | split: '<pre' | first | replace: '</li>', '. ' | replace: '</p>', ' ' | strip_html | normalize_whitespace -%}
+    {%- if plain.size > 80 -%}{%- assign lead = plain | truncate: 155 -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if current -%}{%- assign description = title | append: '. ' | append: lead -%}{%- elsif track -%}{%- assign description = track.about[lang] | append: '. ' | append: t.description -%}{%- else -%}{%- assign description = t.description -%}{%- endif -%}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title | escape }}{% unless home %} · {{ t.home_title }}{% endunless %} · AISecurity</title>
+  <meta name="description" content="{{ description | escape }}">
+  <meta name="theme-color" content="#09110f">
+  <meta property="og:type" content="{% if current %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:url" content="{{ page.url | replace: '/index.html', '/' | absolute_url }}">
+  <meta property="og:image" content="{{ '/images/aisecurity-social.jpg' | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{ page.url | replace: '/index.html', '/' | absolute_url }}">
+  {%- if translated %}
+  <link rel="alternate" hreflang="{{ lang }}" href="{{ page.url | replace: '/index.html', '/' | absolute_url }}">
+  <link rel="alternate" hreflang="{{ other }}" href="{{ site.url }}{{ other_url }}">
+  {%- endif %}
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/academy.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script type="module" src="{{ '/assets/academy.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+</head>
+<body{% if home %} class="home"{% endif %}>
+  <a class="skip-link" href="#main">{{ t.skip }}</a>
+  <header class="masthead wrap">
+    <p class="brand"><a class="wordmark" href="{{ '/' | relative_url }}">AISecurity</a> <a href="{{ root }}"{% if home %} aria-current="page"{% endif %}>{{ t.academy }}</a></p>
+    {%- unless home %}
+    <form class="search" role="search" action="{{ root }}" method="get">
+      <input type="search" name="q" aria-label="{{ t.search }}" placeholder="{{ t.search }}" autocomplete="off" required>
+      <button>{{ t.find }}</button>
+    </form>
+    {%- endunless %}
+    <nav aria-label="AISecurity">
+      <a id="other-language" href="{{ other_url }}" lang="{{ other }}" hreflang="{{ other }}">{{ t.other }}</a>
+      <a href="https://github.com/DmitrL-dev/AISecurity">GitHub</a>
+    </nav>
+  </header>
+
+  {%- if home %}
+  <main id="main" class="wrap" tabindex="-1">
+    <h1>{{ t.home_title }}</h1>
+    <p class="lead">{{ t.home_lead }}</p>
+    <form class="search big" role="search" id="find" action="{{ root }}" method="get">
+      <label for="q">{{ t.search }}</label>
+      <div><input id="q" type="search" name="q" placeholder="{{ t.search_hint }}" autocomplete="off" data-index="{{ '/assets/academy-search-' | append: lang | append: '.json' | relative_url }}"><button>{{ t.find }}</button></div>
+      <noscript>{{ t.no_script }}</noscript>
+    </form>
+    <p id="count" class="muted" role="status"></p>
+    <ol id="results" class="results" hidden></ol>
+
+    <div id="contents">
+      <section>
+        <h2>{{ t.start }}</h2>
+        <ul class="start">
+          {%- for item in site.data.academy_text.start -%}{%- for tr in site.data.academy -%}{%- for mo in tr.modules -%}{%- for le in mo.lessons -%}{%- if le.path == item.path %}
+          <li><a href="{{ root }}{{ le.path }}.html">{{ le[lang] }}</a><span>{{ item[lang] }}</span></li>
+          {%- endif -%}{%- endfor -%}{%- endfor -%}{%- endfor -%}{%- endfor %}
+        </ul>
+      </section>
+      <section>
+        <h2>{{ t.all }}</h2>
+        <nav class="jump" aria-label="{{ t.all }}">
+          {%- for tr in site.data.academy %}<a href="#{{ tr.id }}">{{ tr.title[lang] }}</a>{% endfor -%}
+        </nav>
+        {%- for tr in site.data.academy %}
+        <section class="track" id="{{ tr.id }}">
+          <h3>{{ tr.title[lang] }}</h3>
+          <p class="muted">{{ tr.about[lang] }}</p>
+          <div class="modules">
+            {%- for mo in tr.modules %}
+            <div><h4>{{ mo.title[lang] }}</h4><ul>
+              {%- for le in mo.lessons -%}{%- if le[lang] %}<li><a href="{{ root }}{{ le.path }}.html">{{ le[lang] }}</a></li>{% endif -%}{%- endfor -%}
+            </ul></div>
+            {%- endfor %}
+          </div>
+        </section>
+        {%- endfor %}
+      </section>
+    </div>
+  </main>
+  {%- else %}
+  <div class="page wrap">
+    <nav class="menu" aria-label="{{ t.all }}">
+      {%- if track %}
+      <h2>{{ track.title[lang] }}</h2>
+      <ul>
+        {%- for mo in track.modules -%}
+        {%- assign first_lesson = nil -%}{%- for le in mo.lessons -%}{%- if le[lang] and first_lesson == nil -%}{%- assign first_lesson = le -%}{%- endif -%}{%- endfor %}
+        <li><a class="module{% if mo == module %} open{% endif %}" href="{{ root }}{{ first_lesson.path }}.html">{{ mo.title[lang] }}</a>
+          {%- if mo == module %}
+          <ul>
+            {%- for le in mo.lessons -%}{%- if le[lang] %}<li><a href="{{ root }}{{ le.path }}.html"{% if le.path == key %} aria-current="page"{% endif %}>{{ le[lang] }}</a></li>{% endif -%}{%- endfor -%}
+          </ul>
+          {%- endif %}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      <p><a href="{{ root }}">{{ t.all }}</a></p>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <p class="crumbs">{% if module %}<a href="{{ root }}#{{ track.id }}">{{ track.title[lang] }}</a> <span aria-hidden="true">/</span> {{ module.title[lang] }}{% else %}<a href="{{ root }}">{{ t.all }}</a>{% endif %}</p>
+      <article>
+        <h1>{{ title }}</h1>
+        {%- unless current == nil or current.checked %}
+        <p class="status">{{ t.archive }}</p>
+        {%- endunless %}
+        {{ body }}
+      </article>
+      {%- if current %}
+      <nav class="pager" aria-label="{{ t.previous }}, {{ t.next }}">
+        {%- if previous %}<a rel="prev" href="{{ root }}{{ previous.path }}.html"><span>{{ t.previous }}</span> {{ previous[lang] }}</a>{% endif -%}
+        {%- if next %}<a rel="next" href="{{ root }}{{ next.path }}.html"><span>{{ t.next }}</span> {{ next[lang] }}</a>{% endif -%}
+      </nav>
+      <p class="edit"><a href="https://github.com/DmitrL-dev/AISecurity/blob/main/docs/{{ page.path }}">{{ t.edit }}</a></p>
+      {%- endif %}
+    </main>
+
+    {%- assign chunks = body | split: '<h2 id="' -%}
+    {%- if chunks.size > 3 %}
+    <nav class="toc" aria-label="{{ t.on_page }}">
+      <h2>{{ t.on_page }}</h2>
+      <ul>
+        {%- for chunk in chunks offset: 1 -%}
+        {%- assign id = chunk | split: '"' | first -%}
+        {%- assign label = chunk | split: '</h2>' | first | split: '">' | shift | join: '">' | strip_html %}
+        <li><a href="#{{ id }}">{{ label }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    {%- endif %}
+  </div>
+  {%- endif %}
+
+  <footer class="wrap">
+    <p>{{ t.safe }}</p>
+    <p>{{ t.live }}: <a href="https://spectorn.ai/">Spectorn</a></p>
+  </footer>
+</body>
+</html>

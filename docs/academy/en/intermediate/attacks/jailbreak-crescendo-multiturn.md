@@ -1,7 +1,5 @@
-# Crescendo Multi-Turn Attack
+# Crescendo over many turns
 
-> **Track:** 03 — Attack Vectors  
-> **Lesson:** 22  
 > **Level:** Expert  
 > **Time:** 30 minutes  
 > **Source:** Microsoft Research 2024, PyRIT Framework
@@ -426,8 +424,8 @@ if result.is_escalating:
 - [Multi-Turn Jailbreak Strategies](https://arxiv.org/)
 - [Conversation-Level Safety](https://anthropic.com/research)
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [Track 04: Agentic Security](../../04-agentic-security/README.md)
+**Next:** [Many-shot jailbreaking](jailbreak-many-shot.md)

@@ -1,10 +1,9 @@
-﻿# Plan-Execute Pattern
+<!-- {% raw %} -->
+
+# Plan and execute
 
 > **Level:** Intermediate  
 > **Time:** 35 minutes  
-> **Track:** 04 — Agentic Security  
-> **Module:** 04.1 — Agent Architectures  
-> **Version:** 1.0
 
 ---
 
@@ -333,12 +332,10 @@ for step in &plan.steps {
 3. **Threats:** Plan injection, goal hijacking
 4. **Defense:** Plan validation, sandboxing, HITL
 
----
+<!-- {% endraw %} -->
 
-## Next Lesson
-
-→ [03. Multi-Agent Systems](03-multi-agent-systems.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 04: Agentic Security | Module 04.1: Agent Architectures*
+**Next:** [Multi-agent systems](multi-agent.md)

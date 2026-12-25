@@ -1,4 +1,4 @@
-# 🔬 Lesson 5.1: R&D Methodology
+# R&D method
 
 > **Time: 35 minutes** | Expert Module 5
 
@@ -59,8 +59,8 @@ Evening:
 [Technical details]
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [5.2: CVE Analysis](./19-cve-analysis.md)
+**Next:** [Basic prompt injection](../../labs/red-team/lab-001-basic-injection.md)

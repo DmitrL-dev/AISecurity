@@ -1,4 +1,4 @@
-# 📚 Lesson 3.2: RAG Security
+# RAG and untrusted documents
 
 > **Time: 25 minutes** | Level: Beginner
 
@@ -93,8 +93,8 @@ fn rag_query(engine: &SentinelEngine, question: &str) -> String {
 3. **Scan at ingestion AND retrieval**
 4. **SENTINEL detects poisoned content**
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [3.3: Detection Engineering](./10-detection-engineering.md)
+**Next:** [Protecting a chatbot](05-protecting-chatbot.md)

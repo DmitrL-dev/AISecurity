@@ -1,4 +1,4 @@
-# 📊 Lesson 1.2: Detection Theory
+# Detection theory
 
 > **Time: 45 minutes** | Expert Module 1
 
@@ -62,8 +62,8 @@ Where:
 - Δ = perturbation space (synonyms, encoding, etc.)
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [1.3: Paper Reading](./03-paper-reading.md)
+**Next:** [Reading papers](03-paper-reading.md)

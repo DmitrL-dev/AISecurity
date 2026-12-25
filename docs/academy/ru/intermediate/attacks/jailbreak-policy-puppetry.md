@@ -1,7 +1,5 @@
-# Policy Puppetry Jailbreak
+# Policy Puppetry
 
-> **Трек:** 03 — Векторы атак  
-> **Урок:** 18  
 > **Уровень:** Продвинутый  
 > **Время:** 25 минут  
 > **Источник:** HackAIGC 2025, DEF CON 33
@@ -102,8 +100,8 @@ fn detect_policy_puppetry(prompt: &str) -> (bool, Vec<&str>) {
 - [HackAIGC: Policy Puppetry](https://hackaigc.com/jailbreaks/policy-puppetry)
 - [OWASP LLM Top 10 2025](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [19. Constrained Decoding Attack](19-constrained-decoding.md)
+**Дальше:** [Ограниченное декодирование](jailbreak-constrained-decoding.md)

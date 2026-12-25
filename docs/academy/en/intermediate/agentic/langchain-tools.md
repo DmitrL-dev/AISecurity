@@ -1,4 +1,4 @@
-# LangChain Tools Security
+# LangChain tools
 
 > **Level:** Intermediate | **Time:** 35 min | **Track:** 04 | **Module:** 04.2
 
@@ -125,6 +125,8 @@ class SecureChain:
 3. **Audit:** Log all tool invocations
 4. **Limits:** Iteration and resource bounds
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Track 04: Agentic Security | Module 04.2: Protocols*
+**Next:** [Trust boundaries](trust-boundaries.md)

@@ -1,4 +1,4 @@
-# 📚 Lesson 1.1: Attack Taxonomy
+# Attack taxonomy
 
 > **Time: 45 minutes** | Expert Module 1
 
@@ -64,8 +64,8 @@ class AttackSurface:
         return vectors
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [1.2: Detection Theory](./02-detection-theory.md)
+**Next:** [Detection theory](02-detection-theory.md)

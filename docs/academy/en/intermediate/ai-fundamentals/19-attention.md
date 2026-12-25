@@ -1,6 +1,5 @@
-# Attention Mechanisms and Security
+# Attention and security
 
-> **Lesson:** 01.2.1 - Attention Mechanisms  
 > **Time:** 45 minutes  
 > **Prerequisites:** Neural Network basics
 
@@ -420,6 +419,8 @@ if result.hijack_detected:
 4. **Visualize for debugging** - Heatmaps show attack patterns
 5. **Combine with other signals** - Part of defense-in-depth
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 01.2.1*
+**Next:** [Sampling and decoding](16-sampling-decoding.md)

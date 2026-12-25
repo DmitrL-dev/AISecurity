@@ -1,10 +1,7 @@
-# Mapper Algorithm for LLM Security
+# Алгоритм Mapper
 
 > **Level:** Expert  
 > **Время:** 60 минут  
-> **Track:** 06 — Mathematical Foundations  
-> **Module:** 06.1 — TDA (Topological Data Analysis)  
-> **Version:** 1.0
 
 ---
 
@@ -1130,12 +1127,8 @@ println!("Recommendation: {}", result["recommendation"]);
 | **Graph** | Connects clusters with shared points |
 | **Anomaly Обнаружение** | Topology changes indicate attacks |
 
----
-
-## Next Lesson
-
-→ [03. TDA for Embeddings](03-tda-for-embeddings.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy (RU) | Track 06: Mathematical Foundations | Module 06.1: TDA*
+**Дальше:** [Устойчивые гомологии](persistent-homology.md)

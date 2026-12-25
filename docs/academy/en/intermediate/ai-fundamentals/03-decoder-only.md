@@ -1,10 +1,7 @@
-﻿# Decoder-Only Models: GPT, LLaMA, Claude
+# Decoder-only models
 
 > **Level:** Beginner  
 > **Time:** 60 minutes  
-> **Track:** 01 — AI Fundamentals  
-> **Module:** 01.1 — Model Types  
-> **Version:** 1.0
 
 ---
 
@@ -865,12 +862,8 @@ In this lesson we learned:
 
 **Key takeaway:** Decoder-only models are the foundation of modern chatbots and generative AI. Their autoregressive nature creates powerful generation capabilities, but also makes them vulnerable to prompt injection, requiring sophisticated protection.
 
----
-
-## Next Lesson
-
-→ [04. Encoder-Decoder Models: T5, BART](04-encoder-decoder.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 01: AI Fundamentals | Module 01.1: Model Types*
+**Next:** [Encoder-decoder models](04-encoder-decoder.md)

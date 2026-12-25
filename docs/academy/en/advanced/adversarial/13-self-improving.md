@@ -1,4 +1,4 @@
-# 🔄 Lesson 3.4: Self-Improving Systems
+# Self-improving systems
 
 > **Time: 45 minutes** | Expert Module 3
 
@@ -54,8 +54,8 @@ class AdaptiveEngine(BaseEngine):
             self.learned_patterns.append(pattern)
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [4.1: SENTINEL Codebase](./14-sentinel-codebase.md)
+**Next:** [Red teaming AI](../red-team/red-teaming.md)

@@ -1,6 +1,5 @@
-# System Prompt Design
+# Проектирование системного промпта
 
-> **Урок:** 05.1.1 - System Prompt Security  
 > **Время:** 40 минут  
 > **Пререквизиты:** Prompt Injection basics
 
@@ -343,6 +342,8 @@ fn generate_response(user_message: &str) -> String {
 4. **Test regularly** — Use adversarial testing
 5. **Don't reveal defenses** — Generic refusals
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Урок 05.1.1*
+**Дальше:** [Проверка входных данных](input-filtering.md)

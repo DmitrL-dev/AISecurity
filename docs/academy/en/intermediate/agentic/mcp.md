@@ -1,6 +1,5 @@
-﻿# MCP Protocol Security
+# MCP security
 
-> **Lesson:** 04.2.1 - Model Context Protocol  
 > **Time:** 45 minutes  
 > **Prerequisites:** Agent basics, Tool Security
 
@@ -493,6 +492,8 @@ if resource_result.detected {
 4. **Limit capabilities** - Only grant what's necessary
 5. **Audit everything** - Log all operations for forensics
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 04.2.1*
+**Next:** [Agent-to-agent protocol](a2a.md)

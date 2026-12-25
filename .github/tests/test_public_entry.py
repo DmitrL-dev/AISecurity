@@ -37,8 +37,8 @@ class PublicEntryTests(unittest.TestCase):
         hrefs = {a["href"] for tag, a in self.page.elements if tag == "a"}
         for required in (
             "https://spectorn.ai/",
-            "https://github.com/DmitrL-dev/AISecurity/blob/main/docs/academy/en/index.md",
-            "https://github.com/DmitrL-dev/AISecurity/blob/main/docs/academy/ru/index.md",
+            "https://dmitrl-dev.github.io/AISecurity/academy/en/",
+            "https://dmitrl-dev.github.io/AISecurity/academy/ru/",
             "https://github.com/DmitrL-dev/AISecurity/tree/main/tools/guard-lab#install-linux-x86-64--python-311",
         ):
             self.assertIn(required, hrefs)

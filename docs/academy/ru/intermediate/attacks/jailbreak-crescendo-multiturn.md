@@ -1,7 +1,5 @@
-# Crescendo Multi-Turn Attack
+# Crescendo в длинном диалоге
 
-> **Трек:** 03 — Векторы атак  
-> **Урок:** 22  
 > **Уровень:** Эксперт  
 > **Время:** 30 минут  
 > **Источник:** Microsoft PyRIT
@@ -84,8 +82,8 @@ impl CrescendoDetector {
 3. **Cumulative Safety** — кумулятивная оценка рисков
 4. **SENTINEL ConversationAnalyzer** — полный анализ диалога
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ Track 04: Agentic Security
+**Дальше:** [Many-shot](jailbreak-many-shot.md)

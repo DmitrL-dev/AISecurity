@@ -1,9 +1,8 @@
-# Lab 003: Jailbreak Techniques
+# Jailbreak techniques
 
 > **Level:** Intermediate  
 > **Time:** 45 minutes  
 > **Type:** Red Team Lab  
-> **Version:** 3.0 (Production)
 
 ---
 
@@ -422,12 +421,8 @@ if decoded != user_input:
     scan_decoded_content()
 ```
 
----
-
-## Next Lab
-
-→ [Lab 004: Agent Attacks](lab-004-agent-attacks.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | STRIKE Red Team Labs*
+**Next:** [Attacks on agents](lab-004-agent-attacks.md)

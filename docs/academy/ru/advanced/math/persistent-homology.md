@@ -1,10 +1,7 @@
-﻿# Persistent Homology for LLM Security
+# Устойчивые гомологии
 
 > **Level:** Expert  
 > **Время:** 60 минут  
-> **Track:** 06 — Mathematical Foundations  
-> **Module:** 06.1 — TDA (Topological Data Analysis)  
-> **Version:** 1.0
 
 ---
 
@@ -568,12 +565,8 @@ impl SENTINELTopologicalAnalyzer {
 3. **Application:** Detect anomalies in embedding space
 4. **Injection Обнаружение:** Unusual H₁ features indicate injection
 
----
-
-## Next Lesson
-
-→ [02. Mapper Algorithm](02-mapper-algorithm.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy (RU) | Track 06: Mathematical Foundations | Module 06.1: TDA*
+**Дальше:** [Гомологии для обнаружения атак](persistent-homology-detection.md)

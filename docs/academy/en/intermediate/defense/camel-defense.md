@@ -1,7 +1,5 @@
-# CaMeL Defense
+# CaMeL
 
-> **Track:** 05 — Defense Strategies  
-> **Lesson:** 31  
 > **Level:** Advanced  
 > **Time:** 25 minutes  
 > **Source:** arXiv 2025, ICLR 2026
@@ -164,8 +162,8 @@ class CaMeLIntegration:
 - [CaMeL: Capability-Mediated LLM Safety](https://arxiv.org/)
 - [OWASP Agentic Security](https://owasp.org/agentic-security)
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [32. SecAlign Defense](32-secalign.md)
+**Next:** [SecAlign](secalign.md)

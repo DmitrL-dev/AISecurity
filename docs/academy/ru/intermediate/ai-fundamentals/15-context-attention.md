@@ -1,10 +1,7 @@
-# Context Window и Attention
+# Окно контекста и внимание
 
 > **Уровень:** Beginner  
 > **Время:** 35 минут  
-> **Трек:** 01 — AI Fundamentals  
-> **Модуль:** 01.3 — Key Concepts  
-> **Версия:** 1.0
 
 ---
 
@@ -165,12 +162,8 @@ fn main() {
 3. **Long context:** New techniques для 100K+ tokens
 4. **Security:** Attention dilution, needle attacks
 
----
-
-## Следующий урок
-
-→ [03. Sampling and Decoding](03-sampling-decoding.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Трек 01: AI Fundamentals | Модуль 01.3: Key Concepts*
+**Дальше:** [Внимание и безопасность](19-attention.md)

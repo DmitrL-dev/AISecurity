@@ -1,6 +1,5 @@
-# Trust Boundaries in Agentic Systems
+# Trust boundaries
 
-> **Lesson:** 04.1.1 - Trust Boundaries  
 > **Time:** 45 minutes  
 > **Prerequisites:** Agent architectures
 
@@ -447,6 +446,8 @@ if tool_result.detected {
 4. **Classify data sensitivity** - Control what can cross
 5. **Log everything** - Audit trail for forensics
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 04.1.1*
+**Next:** [Trust zones](trust-zones.md)

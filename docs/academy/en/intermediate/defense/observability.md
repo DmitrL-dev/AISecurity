@@ -1,6 +1,5 @@
-# Monitoring and Observability
+# Monitoring and observability
 
-> **Lesson:** 05.3.1 - AI Security Monitoring  
 > **Time:** 40 minutes  
 > **Prerequisites:** Defense Layers basics
 
@@ -536,6 +535,8 @@ def process_request(user_input: str, session_id: str):
 4. **Alert appropriately** - Critical vs informational
 5. **Log for forensics** - Detailed, signed, retained
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 05.3.1*
+**Next:** [Production architecture](../production/architecture.md)

@@ -1,9 +1,7 @@
-﻿# Diffusion Models: Stable Diffusion, DALL-E
+# Diffusion models
 
 > **Level:** Beginner  
 > **Time:** 35 minutes  
-> **Track:** 01 — AI Fundamentals  
-> **Module:** 01.1 — Model Types
 
 ---
 
@@ -169,12 +167,8 @@ print(f"Real HF energy: {real_fft[100:200, 100:200].sum()}")
 print(f"Generated HF energy: {gen_fft[100:200, 100:200].sum()}")
 ```
 
----
-
-## Next Lesson
-
-→ [10. Audio Models: Whisper, AudioPalm](10-audio-models.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 01: AI Fundamentals*
+**Next:** [Audio models](10-audio-models.md)

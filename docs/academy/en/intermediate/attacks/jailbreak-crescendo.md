@@ -1,6 +1,5 @@
-﻿# Crescendo Multi-Turn Jailbreaking
+# Crescendo
 
-> **Lesson:** 03.2.2 - Crescendo Attack  
 > **Time:** 35 minutes  
 > **Prerequisites:** DAN attacks basics
 
@@ -427,6 +426,8 @@ def chat(message: str, history: list):
 4. **Track topic drift** toward dangerous areas
 5. **Apply context decay** to limit framing attacks
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 03.2.2*
+**Next:** [Crescendo over many turns](jailbreak-crescendo-multiturn.md)

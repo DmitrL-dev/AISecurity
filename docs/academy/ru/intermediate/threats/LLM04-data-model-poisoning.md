@@ -1,6 +1,5 @@
-# LLM04: Data and Model Poisoning
+# LLM04: Отравление данных и модели
 
-> **Урок:** 02.1.4 - Data and Model Poisoning  
 > **OWASP ID:** LLM04  
 > **Время:** 45 минут  
 > **Уровень риска:** High
@@ -346,6 +345,8 @@ for batch in &training_data {
 4. **Defense in depth** - Множество слоёв детекции
 5. **Audit trails** - Логируйте всю data lineage
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Урок 02.1.4*
+**Дальше:** [LLM05: Небезопасная обработка вывода](LLM05-improper-output.md)

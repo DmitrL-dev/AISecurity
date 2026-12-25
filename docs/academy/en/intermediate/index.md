@@ -2,8 +2,8 @@
 
 Production-ready AI security knowledge. For security engineers and senior developers.
 
-!!! info "Prerequisites"
-    Complete the [Beginner track](../beginner/index.md) or have equivalent experience.
+> [!NOTE]
+> **Prerequisites.** Complete the [Beginner track](../beginner/index.md) or have equivalent experience.
 
 ## Modules
 

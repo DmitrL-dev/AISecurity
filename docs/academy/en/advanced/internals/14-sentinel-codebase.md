@@ -1,4 +1,4 @@
-# 📁 Lesson 4.1: SENTINEL Codebase
+# The Sentinel codebase
 
 > **Time: 40 minutes** | Expert Module 4
 
@@ -61,8 +61,8 @@ pre-commit install
 pytest
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [4.2: Engine Development](./15-engine-development.md)
+**Next:** [Writing an engine](15-engine-development.md)

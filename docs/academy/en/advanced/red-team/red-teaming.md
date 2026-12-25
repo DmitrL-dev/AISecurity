@@ -1,10 +1,9 @@
-# Red Teaming for AI Security
+<!-- {% raw %} -->
+
+# Red teaming AI
 
 > **Level:** Advanced  
 > **Time:** 60 minutes  
-> **Track:** 06 — Advanced  
-> **Module:** 06.1 — Red Teaming  
-> **Version:** 1.0
 
 ---
 
@@ -317,12 +316,10 @@ class SENTINELRedTeamEngine:
 | **Campaign** | Campaign management |
 | **Framework** | Full red team |
 
----
+<!-- {% endraw %} -->
 
-## Next Lesson
-
-→ [Track 07: Governance](../../07-governance/README.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 06: Advanced | Module 06.1: Red Teaming*
+**Next:** [CVE analysis](../threat-intel/19-cve-analysis.md)

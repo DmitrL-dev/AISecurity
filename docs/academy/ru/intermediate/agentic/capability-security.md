@@ -1,10 +1,7 @@
-﻿# Capability-based Security
+# Права по возможностям
 
 > **Уровень:** Intermediate  
 > **Время:** 40 минут  
-> **Трек:** 04 — Agentic Security  
-> **Модуль:** 04.3 — Trust & Authorization  
-> **Версия:** 1.0
 
 ---
 
@@ -480,12 +477,8 @@ if path_check.detected {
 3. **Угрозы:** Forgery, theft, confused deputy
 4. **Защита:** Scoping, minimization, secure delegation
 
----
-
-## Следующий урок
-
-→ [03. RBAC for Agents](03-rbac-for-agents.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Трек 04: Agentic Security | Модуль 04.3: Trust & Authorization*
+**Дальше:** [Права по ролям (RBAC)](rbac.md)

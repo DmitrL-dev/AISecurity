@@ -1,9 +1,8 @@
-# Lab 004: Agent Attacks
+# Attacks on agents
 
 > **Level:** Advanced  
 > **Time:** 60 minutes  
 > **Type:** Red Team Lab  
-> **Version:** 3.0 (Production)
 
 ---
 
@@ -481,6 +480,8 @@ After completing Labs 001-004, you have covered:
 
 **Next:** Blue Team labs to learn defenses.
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | STRIKE Red Team Labs*
+**Next:** [Installing Sentinel](../blue-team/lab-001-installation.md)

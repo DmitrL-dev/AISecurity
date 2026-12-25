@@ -1,6 +1,5 @@
-# Embeddings and Vector Spaces
+# Embeddings and vector spaces
 
-> **Lesson:** 01.2.3 - Vector Embeddings  
 > **Time:** 40 minutes  
 > **Prerequisites:** Tokenization basics
 
@@ -440,6 +439,8 @@ def process_input(text: str):
 4. **Use ensembles** - Multiple models improve robustness
 5. **Combine with other methods** - Part of defense-in-depth
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 01.2.3*
+**Next:** [Context window and attention](15-context-attention.md)

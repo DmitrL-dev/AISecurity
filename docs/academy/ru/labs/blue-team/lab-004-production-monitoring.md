@@ -1,9 +1,10 @@
-# Лаб 004: Production Monitoring
+<!-- {% raw %} -->
+
+# Мониторинг в эксплуатации
 
 > **Уровень:** Продвинутый  
 > **Время:** 60 минут  
 > **Тип:** Blue Team Lab  
-> **Версия:** 1.0
 
 ---
 
@@ -516,6 +517,10 @@ print_score_box(
 
 **Дальше:** попробуйте [экзамены для самопроверки](../../self-check/index.md). Сертификат не выдаётся.
 
+<!-- {% endraw %} -->
+
+<!-- next -->
+
 ---
 
-*AI Security Academy | SENTINEL Blue Team Labs*
+**Дальше:** [Начальный уровень](../../self-check/beginner-exam.md)

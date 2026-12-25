@@ -29,7 +29,7 @@
 ## Проверьте гипотезу на публичном ядре
 
 Для оценки размеченных входов откройте
-[инструкцию по установке и демо Guard Lab](../../../tools/guard-lab/README.md#install-linux-x86-64--python-311).
+[инструкцию по установке и демо Guard Lab](https://github.com/DmitrL-dev/AISecurity/blob/main/tools/guard-lab/README.md#install-linux-x86-64--python-311).
 Он отдельно показывает пропуски, ложные срабатывания и ошибки исполнения, не включая
 в отчёт исходные тексты. Начните с Linux x86-64 и Python 3.11: установка собирает
 нативный код и скачивает зависимости. Аккаунт, API-ключ и GPU не нужны.
@@ -47,6 +47,6 @@
 Выполняйте упражнения только на своих системах или с явным разрешением владельца.
 Для публикации результатов используйте синтетические примеры; не размещайте
 настоящие секреты и приватные данные клиентов. Об уязвимостях сообщайте по
-[политике безопасности](../../../SECURITY.md).
+[политике безопасности](https://github.com/DmitrL-dev/AISecurity/blob/main/SECURITY.md).
 
-[Справочник движков](../../reference/engines.md) · [Статья Sentinel Lattice (PDF)](../../../papers/sentinel-lattice/main.pdf) · [Публичный код](../../../sentinel-core/README.md) · [Как помочь проекту](../../CONTRIBUTING.md)
+[Справочник движков](../../reference/engines.md) · [Статья Sentinel Lattice (PDF)](https://github.com/DmitrL-dev/AISecurity/blob/main/papers/sentinel-lattice/main.pdf) · [Публичный код](https://github.com/DmitrL-dev/AISecurity/blob/main/sentinel-core/README.md) · [Как помочь проекту](../../CONTRIBUTING.md)

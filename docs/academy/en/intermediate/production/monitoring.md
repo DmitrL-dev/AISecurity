@@ -1,4 +1,4 @@
-# 📊 Lesson 2.4: Monitoring & Observability
+# Monitoring
 
 > **Time: 35 minutes** | Mid-Level Module 2
 
@@ -158,8 +158,8 @@ groups:
 4. **OpenTelemetry** — for distributed tracing
 5. **Alerting** — proactive incident response
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [3.1: Custom Engines](./09-custom-engines.md)
+**Next:** [SIEM](siem-integration.md)

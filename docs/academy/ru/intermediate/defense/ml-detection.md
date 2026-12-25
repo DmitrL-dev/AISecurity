@@ -1,4 +1,4 @@
-# 🚀 Урок 3.2: ML-based Detection
+# Обнаружение с помощью ML
 
 > **Время: 40 минут** | Mid-Level Module 3
 
@@ -119,8 +119,8 @@ let mut trainer = Trainer::new(
 trainer.train()?;
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [3.3: Performance Tuning](./11-performance-tuning.md)
+**Дальше:** [Меньше ложных срабатываний](false-positives.md)

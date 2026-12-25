@@ -1,4 +1,4 @@
-# 🔍 Lesson 3.3: Interpretability
+# Interpretability
 
 > **Time: 40 minutes** | Expert Module 3
 
@@ -57,8 +57,8 @@ class ExplainedResult(ScanResult):
             return f"High similarity ({self.confidence:.0%}) to known attacks"
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [3.4: Self-Improving Systems](./13-self-improving.md)
+**Next:** [Self-improving systems](13-self-improving.md)

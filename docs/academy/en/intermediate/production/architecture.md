@@ -1,4 +1,4 @@
-# 🏗️ Lesson 1.1: Production Architecture
+# Production architecture
 
 > **Time: 45 minutes** | Mid-Level Module 1
 
@@ -91,8 +91,8 @@ from sentinel import scan
 | 100-1000 RPS | Sidecar mode |
 | >1000 RPS | Gateway + horizontal scale |
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [1.2: Docker Deployment](./02-docker-deployment.md)
+**Next:** [Docker](docker.md)

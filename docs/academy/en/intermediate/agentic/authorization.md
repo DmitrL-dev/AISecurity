@@ -1,6 +1,5 @@
-# Agent Authorization Patterns
+# Authorization patterns
 
-> **Lesson:** 04.2.1 - Authorization for Agents  
 > **Time:** 45 minutes  
 > **Prerequisites:** Agentic System Basics
 
@@ -486,6 +485,8 @@ if result.detected {
 4. **Audit everything** - Log all decisions for forensics
 5. **Support escalation** - But require human approval
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 04.2.1*
+**Next:** [Direct prompt injection](../attacks/prompt-injection-direct.md)

@@ -1,7 +1,5 @@
-# ZEDD Defense
+# ZEDD
 
-> **Трек:** 05 — Стратегии защиты  
-> **Урок:** 33  
 > **Уровень:** Эксперт
 
 ---
@@ -81,3 +79,9 @@ Phase 4 защита:
 - **CaMeL** — разделение capabilities
 - **SecAlign** — preference training
 - **ZEDD** — embedding drift detection
+
+<!-- next -->
+
+---
+
+**Дальше:** [Автоматическое реагирование](automated-response.md)

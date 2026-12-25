@@ -1,10 +1,7 @@
-﻿# Context Window and Attention
+# Context window and attention
 
 > **Level:** Beginner  
 > **Time:** 35 minutes  
-> **Track:** 01 — AI Fundamentals  
-> **Module:** 01.3 — Key Concepts  
-> **Version:** 1.0
 
 ---
 
@@ -160,12 +157,8 @@ if result.attention_dilution_risk:
 3. **Long context:** New techniques for 100K+ tokens
 4. **Security:** Attention dilution, needle attacks
 
----
-
-## Next Lesson
-
-→ [03. Sampling and Decoding](03-sampling-decoding.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 01: AI Fundamentals | Module 01.3: Key Concepts*
+**Next:** [Attention and security](19-attention.md)

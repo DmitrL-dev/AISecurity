@@ -1,0 +1,67 @@
+# Words of the academy pages that are not part of a lesson.
+en:
+  academy: Academy
+  home_title: AI security academy
+  home_lead: How AI applications and agents get attacked, and how to defend them. Free, in English and Russian, nothing to install.
+  description: Free AI security lessons on prompt injection, agents, MCP, RAG and jailbreaks, with labs and self-check questions.
+  skip: Skip to the text
+  other: По-русски
+  search: Search lessons
+  find: Search
+  search_hint: "Try: MCP, invisible text, agent memory"
+  no_script: Search needs JavaScript. All lessons are listed below.
+  start: Start here
+  all: All lessons
+  on_page: On this page
+  previous: Previous
+  next: Next
+  edit: Improve this lesson on GitHub
+  archive: From the archive. Product names, commands and figures in this lesson have not been rechecked.
+  table: Table, scrolls sideways
+  lessons: lessons
+  safe: Try attacks only on systems you own or are allowed to test.
+  live: Protect a live application
+  missing: This page does not exist
+  missing_text: The lesson may have moved. Look for it by name.
+  notes: {NOTE: Note, TIP: Tip, IMPORTANT: Important, WARNING: Warning, CAUTION: Caution}
+ru:
+  academy: Академия
+  home_title: Академия безопасности ИИ
+  home_lead: Как атакуют приложения и агентов с ИИ и как их защитить. Бесплатно, на русском и английском, ничего не нужно устанавливать.
+  description: "Бесплатные уроки по безопасности ИИ: prompt injection, агенты, MCP, RAG и джейлбрейки, лабораторные и вопросы для самопроверки."
+  skip: К тексту урока
+  other: In English
+  search: Поиск по урокам
+  find: Найти
+  search_hint: "Например: MCP, невидимый текст, память агента"
+  no_script: Для поиска нужен JavaScript. Все уроки перечислены ниже.
+  start: С чего начать
+  all: Все уроки
+  on_page: На этой странице
+  previous: Назад
+  next: Дальше
+  edit: Поправить этот урок на GitHub
+  archive: Урок из архива. Названия продуктов, команды и цифры в нём заново не проверялись.
+  table: Таблица, прокручивается вбок
+  lessons: уроков
+  safe: Пробуйте атаки только на своих системах или там, где вам это разрешили.
+  live: Защитить работающее приложение
+  missing: Такой страницы нет
+  missing_text: Возможно, урок переехал. Найдите его по названию.
+  notes: {NOTE: Заметка, TIP: Совет, IMPORTANT: Важно, WARNING: Внимание, CAUTION: Осторожно}
+start:
+  - path: beginner/01-prompt-injection
+    en: How a stranger's text turns into a command for the model
+    ru: Как чужой текст становится командой для модели
+  - path: intermediate/agentic/malicious-skills
+    en: How an installed skill gets your agent to run someone else's code
+    ru: Как установленный скилл заставляет агента запустить чужой код
+  - path: beginner/09-rag-security
+    en: What a retrieved document can bring in with it
+    ru: Что может принести с собой найденный документ
+  - path: intermediate/agentic/tool-using-agents
+    en: Where the model's answer becomes an action
+    ru: Где ответ модели становится действием
+  - path: intermediate/agentic/memory
+    en: How a saved note becomes an attack tomorrow
+    ru: Как сохранённая запись завтра становится атакой

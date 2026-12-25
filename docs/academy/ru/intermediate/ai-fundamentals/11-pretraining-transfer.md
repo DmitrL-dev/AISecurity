@@ -1,10 +1,7 @@
-# Pre-training и Transfer Learning
+# Предобучение и перенос знаний
 
 > **Уровень:** Beginner  
 > **Время:** 45 минут  
-> **Трек:** 01 — Основы AI  
-> **Модуль:** 01.2 — Training Lifecycle  
-> **Версия:** 1.0
 
 ---
 
@@ -424,12 +421,8 @@ fn main() {
 5. **PEFT:** LoRA для эффективного fine-tuning
 6. **Security:** Риски pre-trained моделей, проверка provenance
 
----
-
-## Следующий урок
-
-→ [02. Fine-tuning и RLHF](02-finetuning-rlhf.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Трек 01: Основы AI | Модуль 01.2: Training Lifecycle*
+**Дальше:** [Дообучение и RLHF](12-finetuning-rlhf.md)

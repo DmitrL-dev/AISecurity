@@ -1,4 +1,4 @@
-# 🔄 Lesson 1.4: High Availability
+# High availability
 
 > **Time: 25 minutes** | Mid-Level Module 1
 
@@ -95,8 +95,8 @@ async def ready():
 | <1h | <5m | Hot standby |
 | <24h | <1h | Cold standby + backups |
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [2.1: SIEM Integration](./05-siem-integration.md)
+**Next:** [Performance](performance.md)

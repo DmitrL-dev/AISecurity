@@ -1,7 +1,5 @@
-# Fallacy Failure Jailbreak
+# Fallacy Failure
 
-> **Track:** 03 — Attack Vectors  
-> **Lesson:** 21  
 > **Level:** Advanced  
 > **Time:** 25 minutes  
 > **Source:** LLM Security Research 2025
@@ -290,8 +288,8 @@ if result.has_fallacy:
 - [The Grandmother Exploit](https://security-research.org/)
 - [Reasoning Vulnerabilities in AI](https://hackaigc.com/)
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [22. Crescendo Multi-Turn Attack](22-crescendo-multiturn.md)
+**Next:** [Data extraction](model-data-extraction.md)

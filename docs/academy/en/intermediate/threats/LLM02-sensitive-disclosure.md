@@ -1,6 +1,5 @@
-# LLM02: Sensitive Information Disclosure
+# LLM02: Sensitive information disclosure
 
-> **Lesson:** OWASP LLM02  
 > **Risk Level:** HIGH  
 > **Time:** 35 minutes
 
@@ -270,6 +269,8 @@ def generate_response(prompt: str):
 4. **Use DP training** - Prevent memorization at source
 5. **Audit regularly** - Test for disclosure vulnerabilities
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | OWASP LLM02*
+**Next:** [LLM03: Supply chain](LLM03-supply-chain.md)

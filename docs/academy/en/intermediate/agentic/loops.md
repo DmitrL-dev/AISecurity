@@ -1,10 +1,7 @@
-﻿# Agentic Loops
+# Agentic loops
 
 > **Level:** Intermediate  
 > **Time:** 30 minutes  
-> **Track:** 04 — Agentic Security  
-> **Module:** 04.1 — Agent Architectures  
-> **Version:** 1.0
 
 ---
 
@@ -338,12 +335,8 @@ for iteration in 0..max_iterations {
 3. **Defense:** Limits, progress detection, capability decay
 4. **SENTINEL:** Integrated loop monitoring
 
----
-
-## Next Lesson
-
-→ [07. Supervisor Patterns](07-supervisor-patterns.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 04: Agentic Security | Module 04.1: Agent Architectures*
+**Next:** [How an agent loop runs](agent-loops.md)

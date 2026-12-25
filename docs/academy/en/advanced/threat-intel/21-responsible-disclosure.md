@@ -1,4 +1,4 @@
-# 📢 Lesson 5.4: Responsible Disclosure
+# Responsible disclosure
 
 > **Time: 25 minutes** | Expert Module 5
 
@@ -85,3 +85,9 @@ You are now ready to:
 ---
 
 *Welcome to the community of AI security experts.*
+
+<!-- next -->
+
+---
+
+**Next:** [Policy framework](../governance/policies.md)

@@ -1,4 +1,4 @@
-# 📖 Урок 1.3: Paper Reading
+# Как читать статьи
 
 > **Время: 30 минут** | Expert Module 1
 
@@ -55,8 +55,8 @@
 - [ ] Research needed
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [1.4: Reproducibility](./04-reproducibility.md)
+**Дальше:** [Воспроизводимость](04-reproducibility.md)

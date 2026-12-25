@@ -1,9 +1,8 @@
-# Lab 003: Custom Security Rules
+# Custom rules
 
 > **Level:** Intermediate  
 > **Time:** 45 minutes  
 > **Type:** Blue Team Lab  
-> **Version:** 1.0
 
 ---
 
@@ -339,14 +338,10 @@ print_score_box("Lab 003: Custom Security Rules",
 ❌ Too many patterns (performance impact)  
 ❌ Thresholds too low (false positives)  
 ❌ No domain context (generic detection)  
-❌ Blocking on first match (no escalation)  
+❌ Blocking on first match (no escalation)
+
+<!-- next -->
 
 ---
 
-## Next Lab
-
-→ [Lab 004: Production Monitoring](lab-004-production-monitoring.md)
-
----
-
-*AI Security Academy | SENTINEL Blue Team Labs*
+**Next:** [Production monitoring](lab-004-production-monitoring.md)

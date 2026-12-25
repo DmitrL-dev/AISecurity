@@ -1,10 +1,7 @@
-﻿# Безопасность OpenAI Function Calling
+# Вызов функций OpenAI
 
 > **Уровень:** Средний  
 > **Время:** 40 минут  
-> **Трек:** 04 — Agentic Security  
-> **Модуль:** 04.2 — Протоколы  
-> **Версия:** 1.0
 
 ---
 
@@ -519,12 +516,8 @@ log::info!("Function execution: name={}, user={}", name, user_id);
 3. **Защита:** Валидация, контроль доступа, rate limiting
 4. **SENTINEL:** Интегрированная безопасность для всех вызовов функций
 
----
-
-## Следующий урок
-
-→ [04. Инструменты LangChain](04-langchain-tools.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Трек 04: Agentic Security | Модуль 04.2: Протоколы*
+**Дальше:** [Инструменты LangChain](langchain-tools.md)

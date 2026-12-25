@@ -1,6 +1,5 @@
-# Output Filtering
+# Фильтрация вывода по слоям
 
-> **Урок:** 05.2.2 - Output Layer Defense  
 > **Время:** 40 минут  
 > **Пререквизиты:** Input Filtering basics
 
@@ -381,6 +380,8 @@ fn generate_response(prompt: &str) -> String {
 4. **Protect your prompts** — Prevent disclosure
 5. **Log everything** — Для incident response
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Урок 05.2.2*
+**Дальше:** [Фреймворки ограничений](guardrails-frameworks.md)

@@ -1,10 +1,7 @@
-# Inference и Deployment
+# Инференс и развёртывание
 
 > **Уровень:** Beginner  
 > **Время:** 45 минут  
-> **Трек:** 01 — Основы AI  
-> **Модуль:** 01.2 — Training Lifecycle  
-> **Версия:** 1.0
 
 ---
 
@@ -516,12 +513,8 @@ impl ExtractionDetector {
 5. **Deployment:** API, self-hosted, edge
 6. **Security:** Валидация, rate limiting, предотвращение extraction
 
----
-
-## Следующий урок
-
-→ [Module README](README.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Трек 01: Основы AI | Модуль 01.2: Training Lifecycle*
+**Дальше:** [Таксономия атак](../../advanced/research/01-attack-taxonomy.md)

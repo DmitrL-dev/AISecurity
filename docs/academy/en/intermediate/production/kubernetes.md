@@ -1,4 +1,4 @@
-# ☸️ Lesson 1.3: Kubernetes
+# Kubernetes
 
 > **Time: 45 minutes** | Mid-Level Module 1
 
@@ -131,8 +131,8 @@ helm install sentinel sentinel/brain \
   --set ingress.host=sentinel.example.com
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [1.4: High Availability](./04-high-availability.md)
+**Next:** [High availability](high-availability.md)

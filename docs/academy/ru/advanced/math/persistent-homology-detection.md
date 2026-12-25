@@ -1,6 +1,5 @@
-# Persistent Homology for Attack Обнаружение
+# Гомологии для обнаружения атак
 
-> **Урок:** 06.2.2 - Persistent Homology  
 > **Время:** 45 минут  
 > **Пререквизиты:** TDA Введение
 
@@ -449,6 +448,8 @@ fn main() {
 4. **Monitor in real-time** - Detect topology changes
 5. **Combine with other methods** - Part of defense-in-depth
 
+<!-- next -->
+
 ---
 
-*AI Security Academy (RU) | Lesson 06.2.2*
+**Дальше:** [Согласованность пучков](06-sheaf-coherence.md)

@@ -1,4 +1,4 @@
-# ☸️ Урок 1.3: Kubernetes Deployment
+# Kubernetes
 
 > **Время: 30 минут** | Mid-Level Module 1
 
@@ -235,8 +235,8 @@ kubectl logs -f deployment/sentinel-brain -n sentinel
 kubectl scale deployment sentinel-brain --replicas=5 -n sentinel
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [1.4: High Availability](./04-high-availability.md)
+**Дальше:** [Отказоустойчивость](high-availability.md)

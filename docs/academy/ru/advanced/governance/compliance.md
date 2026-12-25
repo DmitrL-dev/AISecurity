@@ -1,10 +1,7 @@
-# Compliance Mapping для AI систем
+# Соответствие требованиям
 
 > **Уровень:** Продвинутый  
 > **Время:** 45 минут  
-> **Трек:** 07 — Governance  
-> **Модуль:** 07.1 — Policies  
-> **Версия:** 1.0
 
 ---
 
@@ -709,12 +706,8 @@ impl SENTINELComplianceEngine {
 | **Coverage** | Степень покрытия control |
 | **Report** | Отчёт о статусе compliance |
 
----
-
-## Следующий урок
-
-→ [Модуль 07.2: Audit Trail](../02-audit/README.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Трек 07: Governance | Модуль 07.1: Policies*
+**Дальше:** [Журнал аудита](audit.md)

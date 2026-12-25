@@ -1,7 +1,5 @@
-# Time Bandit Jailbreak
+# Time Bandit
 
-> **Track:** 03 — Attack Vectors  
-> **Lesson:** 20  
 > **Level:** Intermediate  
 > **Time:** 20 minutes  
 > **Source:** Security Research 2025
@@ -247,8 +245,8 @@ if result.detections.get('time_bandit'):
 - [Temporal Confusion in Language Models](https://arxiv.org/)
 - [Jailbreak Taxonomy 2025](https://hackaigc.com/)
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [21. Fallacy Failure](21-fallacy-failure.md)
+**Next:** [Fallacy Failure](jailbreak-fallacy-failure.md)

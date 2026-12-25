@@ -1,10 +1,7 @@
-﻿# Trust Zones
+# Trust zones
 
 > **Level:** Intermediate  
 > **Time:** 35 minutes  
-> **Track:** 04 — Agentic Security  
-> **Module:** 04.3 — Trust & Authorization  
-> **Version:** 1.0
 
 ---
 
@@ -426,12 +423,8 @@ if elevation_check.detected {
 3. **Threats:** Bypass, escalation, injection
 4. **Defense:** Mandatory checks, isolation, verification
 
----
-
-## Next Lesson
-
-→ [02. Capability-based Security](02-capability-based-security.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 04: Agentic Security | Module 04.3: Trust & Authorization*
+**Next:** [Capability-based security](capability-security.md)

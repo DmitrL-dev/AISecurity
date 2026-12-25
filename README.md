@@ -15,7 +15,7 @@ Protecting a live application? **[Spectorn](https://spectorn.ai/)** is the maint
 
 | You want to | Start here | What it takes |
 | --- | --- | --- |
-| Understand prompt injection, RAG, agent and memory attacks | [Academy in English](docs/academy/en/index.md) · [Академия на русском](docs/academy/ru/index.md) | A browser |
+| Understand prompt injection, RAG, agent and memory attacks | [Academy in English](https://dmitrl-dev.github.io/AISecurity/academy/en/) · [Академия на русском](https://dmitrl-dev.github.io/AISecurity/academy/ru/) | A browser |
 | Decide whether an agent may act on content it retrieved | [60-second decision room](https://dmitrl-dev.github.io/AISecurity/agent-action-room.html) | One minute |
 | Find dangerous skills already installed in your coding agent | [skill-check](tools/skill-check/README.md) | Node 20, no dependencies |
 | Give your coding agent a memory that outlives the session | [gomcp-memory](gomcp/cmd/gomcp-memory/README.md) | One program, macOS, Linux or Windows |
@@ -83,13 +83,13 @@ permissions, RAG, detection engineering and research, with exercises beside the 
 
 | Boundary | English | Русский |
 | --- | --- | --- |
-| Instructions hidden in data | [Prompt injection](docs/academy/en/beginner/01-prompt-injection.md) | [Prompt injection](docs/academy/ru/beginner/01-prompt-injection.md) |
-| Documents retrieved into context | [RAG security](docs/academy/en/beginner/09-rag-security.md) | [Безопасность RAG](docs/academy/ru/beginner/09-rag-security.md) |
-| Model output becoming an action | [Tool-using agents](docs/academy/en/intermediate/agentic/tool-using-agents.md) | [Агенты с инструментами](docs/academy/ru/intermediate/agentic/tool-using-agents.md) |
-| Skills installed from a catalogue | [Malicious skills](docs/academy/en/intermediate/agentic/malicious-skills.md) | [Вредоносные скиллы](docs/academy/ru/intermediate/agentic/malicious-skills.md) |
-| Context stored for future use | [Agent memory](docs/academy/en/intermediate/agentic/memory.md) | [Память агентов](docs/academy/ru/intermediate/agentic/memory.md) |
+| Instructions hidden in data | [Prompt injection](https://dmitrl-dev.github.io/AISecurity/academy/en/beginner/01-prompt-injection.html) | [Prompt injection](https://dmitrl-dev.github.io/AISecurity/academy/ru/beginner/01-prompt-injection.html) |
+| Documents retrieved into context | [RAG security](https://dmitrl-dev.github.io/AISecurity/academy/en/beginner/09-rag-security.html) | [Безопасность RAG](https://dmitrl-dev.github.io/AISecurity/academy/ru/beginner/09-rag-security.html) |
+| Model output becoming an action | [Tool-using agents](https://dmitrl-dev.github.io/AISecurity/academy/en/intermediate/agentic/tool-using-agents.html) | [Агенты с инструментами](https://dmitrl-dev.github.io/AISecurity/academy/ru/intermediate/agentic/tool-using-agents.html) |
+| Skills installed from a catalogue | [Malicious skills](https://dmitrl-dev.github.io/AISecurity/academy/en/intermediate/agentic/malicious-skills.html) | [Вредоносные скиллы](https://dmitrl-dev.github.io/AISecurity/academy/ru/intermediate/agentic/malicious-skills.html) |
+| Context stored for future use | [Agent memory](https://dmitrl-dev.github.io/AISecurity/academy/en/intermediate/agentic/memory.html) | [Память агентов](https://dmitrl-dev.github.io/AISecurity/academy/ru/intermediate/agentic/memory.html) |
 
-[Hands-on labs](docs/academy/en/labs/index.md) · [Agent action evaluation checklist](docs/agent-action-evaluation.md)
+[Hands-on labs](https://dmitrl-dev.github.io/AISecurity/academy/en/labs/) · [Agent action evaluation checklist](docs/agent-action-evaluation.md)
 
 ## Test a guard on your own data
 
@@ -120,7 +120,7 @@ It is where we teach the problem and publish the tools to check anyone's claims 
 
 | Part | Status |
 | --- | --- |
-| [Academy](docs/academy/en/index.md), English and Russian | Maintained |
+| [Academy](https://dmitrl-dev.github.io/AISecurity/academy/en/), English and Russian | Maintained |
 | [skill-check](tools/skill-check/README.md) and its plugin for Claude Code and Codex | New, maintained, tested in CI |
 | [Hook Lab](tools/hook-lab/README.md) | New, maintained, tested in CI |
 | [gomcp-memory](gomcp/cmd/gomcp-memory/README.md), memory for coding agents | New, maintained, tested in CI |

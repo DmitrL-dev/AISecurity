@@ -1,4 +1,4 @@
-# 📋 Lesson 1.3: OWASP LLM Top 10
+# OWASP LLM Top 10
 
 > **Time: 25 minutes** | Level: Beginner
 
@@ -110,8 +110,8 @@ print(f"Agentic AI Top 10: {coverage['agentic_ai']}")   # 10/10 ✓
 3. **SENTINEL covers 100% of OWASP LLM Top 10**
 4. **New: Agentic AI Top 10 for AI agents**
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [1.4: Attack Types](./04-attack-types.md)
+**Next:** [Types of attacks](04-attack-types.md)

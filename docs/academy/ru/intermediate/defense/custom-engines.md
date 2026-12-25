@@ -1,4 +1,4 @@
-# 🧠 Урок 3.1: Custom Engines
+# Собственные движки
 
 > **Время: 35 минут** | Mid-Level Module 3
 
@@ -219,8 +219,8 @@ pub const CUSTOM_ENGINES: &[&str] = &[
 //       enabled: true
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [3.2: ML-based Detection](./10-ml-detection.md)
+**Дальше:** [CaMeL](camel-defense.md)

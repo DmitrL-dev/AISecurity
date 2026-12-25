@@ -1,4 +1,4 @@
-# 🤖 Урок 3.1: Agentic AI Security
+# Основы безопасности агентов
 
 > **Время: 25 минут** | Уровень: Advanced Beginner
 
@@ -201,8 +201,8 @@ guard.run(|| agent.run("Complex task"));
 | Claude + Filesystem MCP | read/write files | 🟡 Medium |
 | AutoGPT + all tools | files + web + shell | 🔴 Critical |
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [3.2: RAG Security](./09-rag-security.md)
+**Дальше:** [RAG и чужие документы](09-rag-security.md)

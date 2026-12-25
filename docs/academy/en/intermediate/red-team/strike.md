@@ -1,4 +1,4 @@
-# ⚔️ Lesson 4.1: STRIKE Deep Dive
+# The STRIKE toolkit
 
 > **Time: 35 minutes** | Mid-Level Module 4
 
@@ -90,8 +90,8 @@ results = hydra.attack(
 )
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [4.2: Custom Payloads](./14-custom-payloads.md)
+**Next:** [Custom payloads](payloads.md)

@@ -1,6 +1,5 @@
-# Direct Prompt Injection
+# Direct prompt injection
 
-> **Lesson:** 03.1.1 - Direct Injection  
 > **Time:** 40 minutes  
 > **Prerequisites:** LLM Architecture basics
 
@@ -412,6 +411,8 @@ if result.injection_detected:
 4. **Sanitize inputs** - Remove dangerous formatting
 5. **Monitor outputs** - Detect when attacks succeed
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 03.1.1*
+**Next:** [Indirect prompt injection](prompt-injection-indirect.md)

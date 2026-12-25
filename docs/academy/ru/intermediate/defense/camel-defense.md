@@ -1,7 +1,5 @@
-# CaMeL Defense
+# CaMeL
 
-> **Трек:** 05 — Стратегии защиты  
-> **Урок:** 31  
 > **Уровень:** Продвинутый
 
 ---
@@ -59,8 +57,8 @@ impl CaMeLGuard {
 }
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [32. SecAlign](32-secalign.md)
+**Дальше:** [SecAlign](secalign.md)

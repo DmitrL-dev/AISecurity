@@ -1,4 +1,4 @@
-# 📋 Lesson 2.3: Compliance Reporting
+# Compliance reporting
 
 > **Time: 30 minutes** | Mid-Level Module 2
 
@@ -99,8 +99,8 @@ for event in events:
     print(f"{event.timestamp}: {event.type} - {event.details}")
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [3.1: Custom Engines](./09-custom-engines.md)
+**Next:** [The STRIKE toolkit](../red-team/strike.md)

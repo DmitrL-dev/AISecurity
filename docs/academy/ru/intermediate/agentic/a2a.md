@@ -1,10 +1,7 @@
-﻿# Протокол A2A (Agent-to-Agent)
+# Протокол A2A
 
 > **Уровень:** Средний  
 > **Время:** 40 минут  
-> **Трек:** 04 — Agentic Security  
-> **Модуль:** 04.2 — Протоколы  
-> **Версия:** 1.0
 
 ---
 
@@ -448,12 +445,8 @@ if artifact_check.detected {
 3. **Угрозы:** Подделка, инъекция, отравление
 4. **Защита:** Верификация, санитизация, mTLS
 
----
-
-## Следующий урок
-
-→ [03. OpenAI Function Calling](03-openai-function-calling.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Трек 04: Agentic Security | Модуль 04.2: Протоколы*
+**Дальше:** [Вызов функций OpenAI](openai-functions.md)

@@ -1,10 +1,7 @@
-# Sampling и Decoding
+# Сэмплирование и декодирование
 
 > **Уровень:** Beginner  
 > **Время:** 35 минут  
-> **Трек:** 01 — AI Fundamentals  
-> **Модуль:** 01.3 — Key Concepts  
-> **Версия:** 1.0
 
 ---
 
@@ -207,12 +204,8 @@ let mut rng2 = rand::rngs::StdRng::seed_from_u64(42);
 4. **Top-k/Top-p:** Limit vocabulary
 5. **Security:** Reproducibility, manipulation
 
----
-
-## Следующий урок
-
-→ [Module README](README.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Трек 01: AI Fundamentals | Модуль 01.3: Key Concepts*
+**Дальше:** [Предобучение и перенос знаний](11-pretraining-transfer.md)

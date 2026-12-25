@@ -1,4 +1,4 @@
-# 💉 Урок 1.1: Что такое Prompt Injection?
+# Что такое prompt injection?
 
 > **Время: 15 минут** | Уровень: Beginner
 
@@ -149,8 +149,8 @@ if result.detected {
 3. **Бывает direct (от пользователя) и indirect (через данные)**
 4. **SENTINEL сканирует входы ДО отправки в LLM**
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [1.2: Почему LLM уязвимы](./02-why-llm-vulnerable.md)
+**Дальше:** [Почему LLM уязвимы](02-why-llm-vulnerable.md)

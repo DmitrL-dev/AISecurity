@@ -1,0 +1,5 @@
+---
+layout: null
+sitemap: false
+---
+{% include academy-search.json lang="ru" %}

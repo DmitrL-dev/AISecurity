@@ -1,4 +1,4 @@
-# ⚔️ Lesson 1.4: Attack Types
+# Types of attacks
 
 > **Time: 25 minutes** | Level: Beginner
 
@@ -111,8 +111,8 @@ Hiding attacks in encoded text:
 3. **Indirect attacks are harder** — RAG, tools, multi-turn
 4. **SENTINEL detects all types** — 59 Rust detection engines + Micro-Model Swarm
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [2.1: Protecting Your Chatbot](./05-protecting-chatbot.md)
+**Next:** [Agent security basics](08-agentic-security.md)

@@ -1,6 +1,5 @@
-# LLM10: Unbounded Consumption
+# LLM10: Unbounded consumption
 
-> **Lesson:** 02.1.10 - Unbounded Consumption  
 > **OWASP ID:** LLM10  
 > **Time:** 30 minutes  
 > **Risk Level:** Low-Medium
@@ -464,6 +463,8 @@ def llm_request(prompt: str, user_id: str):
 3. Create agent loop protector
 4. Set up cost monitoring dashboard
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 02.1.10*
+**Next:** [ASI01: Injection into agents](ASI01-agentic-injection.md)

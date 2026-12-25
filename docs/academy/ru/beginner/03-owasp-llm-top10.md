@@ -1,4 +1,4 @@
-# 📋 Урок 1.3: OWASP LLM Top 10
+# OWASP LLM Top 10: обзор
 
 > **Время: 20 минут** | Уровень: Beginner
 
@@ -144,10 +144,10 @@ SENTINEL — единственная платформа с полным пок�
 
 - [OWASP LLM Top 10 Official](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 - [OWASP Agentic AI Top 10](https://owasp.org/www-project-ai-security/)
-- [SENTINEL OWASP Mapping](../../reference/owasp-mapping.md)
+- [SENTINEL OWASP Mapping](../../../owasp_agentic_mapping.md)
+
+<!-- next -->
 
 ---
 
-## Следующий урок
-
-→ [1.4: Типы атак](./04-attack-types.md)
+**Дальше:** [Типы атак на LLM](04-attack-types.md)

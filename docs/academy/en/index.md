@@ -29,7 +29,7 @@ then explore the exercises. You do not need to install anything to read the acad
 ## Put a question to the public core
 
 When you are ready to evaluate labelled inputs, use
-[Guard Lab's installation and demo guide](../../../tools/guard-lab/README.md#install-linux-x86-64--python-311).
+[Guard Lab's installation and demo guide](https://github.com/DmitrL-dev/AISecurity/blob/main/tools/guard-lab/README.md#install-linux-x86-64--python-311).
 It reports misses, false positives and execution errors separately, with no input
 text in the report. Start on Linux x86-64 with Python 3.11; installation builds
 native code and downloads dependencies. No account, API key or GPU is required.
@@ -46,6 +46,6 @@ a certified production configuration. The public code remains available to study
 
 Run exercises only on systems you own or are explicitly authorized to test.
 Use synthetic examples when sharing findings; never post real secrets or private
-customer content. For responsible disclosure, follow the [security policy](../../../SECURITY.md).
+customer content. For responsible disclosure, follow the [security policy](https://github.com/DmitrL-dev/AISecurity/blob/main/SECURITY.md).
 
-[Engine reference](../../reference/engines-en.md) · [Sentinel Lattice paper (PDF)](../../../papers/sentinel-lattice/main.pdf) · [Public source](../../../sentinel-core/README.md) · [Contribute](../../CONTRIBUTING.md)
+[Engine reference](../../reference/engines-en.md) · [Sentinel Lattice paper (PDF)](https://github.com/DmitrL-dev/AISecurity/blob/main/papers/sentinel-lattice/main.pdf) · [Public source](https://github.com/DmitrL-dev/AISecurity/blob/main/sentinel-core/README.md) · [Contribute](../../CONTRIBUTING.md)

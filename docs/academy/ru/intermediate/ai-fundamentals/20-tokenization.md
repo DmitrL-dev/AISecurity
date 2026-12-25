@@ -1,6 +1,5 @@
-# Tokenization и безопасность
+# Токенизация и безопасность
 
-> **Урок:** 01.2.2 - Tokenization  
 > **Время:** 35 минут  
 > **Пререквизиты:** Attention basics
 
@@ -484,6 +483,8 @@ fn process_input(text: &str) -> String {
 4. **Use semantic detection** — Token-agnostic более robust
 5. **Test your tokenizer** — Know its quirks
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Урок 01.2.2*
+**Дальше:** [Эмбеддинги и векторные пространства](21-embeddings.md)

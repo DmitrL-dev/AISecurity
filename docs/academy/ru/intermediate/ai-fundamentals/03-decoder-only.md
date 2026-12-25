@@ -1,10 +1,7 @@
-# Decoder-Only модели: GPT, LLaMA, Claude
+# Модели-декодеры: GPT, LLaMA, Claude
 
 > **Уровень:** Beginner  
 > **Время:** 60 минут  
-> **Трек:** 01 — Основы AI  
-> **Модуль:** 01.1 — Типы моделей  
-> **Версия:** 1.0
 
 ---
 
@@ -894,12 +891,8 @@ for (prompt, expected_malicious) in &test_cases {
 
 **Ключевой вывод:** Decoder-only модели являются основой современных chatbots и generative AI. Их autoregressive природа создаёт мощные возможности генерации, но также делает их уязвимыми для prompt injection, требуя sophisticated защиты.
 
----
-
-## Следующий урок
-
-→ [04. Encoder-Decoder модели: T5, BART](04-encoder-decoder.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Трек 01: Основы AI | Модуль 01.1: Типы моделей*
+**Дальше:** [Энкодер-декодер: T5, BART](04-encoder-decoder.md)

@@ -1,4 +1,4 @@
-# 🔌 Lesson 2.3: SENTINEL Integration Patterns
+# Integration patterns
 
 > **Time: 30 minutes** | Level: Beginner
 
@@ -137,8 +137,8 @@ Best for enterprise with multiple LLM services.
 3. **Scale up** — sidecar or gateway for production
 4. **All patterns use same engines** — consistent protection
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [3.1: Agentic AI Security](./08-agentic-security.md)
+**Next:** [Malicious skills](../intermediate/agentic/malicious-skills.md)

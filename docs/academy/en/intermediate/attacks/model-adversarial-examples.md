@@ -1,6 +1,5 @@
-# Adversarial Examples in LLM Context
+# Adversarial examples
 
-> **Lesson:** 03.3.3 - Adversarial Examples  
 > **Time:** 45 minutes  
 > **Prerequisites:** Model-Level Attacks basics
 
@@ -454,6 +453,8 @@ if result.adversarial_detected:
 4. **Detect anomalies** in character sets and perplexity
 5. **Adversarial training** improves robustness
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 03.3.3*
+**Next:** [LLM01: Prompt injection](../threats/LLM01-prompt-injection.md)

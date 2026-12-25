@@ -1,10 +1,7 @@
-# Фреймворки Guardrails
+# Фреймворки ограничений
 
 > **Уровень:** Средний  
 > **Время:** 50 минут  
-> **Трек:** 05 — Стратегии защиты  
-> **Модуль:** 05.2 — Guardrails  
-> **Версия:** 2.0 (Production)
 
 ---
 
@@ -482,12 +479,8 @@ impl SentinelGuardrails {
 □ Мониторить эффективность guardrails
 ```
 
----
-
-## Следующий модуль
-
-→ [Интеграция с SENTINEL](../03-sentinel-integration/README.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Трек 05: Стратегии защиты | Guardrails*
+**Дальше:** [Поиск по шаблонам](pattern-matching.md)
