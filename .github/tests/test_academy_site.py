@@ -22,6 +22,10 @@ def prose(text):
     return re.sub(r"(?s)```.*?```", "", text)
 
 
+def lesson_files():
+    return [file for language in academy.LANGUAGES for file in (ACADEMY / language).rglob("*.md")]
+
+
 def tracked(*paths):
     """Files Git knows, so a sparse checkout does not look like broken links."""
     out = subprocess.run(["git", "ls-tree", "-r", "--name-only", "HEAD", *paths], cwd=ROOT, capture_output=True, text=True)
@@ -43,7 +47,7 @@ class Lessons(unittest.TestCase):
 
     def test_local_links_lead_somewhere(self):
         known = tracked("docs")
-        for file in ACADEMY.rglob("*.md"):
+        for file in lesson_files():
             for target in LINK.findall(prose(file.read_text(encoding="utf-8"))):
                 if re.match(r"https?:|mailto:|#", target):
                     continue
@@ -53,7 +57,7 @@ class Lessons(unittest.TestCase):
                 self.assertTrue((ROOT / path).is_file() or path in known, where)
 
     def test_markup_survives_the_site(self):
-        for file in ACADEMY.rglob("*.md"):
+        for file in lesson_files():
             text = file.read_text(encoding="utf-8")
             name = file.relative_to(ROOT)
             self.assertFalse(text.startswith("\ufeff"), f"byte order mark hides the heading: {name}")
@@ -125,7 +129,8 @@ class BuiltSite(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.site = Path(SITE)
-        cls.pages = {p: Page(p.read_text(encoding="utf-8")) for p in (cls.site / "academy").rglob("*.html")}
+        cls.pages = {p: Page(p.read_text(encoding="utf-8")) for language in academy.LANGUAGES
+                     for p in (cls.site / "academy" / language).rglob("*.html")}
 
     def test_every_lesson_has_a_page(self):
         for path, titles in academy.lessons():
@@ -172,6 +177,7 @@ class BuiltSite(unittest.TestCase):
 
     def test_search_index_and_sitemap(self):
         sitemap = (self.site / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertNotRegex(sitemap, r"/(rnd|superpowers|academy/labs|academy/README|_templates)")
         for language in academy.LANGUAGES:
             index = json.loads((self.site / f"assets/academy-search-{language}.json").read_text(encoding="utf-8"))
             expected = [path + ".html" for path, titles in academy.lessons() if titles[language]]

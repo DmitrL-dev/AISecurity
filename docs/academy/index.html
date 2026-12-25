@@ -1,0 +1,25 @@
+---
+layout: null
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>AISecurity Academy</title>
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/academy.css' | relative_url }}">
+</head>
+<body class="home">
+  <header class="masthead wrap"><p class="brand"><a class="wordmark" href="{{ '/' | relative_url }}">AISecurity</a></p></header>
+  <main class="wrap">
+    <h1>AISecurity Academy</h1>
+    <ul class="start">
+      <li><a href="en/" hreflang="en">Lessons in English</a><span>{{ site.data.academy_text.en.home_lead }}</span></li>
+      <li lang="ru"><a href="ru/" hreflang="ru">Уроки на русском</a><span>{{ site.data.academy_text.ru.home_lead }}</span></li>
+    </ul>
+  </main>
+</body>
+</html>

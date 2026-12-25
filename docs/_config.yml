@@ -4,6 +4,19 @@ url: https://dmitrl-dev.github.io
 baseurl: /AISecurity
 plugins:
   - jekyll-sitemap
+exclude:
+  - academy/README.md
 defaults:
-  - scope: {path: academy}
+  - scope: {path: academy/en}
     values: {layout: academy}
+  - scope: {path: academy/ru}
+    values: {layout: academy}
+  # Working notes and archives stay readable but are not offered to search engines.
+  - scope: {path: academy/labs}
+    values: {sitemap: false}
+  - scope: {path: rnd}
+    values: {sitemap: false}
+  - scope: {path: superpowers}
+    values: {sitemap: false}
+  - scope: {path: images}
+    values: {sitemap: false}
