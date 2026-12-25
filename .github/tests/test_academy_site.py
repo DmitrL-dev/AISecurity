@@ -75,6 +75,10 @@ class Lessons(unittest.TestCase):
         listed = {path: titles for path, titles in academy.lessons()}
         starts = re.findall(r"^  - path: (\S+)$", text, re.M)
         self.assertEqual(len(starts), 5)
+        for track in re.findall(r"^  - track: (\S+)$", text, re.M):
+            self.assertTrue(any(path.startswith(track + "/") for path in listed), track)
+            for language in academy.LANGUAGES:
+                self.assertTrue((ACADEMY / language / track / "index.md").is_file(), track)
         for path in starts:
             self.assertTrue(all(listed[path].values()), path)
 

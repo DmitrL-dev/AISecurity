@@ -107,7 +107,7 @@ article img { max-width: 100%; height: auto; }
 .status { margin: 0 0 14px; color: var(--muted); font-size: .9375rem; }
 blockquote { margin: 1.25em 0; padding: 14px 18px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); }
 blockquote > :last-child { margin-bottom: 0; }
-article > h1 + blockquote, article > .status + blockquote { margin: 0; padding: 0; border: 0; background: none; color: var(--muted); }
+article > h1 + blockquote, article > .status + blockquote { margin: 0 0 1.25em; padding: 0; border: 0; background: none; color: var(--muted); }
 .note { margin-bottom: .25em; color: var(--amber); font-weight: 600; }
 code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .9em; }
 :not(pre) > code { padding: .1em .35em; border-radius: 3px; background: #16251f; }
