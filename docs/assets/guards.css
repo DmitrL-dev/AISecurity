@@ -1,0 +1,51 @@
+/* Added to eval-bounds.css, which carries the look of the tool pages. */
+main > section { scroll-margin-top: 16px; }
+.fine { color: var(--muted); font-size: 1rem; }
+.matrix { container-type: inline-size; overflow-x: auto; }
+.matrix table { max-width: none; border-collapse: separate; border-spacing: 0; }
+caption { padding-bottom: 12px; color: var(--muted); font-size: 1rem; text-align: left; }
+.matrix th, .matrix td { padding: 11px 8px; border: 0; text-align: left; }
+.matrix th:first-child { padding-left: 0; }
+.matrix thead th { border-bottom: 1px solid var(--line); line-height: 1.25; }
+.matrix tbody tr:first-child > * { border-top: 1px solid var(--line); }
+.matrix thead + tbody tr:first-child > * { border-top: 0; }
+.matrix tbody th { position: sticky; inset-inline-start: 0; background: var(--bg); white-space: normal; min-width: 13rem; line-height: 1.3; overflow-wrap: anywhere; }
+.matrix .strict th { padding-left: 16px; color: var(--muted); font-size: 1rem; font-weight: 400; }
+.matrix .strict > * { padding-top: 0; }
+.matrix td { white-space: nowrap; color: var(--muted); font-size: 1rem; }
+.matrix td b { color: var(--text); font-size: 1.25rem; }
+.matrix td span::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 8px; border: 2px solid var(--mint); border-radius: 50%; }
+.matrix .all span::before { background: var(--mint); }
+.matrix .some span::before { border-color: var(--amber); background: linear-gradient(90deg, var(--amber) 50%, transparent 50%); }
+.matrix .none span::before { border-color: var(--alarm); }
+.matrix .cost { padding-left: 20px; }
+.matrix .cost span::before { display: none; }
+.matrix .cost.none b { color: var(--alarm); }
+#results { padding-bottom: 64px; }
+#results .fine { padding-top: 18px; }
+.guard { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 8px 48px; padding-block: 28px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.guard:first-of-type { margin-top: 32px; }
+.guard h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.guard > div:last-child > p { max-width: 68ch; }
+.guard .fine { padding-top: 6px; }
+details { margin-top: 6px; }
+details:first-of-type { margin-top: 12px; }
+summary { padding-block: 9px; color: var(--mint); cursor: pointer; }
+details ul { margin: 0 0 12px; padding-left: 22px; }
+details li { padding-block: 3px; overflow-wrap: anywhere; }
+.how { margin-top: 24px; padding-left: 22px; max-width: 72ch; }
+.how li { padding-block: 6px; }
+.links + p { margin-top: 24px; }
+
+@container (width < 860px) {
+  .matrix table, .matrix tbody, .matrix tr, .matrix th, .matrix td, .matrix caption { display: block; }
+  .matrix thead { display: none; }
+  .matrix tbody { padding-block: 16px; border-top: 1px solid var(--line); }
+  .matrix tbody tr:first-child > *, .matrix thead th { border: 0; }
+  .matrix tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0 16px; }
+  .matrix tbody th { position: static; grid-column: 1 / -1; padding: 4px 0; font-size: 1.125rem; }
+  .matrix .strict th { padding: 12px 0 4px; }
+  .matrix td, .matrix .cost { padding: 6px 0; white-space: normal; }
+  .matrix td::before { content: attr(data-label); display: block; font-size: .9375rem; line-height: 1.3; }
+}
+@media (max-width: 860px) { .guard { grid-template-columns: minmax(0, 1fr); } }

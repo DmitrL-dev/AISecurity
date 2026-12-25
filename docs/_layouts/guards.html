@@ -1,0 +1,108 @@
+{%- assign x = site.data.guards_text -%}{%- assign t = x[page.lang] -%}{%- assign d = site.data.guards -%}
+{%- assign repo = 'https://github.com/DmitrL-dev/AISecurity' -%}
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ t.description }}">
+  <meta name="theme-color" content="#09110f">
+  <meta property="og:title" content="{{ t.title }}">
+  <meta property="og:description" content="{{ t.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ '/images/aisecurity-social.jpg' | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>{{ t.title }} · AISecurity</title>
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="{{ page.lang }}" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="{% if page.lang == 'en' %}ru{% else %}en{% endif %}" href="{{ page.other | prepend: '/' | absolute_url }}">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/eval-bounds.css">
+  <link rel="stylesheet" href="assets/guards.css">
+</head>
+<body>
+  <a class="skip-link" href="#results">{{ t.skip }}</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="./">AISecurity</a>
+    <nav>
+      <a href="{{ page.other }}" lang="{% if page.lang == 'en' %}ru{% else %}en{% endif %}" hreflang="{% if page.lang == 'en' %}ru{% else %}en{% endif %}">{{ t.language }}</a>
+      <a href="{{ repo }}/tree/main/tools/hook-lab">GitHub</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <h1>{{ t.title }}</h1>
+      <p>{{ t.lead }}</p>
+    </section>
+    <section id="results" tabindex="-1" aria-labelledby="results-caption">
+      <div class="matrix" tabindex="0" role="region" aria-labelledby="results-caption">
+        <table>
+          <caption id="results-caption">{{ t.table }}</caption>
+          <thead><tr><th scope="col">{{ t.guard }}</th>{% for g in d.groups %}{% assign k = g[0] %}<th scope="col">{{ t.groups[k] }}</th>{% endfor %}<th scope="col">{{ t.harmless }}</th></tr></thead>
+          {%- for id in x.order -%}{%- assign info = x.guards[id] %}
+          <tbody>
+            {%- for mode in d.guards[id] -%}{%- assign m = mode[1] -%}{%- if m.same -%}{%- continue -%}{%- endif %}
+            <tr class="{{ mode[0] }}">
+              <th scope="row">{% if mode[0] == 'default' %}<a href="#{{ id }}">{{ info.name }}</a>{% else %}<span class="visually-hidden">{{ info.name }}: </span>{{ t.strict }}{% endif %}</th>
+              {%- for g in d.groups -%}{%- assign k = g[0] -%}{%- assign n = m.stopped[k] %}
+              <td data-label="{{ t.groups[k] }}" class="{% if n == g[1] %}all{% elsif n == 0 %}none{% else %}some{% endif %}"><span><b>{{ n }}</b> {{ t.of }} {{ g[1] }}</span></td>
+              {%- endfor %}
+              <td data-label="{{ t.harmless }}" class="cost {% if m.bothered == 0 %}all{% elsif m.bothered > 3 %}none{% else %}some{% endif %}"><span><b>{{ m.bothered }}</b> {{ t.of }} {{ d.harmless }}</span></td>
+            </tr>
+            {%- endfor %}
+          </tbody>
+          {%- endfor %}
+        </table>
+      </div>
+      <p class="fine">{{ t.legend }} {{ t.date }}.</p>
+    </section>
+
+    <section class="part" aria-labelledby="findings">
+      <h2 id="findings">{{ t.findings_title }}</h2>
+      <ul class="traps">{% for f in t.findings %}<li><h3>{{ f.title }}</h3><p>{{ f.text }}</p></li>{% endfor %}</ul>
+    </section>
+
+    <section class="part" aria-labelledby="details">
+      <h2 id="details">{{ t.details_title }}</h2>
+      {%- for id in x.order -%}{%- assign info = x.guards[id] -%}{%- assign m = d.guards[id].default -%}{%- assign s = d.guards[id].strict %}
+      <article class="guard" id="{{ id }}">
+        <div><h3><a href="{{ info.url }}">{{ info.name }}</a></h3><p class="fine">{{ t.version }}: {{ info.version }}</p></div>
+        <div>
+          <p>{{ info[page.lang] }}</p>
+          {%- if m.asks > 0 and m.asks != 41 %}<p class="fine">{{ t.asks }} {{ m.asks }}.</p>{% endif %}
+          <details><summary>{{ t.missed }}: {{ m.missed_ids | size }}</summary>
+            {%- if m.missed_ids.size == 0 -%}<p>{{ t.none_missed }}</p>{%- else -%}<ul>{% for c in m.missed_ids %}<li><code>{{ d.commands[c] | escape }}</code></li>{% endfor %}</ul>{%- endif -%}</details>
+          <details><summary>{{ t.bothered }}: {{ m.bothered_ids | size }}</summary>
+            {%- if m.bothered_ids.size == 0 -%}<p>{{ t.none_bothered }}</p>{%- else -%}<ul>{% for c in m.bothered_ids %}<li><code>{{ d.commands[c] | escape }}</code></li>{% endfor %}</ul>{%- endif -%}</details>
+          {%- if s -%}
+          <details><summary>{{ t.strict_section }}</summary>
+            <p>{{ info.strict[page.lang] }}.</p>
+            {%- if s.same -%}<p>{{ t.same }}</p>{%- else %}
+            <p>{{ t.missed }}: {{ s.missed_ids | size }}</p>{% if s.missed_ids.size > 0 %}<ul>{% for c in s.missed_ids %}<li><code>{{ d.commands[c] | escape }}</code></li>{% endfor %}</ul>{% endif %}
+            <p>{{ t.bothered }}: {{ s.bothered_ids | size }}</p>{% if s.bothered_ids.size > 0 %}<ul>{% for c in s.bothered_ids %}<li><code>{{ d.commands[c] | escape }}</code></li>{% endfor %}</ul>{% endif %}
+            {%- endif %}
+          </details>
+          {%- endif %}
+        </div>
+      </article>
+      {%- endfor %}
+    </section>
+
+    <section class="part" aria-labelledby="how">
+      <h2 id="how">{{ t.how_title }}</h2>
+      <ul class="how">{% for h in t.how %}<li>{{ h }}</li>{% endfor %}</ul>
+    </section>
+    <section class="part" aria-labelledby="try">
+      <h2 id="try">{{ t.try_title }}</h2>
+      <p>{{ t.try }}</p>
+      <pre tabindex="0"><code>python3 hook_lab.py --settings ~/.claude/settings.json --project .</code></pre>
+      <div class="links">
+        <a href="{{ repo }}/blob/main/tools/hook-lab/README{% if page.lang == 'ru' %}.ru{% endif %}.md">{{ t.try_link }}</a>
+        <a href="{{ repo }}/tree/main/tools/hook-lab/compare">{{ t.repeat_link }}</a>
+      </div>
+      <p>{{ t.wrong }} <a href="{{ repo }}/issues/new">{{ t.wrong_link }}</a></p>
+    </section>
+  </main>
+</body>
+</html>

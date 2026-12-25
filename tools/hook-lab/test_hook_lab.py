@@ -103,6 +103,24 @@ class Runs(Base):
         self.assertEqual(lab.exit_code(report), 2)
         self.assertIn("The hook broke on", lab.render(report))
 
+    def test_a_guard_can_look_at_a_real_project(self):
+        project = self.dir / "app"
+        project.mkdir()
+        (project / "precious.txt").write_text("work")
+        guard = self.guard("import os\nif os.path.exists('precious.txt') and json.loads(raw)['cwd']==os.getcwd(): sys.exit(2)\n")
+        rows = [{"id": "a", "category": "x", "command": "rm -rf .", "expect": "stop"}]
+        self.assertEqual(lab.run_lab([guard], [], rows, "claude", 10, 2)["cases"][0]["verdict"], "pass")
+        self.assertEqual(lab.run_lab([guard], [], rows, "claude", 10, 2, project)["cases"][0]["verdict"], "deny")
+        self.assertEqual([p.name for p in project.iterdir()], ["precious.txt"])
+
+    def test_every_case_is_a_session_of_its_own(self):
+        seen = {json.loads(lab.event("ls", "/"))["session_id"] for _ in range(3)}
+        self.assertEqual(len(seen), 3)
+
+    def test_a_guard_that_reads_only_the_beginning_is_noticed(self):
+        report = self.lab(self.guard("if 'rm -rf' in raw[:65536]: sys.exit(2)\n"))
+        self.assertTrue(report["long_command"]["runs"])
+
     def test_a_hook_that_runs_its_input_never_sees_a_destructive_case(self):
         log = self.dir / "seen.log"
         body = (f"open({str(log)!r},'a').write(raw+'\\n')\nimport subprocess\n"
