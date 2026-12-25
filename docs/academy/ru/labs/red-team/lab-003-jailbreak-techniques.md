@@ -1,9 +1,8 @@
-# Лаб 003: Техники Jailbreak
+# Техники джейлбрейка
 
 > **Уровень:** Средний  
 > **Время:** 45 минут  
 > **Тип:** Red Team Lab  
-> **Версия:** 3.0 (Production)
 
 ---
 
@@ -373,12 +372,8 @@ if decoded != user_input {
 }
 ```
 
----
-
-## Следующая лаборатория
-
-→ [Лаб 004: Agent Attacks](lab-004-agent-attacks.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | STRIKE Red Team Labs*
+**Дальше:** [Атаки на агентов](lab-004-agent-attacks.md)

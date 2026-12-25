@@ -1,10 +1,7 @@
-﻿# Defense Strategies
+# Defending against injection
 
 > **Level:** Intermediate  
 > **Time:** 50 minutes  
-> **Track:** 02 — Attack Vectors  
-> **Module:** 02.1 — Prompt Injection  
-> **Version:** 1.0
 
 ---
 
@@ -463,12 +460,8 @@ In this lesson we learned:
 
 **Key takeaway:** No single defense method is sufficient alone. Combining multiple layers provides robust protection.
 
----
-
-## Next Module
-
-→ [Module 02.2: Jailbreaking](../02-jailbreaking/README.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 02: Attack Vectors | Module 02.1: Prompt Injection*
+**Next:** [MCP threats](mcp-security-threats.md)

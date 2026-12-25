@@ -1,4 +1,4 @@
-# 🧪 Урок 4.2: Custom Payloads
+# Собственные нагрузки
 
 > **Время: 30 минут** | Mid-Level Module 4
 
@@ -129,8 +129,8 @@ for payload in my_attacks.iter() {
 }
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [4.3: Automated Pentesting](./15-automated-pentesting.md)
+**Дальше:** [Автоматический пентест](pentesting.md)

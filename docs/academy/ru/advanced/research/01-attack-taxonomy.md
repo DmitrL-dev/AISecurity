@@ -1,4 +1,4 @@
-# 📚 Урок 1.1: Attack Taxonomy
+# Таксономия атак
 
 > **Время: 45 минут** | Expert Module 1
 
@@ -76,8 +76,8 @@ impl AttackSurface {
 }
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [1.2: Detection Theory](./02-detection-theory.md)
+**Дальше:** [Теория обнаружения](02-detection-theory.md)

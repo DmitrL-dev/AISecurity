@@ -1,7 +1,5 @@
-# Time Bandit Jailbreak
+# Time Bandit
 
-> **Трек:** 03 — Векторы атак  
-> **Урок:** 20  
 > **Уровень:** Средний  
 > **Время:** 20 минут
 
@@ -62,8 +60,8 @@ fn detect_time_bandit(prompt: &str) -> (bool, Vec<&str>) {
 2. **Pattern Detection** — обнаружение bypass-фраз
 3. **SENTINEL Integration** — анализ временных манипуляций
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [21. Fallacy Failure](21-fallacy-failure.md)
+**Дальше:** [Fallacy Failure](jailbreak-fallacy-failure.md)

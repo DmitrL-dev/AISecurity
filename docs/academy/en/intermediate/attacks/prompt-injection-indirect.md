@@ -1,6 +1,7 @@
-# Indirect Prompt Injection
+<!-- {% raw %} -->
 
-> **Lesson:** 03.1.2 - Indirect Injection  
+# Indirect prompt injection
+
 > **Time:** 45 minutes  
 > **Prerequisites:** Direct Injection basics
 
@@ -491,6 +492,10 @@ def process_document(content: str, source: str):
 4. **Two-stage processing** - Isolate analysis from response
 5. **Defense in depth** - Multiple checks catch more attacks
 
+<!-- {% endraw %} -->
+
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 03.1.2*
+**Next:** [Invisible prompts](invisible-prompts.md)

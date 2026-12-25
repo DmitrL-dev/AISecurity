@@ -1,10 +1,7 @@
-﻿# Capability-based Security
+# Capability-based security
 
 > **Level:** Intermediate  
 > **Time:** 40 minutes  
-> **Track:** 04 — Agentic Security  
-> **Module:** 04.3 — Trust & Authorization  
-> **Version:** 1.0
 
 ---
 
@@ -473,12 +470,8 @@ if delegation_check.detected {
 3. **Threats:** Forgery, theft, confused deputy
 4. **Defense:** Scoping, minimization, secure delegation
 
----
-
-## Next Lesson
-
-→ [03. RBAC for Agents](03-rbac-for-agents.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 04: Agentic Security | Module 04.3: Trust & Authorization*
+**Next:** [Role-based access](rbac.md)

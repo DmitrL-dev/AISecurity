@@ -1,0 +1,9 @@
+# GitHub Pages builds the site from docs/ with its own Jekyll, so there is nothing to install or run.
+title: AISecurity
+url: https://dmitrl-dev.github.io
+baseurl: /AISecurity
+plugins:
+  - jekyll-sitemap
+defaults:
+  - scope: {path: academy}
+    values: {layout: academy}

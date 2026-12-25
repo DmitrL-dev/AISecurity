@@ -1,10 +1,7 @@
-﻿# Tool-Using Agents
+# Tool-using agents
 
 > **Level:** Intermediate  
 > **Time:** 35 minutes  
-> **Track:** 04 — Agentic Security  
-> **Module:** 04.1 — Agent Architectures  
-> **Version:** 1.0
 
 ---
 
@@ -257,12 +254,8 @@ if param_result.detected {
 3. **Defense:** Validation, authorization, sandboxing
 4. **SENTINEL:** Integrated tool security
 
----
-
-## Next Lesson
-
-→ [05. Memory Architectures](05-memory-architectures.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 04: Agentic Security | Module 04.1: Agent Architectures*
+**Next:** [Agent memory](memory.md)

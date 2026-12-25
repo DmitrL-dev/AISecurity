@@ -1,4 +1,6 @@
-# 🤖 Lesson 2.2: SOAR Playbooks
+<!-- {% raw %} -->
+
+# SOAR playbooks
 
 > **Time: 25 minutes** | Mid-Level Module 2
 
@@ -83,8 +85,10 @@ playbook.register()
 | `create_ticket` | Create JIRA/ServiceNow ticket |
 | `quarantine_user` | Disable user account |
 
+<!-- {% endraw %} -->
+
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [2.3: Compliance Reporting](./07-compliance-reporting.md)
+**Next:** [Compliance reporting](compliance.md)

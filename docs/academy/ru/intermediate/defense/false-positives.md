@@ -1,4 +1,4 @@
-# 🎯 Урок 3.4: False Positive Reduction
+# Меньше ложных срабатываний
 
 > **Время: 25 минут** | Mid-Level Module 3
 
@@ -93,8 +93,8 @@ fn scan_with_verification(text: &str) -> ScanResult {
 }
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [4.1: STRIKE Deep Dive](./13-strike-deep-dive.md)
+**Дальше:** [Собственные движки](custom-engines.md)

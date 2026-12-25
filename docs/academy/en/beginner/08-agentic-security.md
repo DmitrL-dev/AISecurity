@@ -1,4 +1,4 @@
-# 🤖 Lesson 3.1: Agentic AI Security
+# Agent security basics
 
 > **Time: 30 minutes** | Level: Beginner
 
@@ -113,8 +113,8 @@ protected_agent = guard.wrap(my_agent)
 3. **Limit capabilities** — least privilege principle
 4. **Monitor actions** — detect goal drift and hijacking
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [3.2: RAG Security](./09-rag-security.md)
+**Next:** [RAG and untrusted documents](09-rag-security.md)

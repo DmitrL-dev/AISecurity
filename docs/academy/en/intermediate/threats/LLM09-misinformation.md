@@ -1,6 +1,5 @@
 # LLM09: Misinformation
 
-> **Lesson:** 02.1.9 - Misinformation  
 > **OWASP ID:** LLM09  
 > **Time:** 35 minutes  
 > **Risk Level:** Medium
@@ -472,6 +471,8 @@ def validated_response(query: str, raw_response: str) -> dict:
 3. Create uncertainty detector
 4. Test misinformation detection
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 02.1.9*
+**Next:** [LLM10: Unbounded consumption](LLM10-unbounded-consumption.md)

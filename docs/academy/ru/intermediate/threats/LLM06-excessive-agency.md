@@ -1,6 +1,5 @@
-# LLM06: Excessive Agency
+# LLM06: Избыточные полномочия
 
-> **Урок:** 02.1.6 - Excessive Agency  
 > **OWASP ID:** LLM06  
 > **Время:** 45 минут  
 > **Уровень риска:** High
@@ -360,6 +359,8 @@ if result.detected {
 4. **Audit everything** - Полный trail для forensics
 5. **No chaining without limits** - Контроль agent-to-agent delegation
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Урок 02.1.6*
+**Дальше:** [LLM07: Утечка системного промпта](LLM07-system-prompt-leakage.md)

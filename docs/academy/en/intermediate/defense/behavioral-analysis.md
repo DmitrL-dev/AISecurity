@@ -1,10 +1,7 @@
-# Behavioral Analysis for AI Systems
+# Behavioural analysis
 
 > **Level:** Advanced  
 > **Time:** 55 minutes  
-> **Track:** 05 — Defense Strategies  
-> **Module:** 05.1 — Detection  
-> **Version:** 1.0
 
 ---
 
@@ -1270,12 +1267,8 @@ class SENTINELBehaviorEngine:
 | **Attack Detectors** | Privilege escalation, data exfiltration |
 | **Real-time Monitor** | Continuous session analysis with alerts |
 
----
-
-## Next Lesson
-
-→ [03. Pattern Matching](03-pattern-matching.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 05: Defense Strategies | Module 05.1: Detection*
+**Next:** [Anomaly detection](anomaly-detection.md)

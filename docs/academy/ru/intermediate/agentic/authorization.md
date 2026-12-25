@@ -1,6 +1,5 @@
-# Паттерны авторизации агентов
+# Паттерны авторизации
 
-> **Урок:** 04.2.1 - Authorization for Agents  
 > **Время:** 45 минут  
 > **Пререквизиты:** Agentic System Basics
 
@@ -430,6 +429,8 @@ if result.detected {
 4. **Аудит всего** — Логировать все решения для forensics
 5. **Поддержка эскалации** — Но требовать human approval
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Урок 04.2.1*
+**Дальше:** [Прямая инъекция](../attacks/prompt-injection-direct.md)

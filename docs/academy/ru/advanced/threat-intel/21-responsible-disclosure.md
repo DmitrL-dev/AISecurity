@@ -1,4 +1,4 @@
-# 🔒 Урок 5.4: Responsible Disclosure
+# Ответственное раскрытие
 
 > **Время: 25 минут** | Expert Module 5
 
@@ -87,3 +87,9 @@ Congratulations! You've completed the **Expert Path**!
 ---
 
 *Thank you for completing SENTINEL Academy!*
+
+<!-- next -->
+
+---
+
+**Дальше:** [Политики безопасности ИИ](../governance/policies.md)

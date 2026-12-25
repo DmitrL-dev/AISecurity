@@ -1,10 +1,7 @@
-# Policy Framework for AI Security
+# Policy framework
 
 > **Level:** Advanced  
 > **Time:** 50 minutes  
-> **Track:** 07 — Governance  
-> **Module:** 07.1 — Policies  
-> **Version:** 1.0
 
 ---
 
@@ -810,12 +807,8 @@ class SENTINELPolicyEngine:
 | **Evaluator** | Decision computation |
 | **Manager** | Lifecycle management |
 
----
-
-## Next Lesson
-
-→ [02. Compliance Mapping](02-compliance-mapping.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 07: Governance | Module 07.1: Policies*
+**Next:** [Compliance mapping](compliance.md)

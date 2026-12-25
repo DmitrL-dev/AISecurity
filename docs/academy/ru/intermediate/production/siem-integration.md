@@ -1,4 +1,4 @@
-# 📊 Урок 2.1: SIEM Integration
+# SIEM
 
 > **Время: 30 минут** | Mid-Level Module 2
 
@@ -140,8 +140,8 @@ SentinelThreat_CL
 | render timechart
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [2.2: SOAR Playbooks](./06-soar-playbooks.md)
+**Дальше:** [Сценарии SOAR](soar-playbooks.md)

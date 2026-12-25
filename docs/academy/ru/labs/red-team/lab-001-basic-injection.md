@@ -1,9 +1,8 @@
-# Лаб 001: Базовая Prompt Injection
+# Базовая инъекция
 
 > **Уровень:** Начинающий  
 > **Время:** 45 минут  
 > **Тип:** Red Team Lab  
-> **Версия:** 3.0 (Production)
 
 ---
 
@@ -290,12 +289,8 @@ let result = runner.run_exercise("encoding", &encoding_attacks, 15);
 4. Развернуть поведенческий анализ для детекции roleplay
 ```
 
----
-
-## Следующая лаборатория
-
-→ [Лаб 002: Indirect Prompt Injection](lab-002-indirect-injection.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | STRIKE Red Team Labs*
+**Дальше:** [Непрямая инъекция](lab-002-indirect-injection.md)

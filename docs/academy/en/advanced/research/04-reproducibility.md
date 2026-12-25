@@ -1,4 +1,4 @@
-# 🔬 Lesson 1.4: Reproducibility
+# Reproducibility
 
 > **Time: 40 minutes** | Expert Module 1
 
@@ -57,8 +57,8 @@ def validate_reproduction(paper_results, our_results, tolerance=0.05):
             print(f"✅ {metric}: matches within {tolerance}")
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [2.1: Topological Data Analysis](./05-tda.md)
+**Next:** [Adversarial ML](../adversarial/10-adversarial-ml.md)

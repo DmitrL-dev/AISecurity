@@ -1,6 +1,5 @@
-# LLM07: System Prompt Leakage
+# LLM07: System prompt leakage
 
-> **Lesson:** 02.1.7 - System Prompt Leakage  
 > **OWASP ID:** LLM07  
 > **Time:** 35 minutes  
 > **Risk Level:** Medium
@@ -399,6 +398,8 @@ if output_result.contains_protected_content:
 3. Create canary token system
 4. Test prompt protection techniques
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 02.1.7*
+**Next:** [LLM08: Vector and embedding weaknesses](LLM08-vector-embeddings.md)

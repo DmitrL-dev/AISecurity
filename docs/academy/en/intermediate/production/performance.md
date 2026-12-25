@@ -1,4 +1,4 @@
-# ⚡ Lesson 3.3: Performance Tuning
+# Performance
 
 > **Time: 30 minutes** | Mid-Level Module 3
 
@@ -83,8 +83,8 @@ sentinel benchmark --engines all --samples 1000
 # tda_analyzer              | 80ms   | 150ms  | 200ms
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [3.4: False Positive Reduction](./12-false-positive-reduction.md)
+**Next:** [Monitoring](monitoring.md)

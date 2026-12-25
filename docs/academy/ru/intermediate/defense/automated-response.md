@@ -1,10 +1,7 @@
-# Автоматический Response для AI Security
+# Автоматическое реагирование
 
 > **Уровень:** Продвинутый  
 > **Время:** 50 минут  
-> **Трек:** 05 — Defense Strategies  
-> **Модуль:** 05.2 — Response  
-> **Версия:** 1.0
 
 ---
 
@@ -617,12 +614,8 @@ impl SENTINELResponseEngine {
 | **Orchestrator** | Rate limiting + execution |
 | **DefaultRules** | Предустановленные security rules |
 
----
-
-## Следующий урок
-
-→ [Трек 06: Advanced](../../06-advanced/README.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Трек 05: Defense Strategies | Модуль 05.2: Response*
+**Дальше:** [Архитектура](../production/architecture.md)

@@ -1,10 +1,7 @@
-﻿# Memory Architectures
+# Agent memory
 
 > **Level:** Intermediate  
 > **Time:** 35 minutes  
-> **Track:** 04 — Agentic Security  
-> **Module:** 04.1 — Agent Architectures  
-> **Version:** 1.0
 
 ---
 
@@ -385,12 +382,8 @@ if retrieval_check.detected {
 3. **Defense:** Isolation, validation, encryption
 4. **SENTINEL:** Integrated memory security
 
----
-
-## Next Lesson
-
-→ [06. Agentic Loops](06-agentic-loops.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 04: Agentic Security | Module 04.1: Agent Architectures*
+**Next:** [The ReAct pattern](react-pattern.md)

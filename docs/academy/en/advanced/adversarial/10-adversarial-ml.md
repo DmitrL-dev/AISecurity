@@ -1,4 +1,4 @@
-# ⚔️ Lesson 3.1: Adversarial ML
+# Adversarial ML
 
 > **Time: 50 minutes** | Expert Module 3
 
@@ -56,8 +56,8 @@ def adversarial_training(model, data_loader, epsilon=0.1):
         optimizer.step()
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [3.2: Robustness](./11-robustness.md)
+**Next:** [Robustness](11-robustness.md)

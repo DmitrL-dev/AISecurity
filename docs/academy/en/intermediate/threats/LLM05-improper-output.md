@@ -1,6 +1,5 @@
-# LLM05: Improper Output Handling
+# LLM05: Improper output handling
 
-> **Lesson:** 02.1.5 - Improper Output Handling  
 > **OWASP ID:** LLM05  
 > **Time:** 40 minutes  
 > **Risk Level:** Medium-High
@@ -415,6 +414,8 @@ except OutputBlockedError as e:
 3. Create SSRF-protected URL fetcher
 4. Test command injection defenses
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 02.1.5*
+**Next:** [LLM06: Excessive agency](LLM06-excessive-agency.md)

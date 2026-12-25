@@ -1,6 +1,5 @@
-# Attention Mechanisms и безопасность
+# Внимание и безопасность
 
-> **Урок:** 01.2.1 - Attention Mechanisms  
 > **Время:** 45 минут  
 > **Пререквизиты:** Neural Network basics
 
@@ -482,6 +481,8 @@ if result.hijack_detected {
 4. **Visualize для debugging** — Heatmaps показывают attack patterns
 5. **Combine с другими signals** — Часть defense-in-depth
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Урок 01.2.1*
+**Дальше:** [Сэмплирование и декодирование](16-sampling-decoding.md)

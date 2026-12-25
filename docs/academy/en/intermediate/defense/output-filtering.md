@@ -1,10 +1,7 @@
-# Output Filtering for LLM Security
+# Output filtering
 
 > **Level:** Intermediate  
 > **Time:** 45 minutes  
-> **Track:** 05 — Defense Strategies  
-> **Module:** 05.2 — Guardrails  
-> **Version:** 2.0 (Production)
 
 ---
 
@@ -386,12 +383,8 @@ class SENTINELOutputFilter:
 □ Calculate risk score
 ```
 
----
-
-## Next Lesson
-
-→ [Guardrails Frameworks](03-guardrails-frameworks.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 05: Defense Strategies | Guardrails*
+**Next:** [Guardrails frameworks](guardrails-frameworks.md)

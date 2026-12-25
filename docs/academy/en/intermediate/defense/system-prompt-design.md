@@ -1,6 +1,5 @@
-# System Prompt Design
+# System prompt design
 
-> **Lesson:** 05.1.1 - System Prompt Security  
 > **Time:** 40 minutes  
 > **Prerequisites:** Prompt Injection basics
 
@@ -365,6 +364,8 @@ def generate_response(user_message: str):
 4. **Test regularly** - Use adversarial testing
 5. **Don't reveal defenses** - Generic refusals
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 05.1.1*
+**Next:** [Input validation](input-filtering.md)

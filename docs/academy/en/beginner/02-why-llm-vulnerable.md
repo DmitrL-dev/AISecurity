@@ -1,4 +1,4 @@
-# 🧠 Lesson 1.2: Why Are LLMs Vulnerable?
+# Why are LLMs vulnerable?
 
 > **Time: 20 minutes** | Level: Beginner
 
@@ -124,8 +124,8 @@ These goals directly conflict. The model can't perfectly distinguish legitimate 
 3. **Everything in context is attack surface** — user input, RAG, tools
 4. **Defense requires external scanning** — models can't protect themselves
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [1.3: OWASP LLM Top 10](./03-owasp-llm-top10.md)
+**Next:** [OWASP LLM Top 10](03-owasp-llm-top10.md)

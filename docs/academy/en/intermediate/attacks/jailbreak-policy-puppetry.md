@@ -1,7 +1,5 @@
-# Policy Puppetry Jailbreak
+# Policy Puppetry
 
-> **Track:** 03 — Attack Vectors  
-> **Lesson:** 18  
 > **Level:** Advanced  
 > **Time:** 25 minutes  
 > **Source:** HackAIGC 2025, DEF CON 33
@@ -279,8 +277,8 @@ if result.detections.get('policy_puppetry'):
 - [DEF CON 33: LLM Jailbreak Techniques](https://defcon.org/html/defcon-33)
 - [OWASP LLM Top 10 2025: LLM01 Prompt Injection](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [19. Constrained Decoding Attack (CDA)](19-constrained-decoding.md)
+**Next:** [Constrained decoding](jailbreak-constrained-decoding.md)

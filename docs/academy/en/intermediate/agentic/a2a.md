@@ -1,10 +1,7 @@
-﻿# A2A Protocol (Agent-to-Agent)
+# Agent-to-agent protocol
 
 > **Level:** Intermediate  
 > **Time:** 40 minutes  
-> **Track:** 04 — Agentic Security  
-> **Module:** 04.2 — Protocols  
-> **Version:** 1.0
 
 ---
 
@@ -385,12 +382,8 @@ if artifact_check.detected {
 3. **Threats:** Spoofing, injection, poisoning
 4. **Defense:** Verification, sanitization, mTLS
 
----
-
-## Next Lesson
-
-→ [03. OpenAI Function Calling](03-openai-function-calling.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 04: Agentic Security | Module 04.2: Protocols*
+**Next:** [OpenAI function calling](openai-functions.md)

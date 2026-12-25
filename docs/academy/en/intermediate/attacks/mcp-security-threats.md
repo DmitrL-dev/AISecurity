@@ -1,7 +1,5 @@
-# MCP Security Threats
+# MCP threats
 
-> **Track:** 03 — Attack Vectors  
-> **Lesson:** 08  
 > **Level:** Advanced  
 > **Time:** 35 minutes  
 > **Source:** DEF CON 33, Solo.io Research 2025
@@ -375,8 +373,8 @@ safe_response = guard.sanitize_response(tool_response)
 - [OWASP Agentic Security Initiative (ASI)](https://owasp.org/agentic-security)
 - [Anthropic MCP Specification](https://modelcontextprotocol.io)
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [09. Tool Poisoning Attacks Deep Dive](09-tool-poisoning-attacks.md)
+**Next:** [Privilege escalation](privilege-escalation.md)

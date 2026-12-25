@@ -1,4 +1,4 @@
-# ✅ Урок 4.3: Testing Standards
+# Требования к тестам
 
 > **Время: 30 минут** | Expert Module 4
 
@@ -90,8 +90,8 @@ mod tests {
 - bandit (no security issues)
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [4.4: PR Process](./17-pr-process.md)
+**Дальше:** [Как проходит pull request](17-pr-process.md)

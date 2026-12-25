@@ -1,10 +1,7 @@
-﻿# Multimodal Models: CLIP, LLaVA
+# Multimodal models
 
 > **Level:** Beginner  
 > **Time:** 50 minutes  
-> **Track:** 01 — AI Fundamentals  
-> **Module:** 01.1 — Model Types  
-> **Version:** 1.0
 
 ---
 
@@ -561,12 +558,8 @@ In this lesson we learned:
 
 **Key takeaway:** Multimodal models open new possibilities (visual understanding, image search), but also create new attack surfaces. Malicious content can come through any modality, requiring comprehensive protection.
 
----
-
-## Next Lesson
-
-→ [00. Module 01.1 Summary](../README.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 01: AI Fundamentals | Module 01.1: Model Types*
+**Next:** [Mixture of experts](07-mixture-of-experts.md)

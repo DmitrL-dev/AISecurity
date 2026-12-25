@@ -1,10 +1,7 @@
-﻿# Inference and Deployment
+# Inference and deployment
 
 > **Level:** Beginner  
 > **Time:** 45 minutes  
-> **Track:** 01 — AI Fundamentals  
-> **Module:** 01.2 — Training Lifecycle  
-> **Version:** 1.0
 
 ---
 
@@ -439,12 +436,8 @@ In this lesson we learned:
 5. **Deployment:** API, self-hosted, edge
 6. **Security:** Validation, rate limiting, extraction prevention
 
----
-
-## Next Lesson
-
-→ [Module README](README.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 01: AI Fundamentals | Module 01.2: Training Lifecycle*
+**Next:** [Attack taxonomy](../../advanced/research/01-attack-taxonomy.md)

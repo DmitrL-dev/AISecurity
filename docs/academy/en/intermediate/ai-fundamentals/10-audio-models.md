@@ -1,9 +1,7 @@
-﻿# Audio Models: Whisper, AudioPalm
+# Audio models
 
 > **Level:** Beginner  
 > **Time:** 30 minutes  
-> **Track:** 01 — AI Fundamentals  
-> **Module:** 01.1 — Model Types
 
 ---
 
@@ -191,12 +189,8 @@ for pattern in injection_patterns:
 9. ✅ Diffusion Models
 10. ✅ Audio Models
 
----
-
-## Next Module
-
-→ **Next Module:** 01.2 Architectural Components (attention, embeddings)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 01: AI Fundamentals*
+**Next:** [Tokens and embeddings](14-tokenization-embeddings.md)

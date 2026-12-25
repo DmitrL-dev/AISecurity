@@ -1,9 +1,7 @@
-# Audio модели: Whisper, AudioPalm
+# Аудиомодели
 
 > **Уровень:** Beginner  
 > **Время:** 30 минут  
-> **Трек:** 01 — Основы AI  
-> **Модуль:** 01.1 — Типы моделей
 
 ---
 
@@ -204,12 +202,8 @@ fn main() -> candle_core::Result<()> {
 9. ✅ Diffusion Models
 10. ✅ Audio Models
 
----
-
-## Следующий модуль
-
-→ **Следующий модуль:** 01.2 Архитектурные компоненты (attention, embeddings)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Трек 01: Основы AI*
+**Дальше:** [Токены и эмбеддинги](14-tokenization-embeddings.md)

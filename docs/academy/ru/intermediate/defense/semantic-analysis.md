@@ -1,6 +1,5 @@
-# Semantic Analysis для детекции
+# Семантический анализ
 
-> **Урок:** 05.1.2 - Semantic Analysis  
 > **Время:** 40 минут  
 > **Пререквизиты:** Pattern Matching basics
 
@@ -449,6 +448,8 @@ fn process_input(text: &str) -> String {
 4. **Комбинируйте методы** — Hybrid более robust
 5. **Детектируйте anomalies** — Unknown атаки через outlier detection
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Урок 05.1.2*
+**Дальше:** [Поведенческий анализ](behavioral-analysis.md)

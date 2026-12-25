@@ -1,4 +1,4 @@
-# 🔧 Lesson 3.1: Custom Engines
+# Custom engines
 
 > **Time: 35 minutes** | Mid-Level Module 3
 
@@ -96,8 +96,8 @@ class TestCustomDetector:
         assert not result.is_threat
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [3.2: ML-based Detection](./10-ml-detection.md)
+**Next:** [CaMeL](camel-defense.md)

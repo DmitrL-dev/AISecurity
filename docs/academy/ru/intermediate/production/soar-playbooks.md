@@ -1,4 +1,6 @@
-# 🤖 Урок 2.2: SOAR Playbooks
+<!-- {% raw %} -->
+
+# Сценарии SOAR
 
 > **Время: 25 минут** | Mid-Level Module 2
 
@@ -99,8 +101,10 @@ runbook.register();
 | `escalate` | POST /escalations | Page on-call |
 | `snapshot` | POST /audit/snapshot | Preserve evidence |
 
+<!-- {% endraw %} -->
+
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [2.3: Compliance Reporting](./07-compliance-reporting.md)
+**Дальше:** [Отчёты о соответствии](compliance.md)

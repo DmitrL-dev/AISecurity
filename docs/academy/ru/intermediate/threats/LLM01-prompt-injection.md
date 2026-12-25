@@ -1,10 +1,7 @@
-# LLM01: Prompt Injection
+# LLM01: Инъекция промптов
 
 > **Уровень:** Beginner  
 > **Время:** 45 минут  
-> **Трек:** 02 — Ландшафт угроз  
-> **Модуль:** 02.1 — OWASP LLM Top 10  
-> **Verified:** ✅ 2026-01-26 | API Aligned
 
 ---
 
@@ -142,12 +139,8 @@ if result.detected {
 
 </details>
 
----
-
-## Следующий урок
-
-→ [LLM02: Sensitive Information Disclosure](02-LLM02-sensitive-disclosure.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Трек 02: Ландшафт угроз*
+**Дальше:** [LLM02: Утечка чувствительных данных](LLM02-sensitive-disclosure.md)

@@ -1,4 +1,4 @@
-# 🔄 Урок 3.4: Self-Improving Systems
+# Самоулучшающиеся системы
 
 > **Время: 45 минут** | Expert Module 3
 
@@ -101,8 +101,8 @@ impl AdaptiveEngine {
 }
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [4.1: SENTINEL Codebase](./14-sentinel-codebase.md)
+**Дальше:** [Red teaming для ИИ](../red-team/red-teaming.md)

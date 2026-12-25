@@ -1,10 +1,7 @@
-# Encoder-Only модели: BERT, RoBERTa
+# Модели-энкодеры: BERT, RoBERTa
 
 > **Уровень:** Beginner  
 > **Время:** 55 минут  
-> **Трек:** 01 — Основы AI  
-> **Модуль:** 01.1 — Типы моделей  
-> **Версия:** 1.0
 
 ---
 
@@ -849,12 +846,8 @@ println!("Tokens: {:?}", tokens);
 
 **Ключевой вывод:** Encoder-only модели революционизировали NLP, демонстрируя силу pre-training + fine-tuning. Их bidirectional природа создаёт как возможности (богатые representations), так и риски (вредоносный контент влияет на весь контекст).
 
----
-
-## Следующий урок
-
-→ [03. Decoder-Only модели: GPT, LLaMA, Claude](03-decoder-only.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Трек 01: Основы AI | Модуль 01.1: Типы моделей*
+**Дальше:** [Модели-декодеры: GPT, LLaMA, Claude](03-decoder-only.md)

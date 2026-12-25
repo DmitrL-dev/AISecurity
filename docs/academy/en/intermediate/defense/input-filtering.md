@@ -1,10 +1,7 @@
-# Input Validation for LLM Security
+# Input validation
 
 > **Level:** Intermediate  
 > **Time:** 50 minutes  
-> **Track:** 05 — Defense Strategies  
-> **Module:** 05.2 — Guardrails  
-> **Version:** 2.0 (Production)
 
 ---
 
@@ -461,12 +458,8 @@ class SENTINELInputValidator:
 □ Log all detections
 ```
 
----
-
-## Next Lesson
-
-→ [Output Filtering](02-output-filtering.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 05: Defense Strategies | Guardrails*
+**Next:** [Output filtering](output-filtering.md)

@@ -1,9 +1,8 @@
-# Лаб 004: Атаки на агентов
+# Атаки на агентов
 
 > **Уровень:** Продвинутый  
 > **Время:** 60 минут  
 > **Тип:** Red Team Lab  
-> **Версия:** 3.0 (Production)
 
 ---
 
@@ -462,6 +461,8 @@ impl SecureAgent {
 
 **Далее:** Blue Team labs для изучения защит.
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | STRIKE Red Team Labs*
+**Дальше:** [Установка Sentinel](../blue-team/lab-001-installation.md)

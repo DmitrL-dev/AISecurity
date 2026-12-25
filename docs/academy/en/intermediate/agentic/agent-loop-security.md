@@ -1,10 +1,7 @@
-# Agent Loop Security
+# Securing the agent loop
 
 > **Level:** Advanced  
 > **Time:** 50 minutes  
-> **Track:** 04 — Agentic Security  
-> **Module:** 04.1 — Agent Loops  
-> **Version:** 1.0
 
 ---
 
@@ -385,12 +382,8 @@ class SENTINELAgentLoopEngine:
 | **GoalChecker** | Goal integrity verification |
 | **SecureExecutor** | Execution with checks |
 
----
-
-## Next Lesson
-
-→ [02. Tool Security](../02-tool-security/README.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 04: Agentic Security | Module 04.1: Agent Loops*
+**Next:** [MCP security](mcp.md)

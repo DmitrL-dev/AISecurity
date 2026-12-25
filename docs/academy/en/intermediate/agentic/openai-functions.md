@@ -1,10 +1,7 @@
-﻿# OpenAI Function Calling Security
+# OpenAI function calling
 
 > **Level:** Intermediate  
 > **Time:** 40 minutes  
-> **Track:** 04 — Agentic Security  
-> **Module:** 04.2 — Protocols  
-> **Version:** 1.0
 
 ---
 
@@ -456,12 +453,8 @@ if result.detected {
 3. **Defense:** Validation, access control, rate limiting
 4. **SENTINEL:** Integrated security for all function calls
 
----
-
-## Next Lesson
-
-→ [04. LangChain Tools](04-langchain-tools.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 04: Agentic Security | Module 04.2: Protocols*
+**Next:** [LangChain tools](langchain-tools.md)

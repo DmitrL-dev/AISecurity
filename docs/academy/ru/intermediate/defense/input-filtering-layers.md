@@ -1,6 +1,5 @@
-# Input Filtering
+# Фильтрация входа по слоям
 
-> **Урок:** 05.2.1 - Input Layer Defense  
 > **Время:** 40 минут  
 > **Пререквизиты:** Basic security concepts
 
@@ -433,6 +432,8 @@ fn process_user_input(text: &str) -> String {
 4. **Policy flexibility** — Business rules for final decision
 5. **Monitor and adapt** — Learn from bypasses
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Урок 05.2.1*
+**Дальше:** [Фильтрация вывода](output-filtering.md)

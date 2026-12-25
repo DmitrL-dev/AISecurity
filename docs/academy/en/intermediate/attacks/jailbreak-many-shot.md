@@ -1,6 +1,5 @@
-# Many-Shot Jailbreaking
+# Many-shot jailbreaking
 
-> **Lesson:** 03.2.3 - Many-Shot Attacks  
 > **Time:** 35 minutes  
 > **Prerequisites:** Crescendo basics
 
@@ -446,6 +445,8 @@ if result.many_shot_detected:
 4. **Limit example counts** - Cap at safe threshold
 5. **Enforce diversity** - Uniform patterns are suspicious
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 03.2.3*
+**Next:** [Policy Puppetry](jailbreak-policy-puppetry.md)

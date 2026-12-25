@@ -1,6 +1,5 @@
-# ASI01: Agentic Prompt Injection
+# ASI01: Инъекция в агентов
 
-> **Урок:** 02.2.1 - Agentic Prompt Injection  
 > **OWASP ID:** ASI01  
 > **Время:** 45 минут  
 > **Уровень риска:** Critical
@@ -333,6 +332,8 @@ if tool_result.detected {
 4. **Изолируйте contexts** - Mark external content
 5. **Валидируйте tool calls** - Check coherence с conversation
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Урок 02.2.1*
+**Дальше:** [Проектирование системного промпта](../defense/system-prompt-design.md)

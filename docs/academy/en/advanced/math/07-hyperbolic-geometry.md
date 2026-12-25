@@ -1,4 +1,4 @@
-# 🌀 Lesson 2.3: Hyperbolic Geometry
+# Hyperbolic geometry
 
 > **Time: 45 minutes** | Expert Module 2 — Strange Math™
 
@@ -62,8 +62,8 @@ class HyperbolicDetector(BaseEngine):
 | Distance scaling | Linear | Exponential |
 | Boundary detection | Hard | Natural |
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [2.4: Optimal Transport](./08-optimal-transport.md)
+**Next:** [Optimal transport](08-optimal-transport.md)

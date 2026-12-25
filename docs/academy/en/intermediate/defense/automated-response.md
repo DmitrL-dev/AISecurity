@@ -1,10 +1,7 @@
-# Automated Response for AI Security
+# Automated response
 
 > **Level:** Advanced  
 > **Time:** 50 minutes  
-> **Track:** 05 — Defense Strategies  
-> **Module:** 05.2 — Response  
-> **Version:** 1.0
 
 ---
 
@@ -666,12 +663,8 @@ class SENTINELResponseEngine:
 | **Orchestrator** | Rate limiting + execution |
 | **DefaultRules** | Pre-built security rules |
 
----
-
-## Next Lesson
-
-→ [Track 06: Advanced](../../06-advanced/README.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 05: Defense Strategies | Module 05.2: Response*
+**Next:** [Incident response](incident-response.md)

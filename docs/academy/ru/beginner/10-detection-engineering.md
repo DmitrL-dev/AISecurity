@@ -1,4 +1,4 @@
-# 🔬 Урок 3.3: Detection Engineering
+# Как строить обнаружение
 
 > **Время: 25 минут** | Уровень: Advanced Beginner → Mid-Level
 
@@ -362,12 +362,8 @@ impl DANDetector {
 
 Ты завершил **Beginner Path**!
 
-### Следующие шаги
-
-- **[Mid-Level Path](../mid-level/)** — Production, масштабирование, enterprise
-- **[Expert Path](../expert/)** — Research, custom ML engines
-- **[Contribute](../../CONTRIBUTING.md)** — Добавь свой engine в SENTINEL!
+<!-- next -->
 
 ---
 
-*Спасибо за прохождение SENTINEL Academy!*
+**Дальше:** [Первое сканирование](00-quickstart.md)

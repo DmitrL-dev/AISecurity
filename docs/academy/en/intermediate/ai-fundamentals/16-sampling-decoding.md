@@ -1,10 +1,7 @@
-# Sampling and Decoding
+# Sampling and decoding
 
 > **Level:** Beginner  
 > **Time:** 35 minutes  
-> **Track:** 01 — AI Fundamentals  
-> **Module:** 01.3 — Key Concepts  
-> **Version:** 1.0
 
 ---
 
@@ -178,12 +175,8 @@ output2 = model.generate(..., do_sample=True)
 4. **Top-k/Top-p:** Limit vocabulary
 5. **Security:** Reproducibility, manipulation
 
----
-
-## Next Lesson
-
-→ [Module README](README.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 01: AI Fundamentals | Module 01.3: Key Concepts*
+**Next:** [Pre-training and transfer](11-pretraining-transfer.md)

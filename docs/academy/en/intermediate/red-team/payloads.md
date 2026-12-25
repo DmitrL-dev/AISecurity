@@ -1,4 +1,4 @@
-# 🎯 Lesson 4.2: Custom Payloads
+# Custom payloads
 
 > **Time: 30 minutes** | Mid-Level Module 4
 
@@ -101,8 +101,8 @@ sentinel strike payload benchmark \
   --detector sentinel
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [4.3: Automated Pentesting](./15-automated-pentesting.md)
+**Next:** [Automated pentesting](pentesting.md)

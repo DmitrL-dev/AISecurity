@@ -1,4 +1,4 @@
-# 🔄 Урок 1.4: High Availability
+# Отказоустойчивость
 
 > **Время: 25 минут** | Mid-Level Module 1
 
@@ -139,8 +139,8 @@ pg_dump sentinel > backup_$(date +%Y%m%d).sql
 psql sentinel < backup_20260118.sql
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [2.1: SIEM Integration](./05-siem-integration.md)
+**Дальше:** [Производительность](performance.md)

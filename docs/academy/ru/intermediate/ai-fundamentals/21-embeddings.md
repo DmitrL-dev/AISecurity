@@ -1,6 +1,5 @@
-# Embeddings и Vector Spaces
+# Эмбеддинги и векторные пространства
 
-> **Урок:** 01.2.3 - Vector Embeddings  
 > **Время:** 40 минут  
 > **Пререквизиты:** Tokenization basics
 
@@ -556,6 +555,8 @@ fn process_input(text: &str) -> String {
 4. **Use ensembles** — Multiple models improve robustness
 5. **Combine с other methods** — Часть defense-in-depth
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Урок 01.2.3*
+**Дальше:** [Окно контекста и внимание](15-context-attention.md)

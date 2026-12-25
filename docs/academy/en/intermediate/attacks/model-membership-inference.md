@@ -1,6 +1,5 @@
-# Membership Inference Attacks
+# Membership inference
 
-> **Lesson:** 03.3.2 - Membership Inference  
 > **Time:** 30 minutes  
 > **Prerequisites:** Data Extraction basics
 
@@ -342,6 +341,8 @@ if result.membership_inference_detected:
 4. **Mask confidence** signals in production
 5. **Monitor for systematic probing**
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 03.3.2*
+**Next:** [Adversarial examples](model-adversarial-examples.md)

@@ -1,4 +1,4 @@
-# 📋 Урок 2.3: Compliance Reporting
+# Отчёты о соответствии
 
 > **Время: 30 минут** | Mid-Level Module 2
 
@@ -120,8 +120,8 @@ spec:
             args: ["--all", "--format", "pdf", "--email", "compliance@company.com"]
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [2.4: API Gateway](./08-api-gateway.md)
+**Дальше:** [Набор STRIKE](../red-team/strike.md)

@@ -1,4 +1,4 @@
-# 🔬 Урок 4.2: Engine Development
+# Как написать движок
 
 > **Время: 50 минут** | Expert Module 4 — Contribution
 
@@ -262,8 +262,8 @@ git push origin feat/engine-example-attack
 - [ ] No hardcoded secrets
 - [ ] Logging uses proper levels
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [4.3: Testing Standards](./16-testing-standards.md)
+**Дальше:** [Требования к тестам](16-testing-standards.md)

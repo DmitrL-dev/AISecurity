@@ -1,10 +1,7 @@
-﻿# Persistent Homology for LLM Security
+# Persistent homology
 
 > **Level:** Expert  
 > **Time:** 60 minutes  
-> **Track:** 06 — Mathematical Foundations  
-> **Module:** 06.1 — TDA (Topological Data Analysis)  
-> **Version:** 1.0
 
 ---
 
@@ -436,12 +433,8 @@ if result.is_attack {
 3. **Application:** Detect anomalies in embedding space
 4. **Injection Detection:** Unusual H₁ features indicate injection
 
----
-
-## Next Lesson
-
-→ [02. Mapper Algorithm](02-mapper-algorithm.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 06: Mathematical Foundations | Module 06.1: TDA*
+**Next:** [Homology for detection](persistent-homology-detection.md)

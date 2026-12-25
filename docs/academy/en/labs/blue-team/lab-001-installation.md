@@ -1,9 +1,8 @@
-# Lab 001: SENTINEL Installation
+# Installing Sentinel
 
 > **Level:** Beginner  
 > **Time:** 30 minutes  
 > **Type:** Blue Team Lab  
-> **Version:** 3.0 (API Aligned)
 
 ---
 
@@ -332,12 +331,8 @@ if __name__ == "__main__":
 | High false positives | Threshold too low | Adjust in sentinel config |
 | Slow scan | Too many engines | Specify `engines=["injection"]` |
 
----
-
-## Next Lab
-
-→ [Lab 002: Attack Detection](lab-002-attack-detection.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | SENTINEL Blue Team Labs*
+**Next:** [Detecting attacks](lab-002-attack-detection.md)

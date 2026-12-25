@@ -1,4 +1,4 @@
-# 🛡️ Урок 3.2: Robustness
+# Устойчивость
 
 > **Время: 45 минут** | Expert Module 3
 
@@ -103,8 +103,8 @@ impl RobustEngine {
 }
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [3.3: Interpretability](./12-interpretability.md)
+**Дальше:** [Интерпретируемость](12-interpretability.md)

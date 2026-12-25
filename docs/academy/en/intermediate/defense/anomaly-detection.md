@@ -1,10 +1,7 @@
-# Anomaly Detection for LLM Security
+# Anomaly detection
 
 > **Level:** Advanced  
 > **Time:** 50 minutes  
-> **Track:** 05 — Defense Strategies  
-> **Module:** 05.1 — Detection  
-> **Version:** 1.0
 
 ---
 
@@ -657,12 +654,8 @@ class SENTINELAnomalyEngine:
 | **Pipeline** | Multi-detector combination |
 | **Feature Extractor** | Text/Session feature extraction |
 
----
-
-## Next Lesson
-
-→ [02. Behavioral Analysis](02-behavioral-analysis.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 05: Defense Strategies | Module 05.1: Detection*
+**Next:** [ML-based detection](ml-detection.md)

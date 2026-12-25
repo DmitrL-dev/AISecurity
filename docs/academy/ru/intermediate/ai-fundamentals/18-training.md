@@ -1,6 +1,5 @@
-# Training и Fine-tuning Security
+# Обучение и безопасность
 
-> **Урок:** 01.1.2 - Training Security  
 > **Время:** 40 минут  
 > **Пререквизиты:** Neural Network basics
 
@@ -476,6 +475,8 @@ fn fine_tune(base_model: &dyn Model, dataset: &[Sample]) -> TrainedModel {
 4. **Тестировать после training** — Проверить что safety не compromised
 5. **Использовать differential privacy** — Для sensitive training data
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Урок 01.1.2*
+**Дальше:** [Инференс и развёртывание](13-inference-deployment.md)

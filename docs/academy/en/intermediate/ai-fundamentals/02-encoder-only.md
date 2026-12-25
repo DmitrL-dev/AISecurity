@@ -1,10 +1,7 @@
-﻿# Encoder-Only Models: BERT, RoBERTa
+# Encoder-only models
 
 > **Level:** Beginner  
 > **Time:** 55 minutes  
-> **Track:** 01 — AI Fundamentals  
-> **Module:** 01.1 — Model Types  
-> **Version:** 1.0
 
 ---
 
@@ -820,12 +817,8 @@ In this lesson we learned:
 
 **Key takeaway:** Encoder-only models revolutionized NLP by demonstrating the power of pre-training + fine-tuning. Their bidirectional nature creates both opportunities (rich representations) and risks (malicious content affecting entire context).
 
----
-
-## Next Lesson
-
-→ [03. Decoder-Only Models: GPT, LLaMA, Claude](03-decoder-only.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 01: AI Fundamentals | Module 01.1: Model Types*
+**Next:** [Decoder-only models](03-decoder-only.md)

@@ -1,4 +1,4 @@
-# ✅ Lesson 4.3: Testing Standards
+# Testing standards
 
 > **Time: 30 minutes** | Expert Module 4
 
@@ -58,8 +58,8 @@ class TestNewEngine:
 - bandit (no security issues)
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [4.4: PR Process](./17-pr-process.md)
+**Next:** [Pull requests](17-pr-process.md)

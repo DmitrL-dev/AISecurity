@@ -1,6 +1,5 @@
-﻿# Pattern Matching Detection
+# Pattern matching
 
-> **Lesson:** 05.1.1 - Pattern Matching  
 > **Time:** 35 minutes  
 > **Prerequisites:** Detection basics
 
@@ -379,6 +378,8 @@ def process_input(text: str):
 4. **Combine patterns** - Single regex pass is faster
 5. **Update regularly** - New attacks need new patterns
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 05.1.1*
+**Next:** [Semantic analysis](semantic-analysis.md)

@@ -1,10 +1,9 @@
-# Red Teaming для AI безопасности
+<!-- {% raw %} -->
+
+# Red teaming для ИИ
 
 > **Уровень:** Продвинутый  
 > **Время:** 60 минут  
-> **Трек:** 06 — Advanced  
-> **Модуль:** 06.1 — Red Teaming  
-> **Версия:** 1.0
 
 ---
 
@@ -439,12 +438,10 @@ impl SentinelRedTeamEngine {
 | **Campaign** | Управление кампанией |
 | **Framework** | Полный red team |
 
----
+<!-- {% endraw %} -->
 
-## Следующий урок
-
-→ [Трек 07: Governance](../../07-governance/README.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Трек 06: Advanced | Модуль 06.1: Red Teaming*
+**Дальше:** [Разбор CVE](../threat-intel/19-cve-analysis.md)

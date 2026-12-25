@@ -1,6 +1,5 @@
-# ASI01: Agentic Prompt Injection
+# ASI01: Injection into agents
 
-> **Lesson:** 02.2.1 - Agentic Prompt Injection  
 > **OWASP ID:** ASI01  
 > **Time:** 45 minutes  
 > **Risk Level:** Critical
@@ -460,6 +459,8 @@ def agent_step(input_text: str, tools: list):
 3. Create source isolation system
 4. Design confirmation workflow for sensitive tools
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 02.2.1*
+**Next:** [System prompt design](../defense/system-prompt-design.md)

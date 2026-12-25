@@ -1,4 +1,4 @@
-# 🌀 Урок 2.3: Hyperbolic Geometry
+# Гиперболическая геометрия
 
 > **Время: 45 минут** | Expert Module 2 — Strange Math™
 
@@ -86,8 +86,8 @@ impl HyperbolicDetector {
 | Distance scaling | Linear | Exponential |
 | Boundary detection | Hard | Natural |
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [2.4: Optimal Transport](./08-optimal-transport.md)
+**Дальше:** [Оптимальный транспорт](08-optimal-transport.md)

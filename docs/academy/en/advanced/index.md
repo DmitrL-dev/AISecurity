@@ -2,8 +2,8 @@
 
 Research-level AI security. For security researchers, Sentinel contributors, and PhD students.
 
-!!! warning "Prerequisites"
-    Complete [Intermediate track](../intermediate/index.md). Familiarity with linear algebra and probability theory recommended.
+> [!IMPORTANT]
+> **Prerequisites.** Complete [Intermediate track](../intermediate/index.md). Familiarity with linear algebra and probability theory recommended.
 
 ## Modules
 

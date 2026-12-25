@@ -1,4 +1,4 @@
-# 🏗️ Урок 4.1: SENTINEL Codebase
+# Код Sentinel
 
 > **Время: 40 минут** | Expert Module 4 — Contribution
 
@@ -100,8 +100,8 @@ cargo clippy --manifest-path sentinel-core/Cargo.toml
 ruff check src/
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [4.2: Engine Development](./15-engine-development.md)
+**Дальше:** [Как написать движок](15-engine-development.md)

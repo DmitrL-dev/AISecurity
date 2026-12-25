@@ -1,10 +1,7 @@
-﻿# Vision Transformers: ViT
+# Vision transformers
 
 > **Level:** Beginner  
 > **Time:** 45 minutes  
-> **Track:** 01 — AI Fundamentals  
-> **Module:** 01.1 — Model Types  
-> **Version:** 1.0
 
 ---
 
@@ -656,12 +653,8 @@ In this lesson we learned:
 
 **Key takeaway:** ViT showed that Transformer architecture is universal — works not only for text but also for images. With enough data, ViT surpasses CNN, but also inherits vulnerabilities (adversarial examples) with new risks (patch attacks).
 
----
-
-## Next Lesson
-
-→ [06. Multimodal Models: CLIP, LLaVA](06-multimodal.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 01: AI Fundamentals | Module 01.1: Model Types*
+**Next:** [Multimodal models](06-multimodal.md)

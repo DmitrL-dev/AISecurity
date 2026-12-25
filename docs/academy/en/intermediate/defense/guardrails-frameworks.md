@@ -1,10 +1,7 @@
-# Guardrails Frameworks
+# Guardrails frameworks
 
 > **Level:** Intermediate  
 > **Time:** 50 minutes  
-> **Track:** 05 — Defense Strategies  
-> **Module:** 05.2 — Guardrails  
-> **Version:** 2.0 (Production)
 
 ---
 
@@ -452,12 +449,8 @@ class SENTINELGuardrails:
 □ Monitor guardrail effectiveness
 ```
 
----
-
-## Next Module
-
-→ [SENTINEL Integration](../03-sentinel-integration/README.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 05: Defense Strategies | Guardrails*
+**Next:** [RAG security in depth](rag-security.md)

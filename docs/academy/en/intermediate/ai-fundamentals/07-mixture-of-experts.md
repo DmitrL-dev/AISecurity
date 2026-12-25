@@ -1,9 +1,7 @@
-﻿# Mixture of Experts: Mixtral, Switch
+# Mixture of experts
 
 > **Level:** Intermediate  
 > **Time:** 40 minutes  
-> **Track:** 01 — AI Fundamentals  
-> **Module:** 01.1 — Model Types
 
 ---
 
@@ -177,12 +175,8 @@ If you have access to Mixtral via API with routing info:
 2. Analyze which experts are activated
 3. Are there patterns for specific topics?
 
----
-
-## Next Lesson
-
-→ [08. State Space Models: Mamba, S4](08-state-space.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 01: AI Fundamentals*
+**Next:** [State space models](08-state-space.md)

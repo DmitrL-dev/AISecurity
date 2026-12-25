@@ -1,4 +1,4 @@
-# 💉 Lesson 1.1: What is Prompt Injection?
+# What is prompt injection?
 
 > **Time: 15 minutes** | Level: Beginner
 
@@ -149,8 +149,8 @@ Identify the injection type:
 3. **Types: direct (from user) and indirect (through data)**
 4. **SENTINEL scans inputs BEFORE sending to LLM**
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [1.2: Why Are LLMs Vulnerable?](./02-why-llm-vulnerable.md)
+**Next:** [Why are LLMs vulnerable?](02-why-llm-vulnerable.md)

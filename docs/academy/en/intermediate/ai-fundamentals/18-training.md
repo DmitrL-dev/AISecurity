@@ -1,6 +1,5 @@
-# Training and Fine-tuning Security
+# Training and security
 
-> **Lesson:** 01.1.2 - Training Security  
 > **Time:** 40 minutes  
 > **Prerequisites:** Neural Network basics
 
@@ -417,6 +416,8 @@ def fine_tune(base_model, dataset):
 4. **Test after training** - Verify safety wasn't compromised
 5. **Use differential privacy** - For sensitive training data
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 01.1.2*
+**Next:** [Inference and deployment](13-inference-deployment.md)

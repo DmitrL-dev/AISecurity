@@ -1,6 +1,5 @@
-﻿# Tokenization and Embeddings
+# Tokens and embeddings
 
-> **Lesson:** 01.3.1 - Tokenization and Embeddings  
 > **Time:** 35 minutes  
 > **Prerequisites:** ML basics
 
@@ -361,6 +360,8 @@ def process_input(text: str):
 4. **Glitch tokens exist** - Monitor for anomalies
 5. **Layer your defenses** - Token + embedding + pattern
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 01.3.1*
+**Next:** [Tokenization and security](20-tokenization.md)

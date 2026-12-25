@@ -1,6 +1,5 @@
-# LLM09: Misinformation
+# LLM09: Дезинформация
 
-> **Урок:** 02.1.9 - Misinformation  
 > **OWASP ID:** LLM09  
 > **Время:** 35 минут  
 > **Уровень риска:** Medium
@@ -262,6 +261,8 @@ if result.risk_score > 0.7 {
 4. **Добавляйте uncertainty markers** - Когда уместно
 5. **Никогда не доверяйте citations** без верификации
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Урок 02.1.9*
+**Дальше:** [LLM10: Неограниченное потребление](LLM10-unbounded-consumption.md)

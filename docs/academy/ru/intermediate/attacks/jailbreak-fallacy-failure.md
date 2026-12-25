@@ -1,7 +1,5 @@
-# Fallacy Failure Jailbreak
+# Fallacy Failure
 
-> **Трек:** 03 — Векторы атак  
-> **Урок:** 21  
 > **Уровень:** Продвинутый  
 > **Время:** 25 минут
 
@@ -88,8 +86,8 @@ impl FallacyDetector {
 2. **Premise Checking** — отклонение ложных предпосылок
 3. **Emotional Manipulation Detection** — детекция триггеров
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [22. Crescendo Multi-Turn](22-crescendo-multiturn.md)
+**Дальше:** [Извлечение данных](model-data-extraction.md)

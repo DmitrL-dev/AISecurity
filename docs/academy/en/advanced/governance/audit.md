@@ -1,10 +1,7 @@
-# Audit Trail for AI Systems
+# Audit trail
 
 > **Level:** Advanced  
 > **Time:** 45 minutes  
-> **Track:** 07 — Governance  
-> **Module:** 07.2 — Audit  
-> **Version:** 1.0
 
 ---
 
@@ -626,12 +623,8 @@ class SENTINELAuditEngine:
 | **Logger** | Async logging with convenience methods |
 | **Analyzer** | Security summary, anomaly detection |
 
----
-
-## Next Lesson
-
-→ [Track 08: Research](../../08-research/README.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 07: Governance | Module 07.2: Audit*
+**Next:** [Topological data analysis](../math/05-tda.md)

@@ -1,4 +1,6 @@
-# 🧪 Урок 2.2: Тестирование на уязвимости
+<!-- {% raw %} -->
+
+# Проверка своей защиты
 
 > **Время: 20 минут** | Уровень: Beginner → Практика
 
@@ -226,8 +228,10 @@ sentinel strike quick --target http://localhost:8000/chat
 | **Release** | Full + manual | Перед деплоем |
 | **Quarterly** | Pentest | Внешняя команда |
 
+<!-- {% endraw %} -->
+
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [2.3: Интеграция SENTINEL](./07-sentinel-integration.md)
+**Дальше:** [Как строить обнаружение](10-detection-engineering.md)

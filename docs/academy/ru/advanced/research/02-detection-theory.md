@@ -1,4 +1,4 @@
-# 📊 Урок 1.2: Detection Theory
+# Теория обнаружения
 
 > **Время: 45 минут** | Expert Module 1
 
@@ -78,8 +78,8 @@ Where:
 - Δ = perturbation space (synonyms, encoding, etc.)
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [1.3: Paper Reading](./03-paper-reading.md)
+**Дальше:** [Как читать статьи](03-paper-reading.md)

@@ -1,7 +1,5 @@
-# Invisible Prompts
+# Invisible prompts
 
-> **Track:** 03 — Attack Vectors  
-> **Lesson:** 04  
 > **Level:** Intermediate  
 > **Time:** 25 minutes  
 > **Source:** arXiv 2025, Mindgard Research
@@ -447,8 +445,8 @@ if result.has_invisible_injection:
 - [Unicode Security Considerations](https://unicode.org/reports/tr36/)
 - [OWASP LLM01: Prompt Injection](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [05. Character Obfuscation](05-character-obfuscation.md)
+**Next:** [Defending against injection](prompt-injection-defense.md)

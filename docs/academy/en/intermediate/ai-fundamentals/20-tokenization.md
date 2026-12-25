@@ -1,6 +1,5 @@
-# Tokenization and Security
+# Tokenization and security
 
-> **Lesson:** 01.2.2 - Tokenization  
 > **Time:** 35 minutes  
 > **Prerequisites:** Attention basics
 
@@ -398,6 +397,8 @@ def process_input(text: str):
 4. **Use semantic detection** - Token-agnostic is more robust
 5. **Test your tokenizer** - Know its quirks
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 01.2.2*
+**Next:** [Embeddings and vector spaces](21-embeddings.md)

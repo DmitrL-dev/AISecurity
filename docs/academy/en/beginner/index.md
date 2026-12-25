@@ -2,8 +2,8 @@
 
 Start your AI security journey here. No prior security experience needed.
 
-!!! tip "Time commitment"
-    Each lesson takes **10-15 minutes**. Complete the track in a weekend.
+> [!TIP]
+> **Time commitment.** Each lesson takes **10-15 minutes**. Complete the track in a weekend.
 
 ## Lessons
 

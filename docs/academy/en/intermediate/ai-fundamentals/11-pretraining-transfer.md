@@ -1,10 +1,7 @@
-﻿# Pre-training and Transfer Learning
+# Pre-training and transfer
 
 > **Level:** Beginner  
 > **Time:** 45 minutes  
-> **Track:** 01 — AI Fundamentals  
-> **Module:** 01.2 — Training Lifecycle  
-> **Version:** 1.0
 
 ---
 
@@ -401,12 +398,8 @@ In this lesson we learned:
 5. **PEFT:** LoRA for efficient fine-tuning
 6. **Security:** Pre-trained model risks, provenance checking
 
----
-
-## Next Lesson
-
-→ [02. Fine-tuning and RLHF](02-finetuning-rlhf.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 01: AI Fundamentals | Module 01.2: Training Lifecycle*
+**Next:** [Fine-tuning and RLHF](12-finetuning-rlhf.md)

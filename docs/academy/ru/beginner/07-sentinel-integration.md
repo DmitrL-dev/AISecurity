@@ -1,4 +1,4 @@
-# 🔌 Урок 2.3: Интеграция SENTINEL
+# Способы интеграции
 
 > **Время: 25 минут** | Уровень: Beginner → Практика
 
@@ -257,11 +257,8 @@ jobs:
 
 Ты прошёл **Beginner Path**!
 
-### Что дальше?
-
-- **[Mid-Level Path](../mid-level/)** — Production deployment, масштабирование
-- **[Expert Path](../expert/)** — Создание своих engines, research
+<!-- next -->
 
 ---
 
-*Спасибо за прохождение SENTINEL Academy!*
+**Дальше:** [Вредоносные скиллы](../intermediate/agentic/malicious-skills.md)

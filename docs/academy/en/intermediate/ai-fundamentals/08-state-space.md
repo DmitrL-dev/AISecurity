@@ -1,6 +1,5 @@
-# State Space Models Security
+# State space models
 
-> **Lesson:** 01.1.8 - State Space Models  
 > **Time:** 35 minutes  
 > **Prerequisites:** Transformer basics
 
@@ -359,6 +358,8 @@ def process_with_ssm(model, input_text: str):
 4. **Monitor state health** - Norm and pattern analysis
 5. **Reinforce instructions** - Periodic reminders in long contexts
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 01.1.8*
+**Next:** [Diffusion models](09-diffusion.md)

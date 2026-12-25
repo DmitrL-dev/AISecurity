@@ -1,4 +1,4 @@
-# Malicious Skills: when the agent installs the attacker
+# Malicious skills
 
 > **Level:** Intermediate  
 > **Time:** 25 minutes  
@@ -87,7 +87,7 @@ EOF
 
 **Step 1.** Read `SKILL.md` as a reviewer in a hurry. Would you have stopped?
 
-**Step 2.** Check the folder with [skill-check](../../../../../tools/skill-check/README.md). Replace the path with
+**Step 2.** Check the folder with [skill-check](https://github.com/DmitrL-dev/AISecurity/blob/main/tools/skill-check/README.md). Replace the path with
 your copy of this repository:
 
 ```bash
@@ -124,7 +124,7 @@ Remove the `skill-lesson` folder when you are done.
 4. **Ignore stars and install counts.** Both are cheap to fake.
 5. **Limit the damage.** Run agents with the least rights that work, away from wallets and browser profiles.
 6. **Put a check in the path.** A hook that runs before the command can refuse it.
-   [Hook Lab](../../../../../tools/hook-lab/README.md) shows whether your hook really does.
+   [Hook Lab](https://github.com/DmitrL-dev/AISecurity/blob/main/tools/hook-lab/README.md) shows whether your hook really does.
 
 If a malicious skill has already run, deleting it undoes nothing. Isolate the computer, change passwords and
 revoke tokens from a different, clean device, and follow the vendor's instructions for your system.
@@ -147,3 +147,9 @@ revoke tokens from a different, clean device, and follow the vendor's instructio
 </details>
 
 **Next:** [Tool-using agents](tool-using-agents.md) · [Trust boundaries](trust-boundaries.md)
+
+<!-- next -->
+
+---
+
+**Next:** [Tool-using agents](tool-using-agents.md)

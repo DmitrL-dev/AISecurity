@@ -1,4 +1,4 @@
-# 🔀 Lesson 4.4: PR Process
+# Pull requests
 
 > **Time: 25 minutes** | Expert Module 4
 
@@ -67,8 +67,8 @@ Closes #XXX
 2. **Maintainer** — Code review
 3. **Merge** — Squash and merge
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [5.1: R&D Methodology](./18-rnd-methodology.md)
+**Next:** [R&D method](18-rnd-methodology.md)

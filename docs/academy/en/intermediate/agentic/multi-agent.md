@@ -1,10 +1,9 @@
-﻿# Multi-Agent Systems
+<!-- {% raw %} -->
+
+# Multi-agent systems
 
 > **Level:** Intermediate  
 > **Time:** 40 minutes  
-> **Track:** 04 — Agentic Security  
-> **Module:** 04.1 — Agent Architectures  
-> **Version:** 1.0
 
 ---
 
@@ -339,12 +338,10 @@ if result.detected {
 3. **Defense:** Authentication, validation, trust boundaries
 4. **SENTINEL:** Integrated multi-agent security
 
----
+<!-- {% endraw %} -->
 
-## Next Lesson
-
-→ [04. Tool-Using Agents](04-tool-using-agents.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 04: Agentic Security | Module 04.1: Agent Architectures*
+**Next:** [The supervisor pattern](supervisor.md)

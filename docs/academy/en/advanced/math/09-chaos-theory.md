@@ -1,4 +1,4 @@
-# 🌪️ Lesson 2.5: Chaos Theory
+# Chaos theory
 
 > **Time: 45 minutes** | Expert Module 2 — Strange Math™
 
@@ -57,8 +57,8 @@ def reconstruct_phase_space(series, dim=3, tau=1):
     ])
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [3.1: Adversarial ML](./10-adversarial-ml.md)
+**Next:** [Engine architecture](../../intermediate/defense/sentinel-engine-architecture.md)

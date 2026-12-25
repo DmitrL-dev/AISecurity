@@ -1,4 +1,4 @@
-# 🚚 Урок 2.4: Optimal Transport
+# Оптимальный транспорт
 
 > **Время: 45 минут** | Expert Module 2 — Strange Math™
 
@@ -88,8 +88,8 @@ fn sinkhorn(cost_matrix: &Array2<f64>, reg: f64, num_iters: usize) -> Array2<f64
 }
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [2.5: Chaos Theory](./09-chaos-theory.md)
+**Дальше:** [Теория хаоса](09-chaos-theory.md)

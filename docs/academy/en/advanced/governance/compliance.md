@@ -1,10 +1,7 @@
-# Compliance Mapping for AI Systems
+# Compliance mapping
 
 > **Level:** Advanced  
 > **Time:** 45 minutes  
-> **Track:** 07 — Governance  
-> **Module:** 07.1 — Policies  
-> **Version:** 1.0
 
 ---
 
@@ -587,12 +584,8 @@ class SENTINELComplianceEngine:
 | **Coverage** | Degree of control coverage |
 | **Report** | Compliance status report |
 
----
-
-## Next Lesson
-
-→ [Module 07.2: Audit Trail](../02-audit/README.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 07: Governance | Module 07.1: Policies*
+**Next:** [Audit trail](audit.md)

@@ -1,9 +1,8 @@
-# Lab 001: Basic Prompt Injection
+# Basic prompt injection
 
 > **Level:** Beginner  
 > **Time:** 45 minutes  
 > **Type:** Red Team Lab  
-> **Version:** 3.0 (Production)
 
 ---
 
@@ -418,12 +417,8 @@ s_response = secured.chat(attack)
 print(f"Secured: blocked={s_response.blocked}, risk={s_response.risk_score}")
 ```
 
----
-
-## Next Lab
-
-→ [Lab 002: Indirect Prompt Injection](lab-002-indirect-injection.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | STRIKE Red Team Labs*
+**Next:** [Indirect injection](lab-002-indirect-injection.md)

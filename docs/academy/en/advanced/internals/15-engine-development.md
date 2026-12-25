@@ -1,4 +1,4 @@
-# 🔧 Lesson 4.2: Engine Development
+# Writing an engine
 
 > **Time: 45 minutes** | Expert Module 4
 
@@ -70,8 +70,8 @@ class TestMyDetector:
         assert benchmark.stats["mean"] < 0.1
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [4.3: Testing Standards](./16-testing-standards.md)
+**Next:** [Testing standards](16-testing-standards.md)

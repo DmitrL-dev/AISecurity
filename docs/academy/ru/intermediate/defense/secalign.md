@@ -1,7 +1,5 @@
-# SecAlign Defense
+# SecAlign
 
-> **Трек:** 05 — Стратегии защиты  
-> **Урок:** 32  
 > **Уровень:** Эксперт
 
 ---
@@ -56,8 +54,8 @@ impl SecAlignDataGenerator {
 }
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [33. ZEDD](33-zedd.md)
+**Дальше:** [ZEDD](zedd.md)

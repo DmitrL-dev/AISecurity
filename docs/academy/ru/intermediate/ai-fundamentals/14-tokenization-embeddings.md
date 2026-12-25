@@ -1,6 +1,5 @@
-# Tokenization и Embeddings
+# Токены и эмбеддинги
 
-> **Урок:** 01.3.1 - Tokenization and Embeddings  
 > **Время:** 35 минут  
 > **Пререквизиты:** ML basics
 
@@ -466,6 +465,8 @@ fn main() {
 4. **Glitch tokens exist** — Monitor for anomalies
 5. **Layer your defenses** — Token + embedding + pattern
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Урок 01.3.1*
+**Дальше:** [Токенизация и безопасность](20-tokenization.md)

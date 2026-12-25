@@ -1,4 +1,4 @@
-# 🔬 Lesson 3.3: Detection Engineering
+# Detection engineering
 
 > **Time: 30 minutes** | Level: Beginner
 
@@ -105,11 +105,8 @@ print(f"Recall: {results.recall:.2%}")
 
 Congratulations! You've completed the **Beginner Path**.
 
-### Next Steps
-
-- **[Mid-Level Academy](../mid-level/)** — Production deployment, enterprise features
-- **[Practice with STRIKE](../../strike/)** — Red team your own systems
+<!-- next -->
 
 ---
 
-*Thank you for learning AI Security with SENTINEL!*
+**Next:** [First scan](00-quickstart.md)

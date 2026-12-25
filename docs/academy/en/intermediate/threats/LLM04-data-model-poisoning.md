@@ -1,6 +1,5 @@
-# LLM04: Data and Model Poisoning
+# LLM04: Data and model poisoning
 
-> **Lesson:** 02.1.4 - Data and Model Poisoning  
 > **OWASP ID:** LLM04  
 > **Time:** 45 minutes  
 > **Risk Level:** High
@@ -423,6 +422,8 @@ for batch in training_data:
 3. Test a model for poisoning indicators
 4. Design a secure data pipeline
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 02.1.4*
+**Next:** [LLM05: Improper output handling](LLM05-improper-output.md)

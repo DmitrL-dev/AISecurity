@@ -1,10 +1,7 @@
-﻿# Encoder-Decoder Models: T5, BART
+# Encoder-decoder models
 
 > **Level:** Beginner  
 > **Time:** 50 minutes  
-> **Track:** 01 — AI Fundamentals  
-> **Module:** 01.1 — Model Types  
-> **Version:** 1.0
 
 ---
 
@@ -768,12 +765,8 @@ In this lesson we learned:
 
 **Key takeaway:** Encoder-decoder models are ideal for sequence transformation tasks. Cross-attention provides powerful connection between input and output, but also creates unique vulnerabilities requiring specialized protection.
 
----
-
-## Next Lesson
-
-→ [05. Vision Transformers: ViT](05-vision-transformers.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 01: AI Fundamentals | Module 01.1: Model Types*
+**Next:** [Vision transformers](05-vision-transformers.md)

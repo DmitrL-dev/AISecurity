@@ -1,6 +1,5 @@
-# Нейронные сети для специалистов по безопасности
+# Нейронные сети
 
-> **Урок:** 01.1.1 - Neural Network Fundamentals  
 > **Время:** 45 минут  
 > **Уровень:** Beginner
 
@@ -360,6 +359,8 @@ impl OutputMonitor {
 3. Попробовать gradient-based attack
 4. Измерить memorization vs. generalization
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Урок 01.1.1*
+**Дальше:** [Трансформеры](01-transformers.md)

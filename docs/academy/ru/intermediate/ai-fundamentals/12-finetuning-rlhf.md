@@ -1,10 +1,7 @@
-# Fine-tuning и RLHF
+# Дообучение и RLHF
 
 > **Уровень:** Beginner  
 > **Время:** 50 минут  
-> **Трек:** 01 — Основы AI  
-> **Модуль:** 01.2 — Training Lifecycle  
-> **Версия:** 1.0
 
 ---
 
@@ -480,12 +477,8 @@ fn main() {
 4. **DPO:** Прямая оптимизация без reward model
 5. **Security:** Reward hacking, атаки на RM, sycophancy
 
----
-
-## Следующий урок
-
-→ [03. Inference и Deployment](03-inference-deployment.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Трек 01: Основы AI | Модуль 01.2: Training Lifecycle*
+**Дальше:** [Обучение и безопасность](18-training.md)

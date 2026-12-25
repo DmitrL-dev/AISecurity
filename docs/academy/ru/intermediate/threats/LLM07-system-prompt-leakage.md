@@ -1,6 +1,5 @@
-# LLM07: System Prompt Leakage
+# LLM07: Утечка системного промпта
 
-> **Урок:** 02.1.7 - System Prompt Leakage  
 > **OWASP ID:** LLM07  
 > **Время:** 35 минут  
 > **Уровень риска:** Medium
@@ -296,6 +295,8 @@ if result.detected {
 4. **Используйте canary tokens** - Знайте когда случаются leaks
 5. **Никогда не храните secrets** в промптах если возможно
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Урок 02.1.7*
+**Дальше:** [LLM08: Уязвимости векторов и эмбеддингов](LLM08-vector-embeddings.md)

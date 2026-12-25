@@ -1,6 +1,5 @@
-# RAG Security
+# RAG security in depth
 
-> **Lesson:** 05.2.3 - Retrieval-Augmented Generation Security  
 > **Time:** 45 minutes  
 > **Prerequisites:** Vector Embedding basics
 
@@ -489,6 +488,8 @@ async def rag_query(query: str, context: dict):
 4. **Verify integrity** - Detect document tampering
 5. **Validate outputs** - Check for injection propagation
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 05.2.3*
+**Next:** [Pattern matching](pattern-matching.md)

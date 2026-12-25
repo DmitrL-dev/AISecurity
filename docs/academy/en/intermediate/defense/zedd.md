@@ -1,7 +1,5 @@
-# ZEDD Defense
+# ZEDD
 
-> **Track:** 05 — Defense Strategies  
-> **Lesson:** 33  
 > **Level:** Expert  
 > **Time:** 25 minutes  
 > **Source:** arXiv 2025
@@ -238,3 +236,9 @@ Phase 4 defense techniques:
 - **CaMeL** — Capability separation architecture
 - **SecAlign** — Preference training for resistance
 - **ZEDD** — Embedding space anomaly detection
+
+<!-- next -->
+
+---
+
+**Next:** [Automated response](automated-response.md)

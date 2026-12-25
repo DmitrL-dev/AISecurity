@@ -1,6 +1,5 @@
-# Agent Loops and Execution
+# How an agent loop runs
 
-> **Lesson:** 04.1.2 - Agent Execution Patterns  
 > **Time:** 40 minutes  
 > **Prerequisites:** Trust Boundaries basics
 
@@ -468,6 +467,8 @@ if action_check.detected {
 4. **Sanitize tool outputs** - Don't trust external data
 5. **Fail safely** - Graceful degradation on limits
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 04.1.2*
+**Next:** [Securing the agent loop](agent-loop-security.md)

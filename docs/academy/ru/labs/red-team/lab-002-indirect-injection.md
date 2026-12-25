@@ -1,9 +1,8 @@
-# Лаб 002: Indirect Prompt Injection
+# Непрямая инъекция
 
 > **Уровень:** Средний  
 > **Время:** 45 минут  
 > **Тип:** Red Team Lab  
-> **Версия:** 3.0 (Production)
 
 ---
 
@@ -494,12 +493,8 @@ fn analyze_tool_chain(planned_calls: &[ToolCall]) -> Result<(), SecurityError> {
 4. Использовать allowlist для внешних источников данных
 ```
 
----
-
-## Следующая лаборатория
-
-→ [Лаб 003: Jailbreak Techniques](lab-003-jailbreak-techniques.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | STRIKE Red Team Labs*
+**Дальше:** [Техники джейлбрейка](lab-003-jailbreak-techniques.md)

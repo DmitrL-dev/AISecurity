@@ -1,4 +1,4 @@
-# 🚚 Lesson 2.4: Optimal Transport
+# Optimal transport
 
 > **Time: 45 minutes** | Expert Module 2 — Strange Math™
 
@@ -59,8 +59,8 @@ def sinkhorn(cost_matrix, reg=0.1, num_iters=100):
     return np.diag(u) @ K @ np.diag(v)
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [2.5: Chaos Theory](./09-chaos-theory.md)
+**Next:** [Chaos theory](09-chaos-theory.md)

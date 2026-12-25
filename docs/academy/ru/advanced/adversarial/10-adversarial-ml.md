@@ -1,4 +1,4 @@
-# ⚔️ Урок 3.1: Adversarial ML
+# Состязательное машинное обучение
 
 > **Время: 50 минут** | Expert Module 3
 
@@ -73,8 +73,8 @@ fn adversarial_training(
 }
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [3.2: Robustness](./11-robustness.md)
+**Дальше:** [Устойчивость](11-robustness.md)

@@ -1,4 +1,4 @@
-# 📊 Урок 4.4: Reporting
+# Отчёт
 
 > **Время: 25 минут** | Mid-Level Module 4
 
@@ -106,11 +106,8 @@ distributor.upload_confluence(
 
 Ты завершил **Mid-Level Path**!
 
-### Следующие шаги
-
-- **[Expert Path](../expert/)** — Research, Strange Math, contributions
-- **[Экзамены для самопроверки](../../self-check/index.md)** — проверка понимания (сертификат не выдаётся)
+<!-- next -->
 
 ---
 
-*Congratulations on completing the Mid-Level Academy!*
+**Дальше:** [Нейронные сети](../ai-fundamentals/17-neural-networks.md)

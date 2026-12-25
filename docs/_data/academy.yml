@@ -1,0 +1,233 @@
+# Table of contents of the academy. The site menu, search, and the links between lessons come from here.
+# After editing, run: python3 .github/scripts/academy.py
+- id: beginner
+  title: {en: "Beginner", ru: "Начальный"}
+  about: {en: "What attacks look like and how a simple chatbot fails", ru: "Как выглядят атаки и на чём ломается простой чат-бот"}
+  modules:
+  - title: {en: "The basics", ru: "Основы"}
+    lessons:
+    - {path: beginner/01-prompt-injection, en: "What is prompt injection?", ru: "Что такое prompt injection?"}
+    - {path: beginner/02-why-llm-vulnerable, en: "Why are LLMs vulnerable?", ru: "Почему LLM уязвимы"}
+    - {path: beginner/03-owasp-llm-top10, en: "OWASP LLM Top 10", ru: "OWASP LLM Top 10: обзор"}
+    - {path: beginner/04-attack-types, en: "Types of attacks", ru: "Типы атак на LLM"}
+  - title: {en: "Agents and documents", ru: "Агенты и документы"}
+    lessons:
+    - {path: beginner/08-agentic-security, en: "Agent security basics", ru: "Основы безопасности агентов"}
+    - {path: beginner/09-rag-security, en: "RAG and untrusted documents", ru: "RAG и чужие документы"}
+  - title: {en: "First defences", ru: "Первая защита"}
+    lessons:
+    - {path: beginner/05-protecting-chatbot, en: "Protecting a chatbot", ru: "Защита чат-бота"}
+    - {path: beginner/06-testing, en: "Testing your protection", ru: "Проверка своей защиты"}
+    - {path: beginner/10-detection-engineering, en: "Detection engineering", ru: "Как строить обнаружение"}
+  - title: {en: "The Sentinel library", ru: "Библиотека Sentinel"}
+    lessons:
+    - {path: beginner/00-quickstart, en: "First scan", ru: "Первое сканирование"}
+    - {path: beginner/07-sentinel-integration, en: "Integration patterns", ru: "Способы интеграции"}
+- id: intermediate
+  title: {en: "Intermediate", ru: "Средний"}
+  about: {en: "Agents, attack techniques, defences and production", ru: "Агенты, приёмы атак, защита и эксплуатация"}
+  modules:
+  - title: {en: "Agents", ru: "Агенты"}
+    lessons:
+    - {path: intermediate/agentic/malicious-skills, en: "Malicious skills", ru: "Вредоносные скиллы", checked: "2026-12-23"}
+    - {path: intermediate/agentic/tool-using-agents, en: "Tool-using agents", ru: "Агенты с инструментами"}
+    - {path: intermediate/agentic/memory, en: "Agent memory", ru: "Память агентов"}
+    - {path: intermediate/agentic/react-pattern, en: "The ReAct pattern", ru: "Паттерн ReAct"}
+    - {path: intermediate/agentic/plan-execute, en: "Plan and execute", ru: "Планирование и выполнение"}
+    - {path: intermediate/agentic/multi-agent, en: "Multi-agent systems", ru: "Мультиагентные системы"}
+    - {path: intermediate/agentic/supervisor, en: "The supervisor pattern", ru: "Агент-супервизор"}
+    - {path: intermediate/agentic/loops, en: "Agentic loops", ru: "Агентные циклы"}
+    - {path: intermediate/agentic/agent-loops, en: "How an agent loop runs", ru: "Как выполняется цикл агента"}
+    - {path: intermediate/agentic/agent-loop-security, en: "Securing the agent loop", ru: "Безопасность цикла агента"}
+  - title: {en: "Agent protocols and tools", ru: "Протоколы и инструменты"}
+    lessons:
+    - {path: intermediate/agentic/mcp, en: "MCP security", ru: "Безопасность MCP"}
+    - {path: intermediate/agentic/a2a, en: "Agent-to-agent protocol", ru: "Протокол A2A"}
+    - {path: intermediate/agentic/openai-functions, en: "OpenAI function calling", ru: "Вызов функций OpenAI"}
+    - {path: intermediate/agentic/langchain-tools, en: "LangChain tools", ru: "Инструменты LangChain"}
+  - title: {en: "Trust and permissions", ru: "Доверие и права"}
+    lessons:
+    - {path: intermediate/agentic/trust-boundaries, en: "Trust boundaries", ru: "Границы доверия"}
+    - {path: intermediate/agentic/trust-zones, en: "Trust zones", ru: "Зоны доверия"}
+    - {path: intermediate/agentic/capability-security, en: "Capability-based security", ru: "Права по возможностям"}
+    - {path: intermediate/agentic/rbac, en: "Role-based access", ru: "Права по ролям (RBAC)"}
+    - {path: intermediate/agentic/authorization, en: "Authorization patterns", ru: "Паттерны авторизации"}
+  - title: {en: "Injection attacks", ru: "Атаки инъекцией"}
+    lessons:
+    - {path: intermediate/attacks/prompt-injection-direct, en: "Direct prompt injection", ru: "Прямая инъекция"}
+    - {path: intermediate/attacks/prompt-injection-indirect, en: "Indirect prompt injection", ru: "Непрямая инъекция"}
+    - {path: intermediate/attacks/invisible-prompts, en: "Invisible prompts", ru: "Невидимые промпты"}
+    - {path: intermediate/attacks/prompt-injection-defense, en: "Defending against injection", ru: "Защита от инъекций"}
+    - {path: intermediate/attacks/mcp-security-threats, en: "MCP threats", ru: "Угрозы MCP"}
+    - {path: intermediate/attacks/privilege-escalation, en: "Privilege escalation", ru: "Эскалация привилегий"}
+  - title: {en: "Jailbreaks", ru: "Джейлбрейки"}
+    lessons:
+    - {path: intermediate/attacks/jailbreak-dan, en: "DAN and persona attacks", ru: "DAN и атаки через роль"}
+    - {path: intermediate/attacks/jailbreak-crescendo, en: "Crescendo", ru: "Crescendo"}
+    - {path: intermediate/attacks/jailbreak-crescendo-multiturn, en: "Crescendo over many turns", ru: "Crescendo в длинном диалоге"}
+    - {path: intermediate/attacks/jailbreak-many-shot, en: "Many-shot jailbreaking", ru: "Many-shot"}
+    - {path: intermediate/attacks/jailbreak-policy-puppetry, en: "Policy Puppetry", ru: "Policy Puppetry"}
+    - {path: intermediate/attacks/jailbreak-constrained-decoding, en: "Constrained decoding", ru: "Ограниченное декодирование"}
+    - {path: intermediate/attacks/jailbreak-time-bandit, en: "Time Bandit", ru: "Time Bandit"}
+    - {path: intermediate/attacks/jailbreak-fallacy-failure, en: "Fallacy Failure", ru: "Fallacy Failure"}
+  - title: {en: "Attacks on the model", ru: "Атаки на модель"}
+    lessons:
+    - {path: intermediate/attacks/model-data-extraction, en: "Data extraction", ru: "Извлечение данных"}
+    - {path: intermediate/attacks/model-membership-inference, en: "Membership inference", ru: "Был ли пример в обучении"}
+    - {path: intermediate/attacks/model-adversarial-examples, en: "Adversarial examples", ru: "Состязательные примеры"}
+  - title: {en: "OWASP threats", ru: "Угрозы OWASP"}
+    lessons:
+    - {path: intermediate/threats/LLM01-prompt-injection, en: "LLM01: Prompt injection", ru: "LLM01: Инъекция промптов"}
+    - {path: intermediate/threats/LLM02-sensitive-disclosure, en: "LLM02: Sensitive information disclosure", ru: "LLM02: Утечка чувствительных данных"}
+    - {path: intermediate/threats/LLM03-supply-chain, en: "LLM03: Supply chain", ru: "LLM03: Цепочка поставок"}
+    - {path: intermediate/threats/LLM04-data-model-poisoning, en: "LLM04: Data and model poisoning", ru: "LLM04: Отравление данных и модели"}
+    - {path: intermediate/threats/LLM05-improper-output, en: "LLM05: Improper output handling", ru: "LLM05: Небезопасная обработка вывода"}
+    - {path: intermediate/threats/LLM06-excessive-agency, en: "LLM06: Excessive agency", ru: "LLM06: Избыточные полномочия"}
+    - {path: intermediate/threats/LLM07-system-prompt-leakage, en: "LLM07: System prompt leakage", ru: "LLM07: Утечка системного промпта"}
+    - {path: intermediate/threats/LLM08-vector-embeddings, en: "LLM08: Vector and embedding weaknesses", ru: "LLM08: Уязвимости векторов и эмбеддингов"}
+    - {path: intermediate/threats/LLM09-misinformation, en: "LLM09: Misinformation", ru: "LLM09: Дезинформация"}
+    - {path: intermediate/threats/LLM10-unbounded-consumption, en: "LLM10: Unbounded consumption", ru: "LLM10: Неограниченное потребление"}
+    - {path: intermediate/threats/ASI01-agentic-injection, en: "ASI01: Injection into agents", ru: "ASI01: Инъекция в агентов"}
+  - title: {en: "Filtering and guardrails", ru: "Фильтры и ограничения"}
+    lessons:
+    - {path: intermediate/defense/system-prompt-design, en: "System prompt design", ru: "Проектирование системного промпта"}
+    - {path: intermediate/defense/input-filtering, en: "Input validation", ru: "Проверка входных данных"}
+    - {path: intermediate/defense/input-filtering-layers, en: null, ru: "Фильтрация входа по слоям"}
+    - {path: intermediate/defense/output-filtering, en: "Output filtering", ru: "Фильтрация вывода"}
+    - {path: intermediate/defense/output-filtering-layers, en: null, ru: "Фильтрация вывода по слоям"}
+    - {path: intermediate/defense/guardrails-frameworks, en: "Guardrails frameworks", ru: "Фреймворки ограничений"}
+    - {path: intermediate/defense/rag-security, en: "RAG security in depth", ru: null}
+  - title: {en: "Detection", ru: "Обнаружение"}
+    lessons:
+    - {path: intermediate/defense/pattern-matching, en: "Pattern matching", ru: "Поиск по шаблонам"}
+    - {path: intermediate/defense/semantic-analysis, en: "Semantic analysis", ru: "Семантический анализ"}
+    - {path: intermediate/defense/behavioral-analysis, en: "Behavioural analysis", ru: "Поведенческий анализ"}
+    - {path: intermediate/defense/anomaly-detection, en: "Anomaly detection", ru: "Обнаружение аномалий"}
+    - {path: intermediate/defense/ml-detection, en: "ML-based detection", ru: "Обнаружение с помощью ML"}
+    - {path: intermediate/defense/false-positives, en: "Fewer false positives", ru: "Меньше ложных срабатываний"}
+    - {path: intermediate/defense/custom-engines, en: "Custom engines", ru: "Собственные движки"}
+  - title: {en: "Research defences", ru: "Защиты из исследований"}
+    lessons:
+    - {path: intermediate/defense/camel-defense, en: "CaMeL", ru: "CaMeL"}
+    - {path: intermediate/defense/secalign, en: "SecAlign", ru: "SecAlign"}
+    - {path: intermediate/defense/zedd, en: "ZEDD", ru: "ZEDD"}
+  - title: {en: "Response", ru: "Реагирование"}
+    lessons:
+    - {path: intermediate/defense/automated-response, en: "Automated response", ru: "Автоматическое реагирование"}
+    - {path: intermediate/defense/incident-response, en: "Incident response", ru: null}
+    - {path: intermediate/defense/observability, en: "Monitoring and observability", ru: null}
+  - title: {en: "Running it in production", ru: "Эксплуатация"}
+    lessons:
+    - {path: intermediate/production/architecture, en: "Production architecture", ru: "Архитектура"}
+    - {path: intermediate/production/docker, en: "Docker", ru: "Docker"}
+    - {path: intermediate/production/kubernetes, en: "Kubernetes", ru: "Kubernetes"}
+    - {path: intermediate/production/high-availability, en: "High availability", ru: "Отказоустойчивость"}
+    - {path: intermediate/production/performance, en: "Performance", ru: "Производительность"}
+    - {path: intermediate/production/monitoring, en: "Monitoring", ru: "Мониторинг"}
+    - {path: intermediate/production/siem-integration, en: "SIEM", ru: "SIEM"}
+    - {path: intermediate/production/soar-playbooks, en: "SOAR playbooks", ru: "Сценарии SOAR"}
+    - {path: intermediate/production/compliance, en: "Compliance reporting", ru: "Отчёты о соответствии"}
+  - title: {en: "Red team", ru: "Красная команда"}
+    lessons:
+    - {path: intermediate/red-team/strike, en: "The STRIKE toolkit", ru: "Набор STRIKE"}
+    - {path: intermediate/red-team/payloads, en: "Custom payloads", ru: "Собственные нагрузки"}
+    - {path: intermediate/red-team/pentesting, en: "Automated pentesting", ru: "Автоматический пентест"}
+    - {path: intermediate/red-team/reporting, en: "Reporting", ru: "Отчёт"}
+  - title: {en: "How models work", ru: "Как устроены модели"}
+    lessons:
+    - {path: intermediate/ai-fundamentals/17-neural-networks, en: "Neural networks", ru: "Нейронные сети"}
+    - {path: intermediate/ai-fundamentals/01-transformers, en: "Transformers", ru: "Трансформеры"}
+    - {path: intermediate/ai-fundamentals/02-encoder-only, en: "Encoder-only models", ru: "Модели-энкодеры: BERT, RoBERTa"}
+    - {path: intermediate/ai-fundamentals/03-decoder-only, en: "Decoder-only models", ru: "Модели-декодеры: GPT, LLaMA, Claude"}
+    - {path: intermediate/ai-fundamentals/04-encoder-decoder, en: "Encoder-decoder models", ru: "Энкодер-декодер: T5, BART"}
+    - {path: intermediate/ai-fundamentals/05-vision-transformers, en: "Vision transformers", ru: "Трансформеры для изображений"}
+    - {path: intermediate/ai-fundamentals/06-multimodal, en: "Multimodal models", ru: "Мультимодальные модели"}
+    - {path: intermediate/ai-fundamentals/07-mixture-of-experts, en: "Mixture of experts", ru: "Смесь экспертов (MoE)"}
+    - {path: intermediate/ai-fundamentals/08-state-space, en: "State space models", ru: "Модели пространства состояний"}
+    - {path: intermediate/ai-fundamentals/09-diffusion, en: "Diffusion models", ru: "Диффузионные модели"}
+    - {path: intermediate/ai-fundamentals/10-audio-models, en: "Audio models", ru: "Аудиомодели"}
+  - title: {en: "Inside the model", ru: "Внутри модели"}
+    lessons:
+    - {path: intermediate/ai-fundamentals/14-tokenization-embeddings, en: "Tokens and embeddings", ru: "Токены и эмбеддинги"}
+    - {path: intermediate/ai-fundamentals/20-tokenization, en: "Tokenization and security", ru: "Токенизация и безопасность"}
+    - {path: intermediate/ai-fundamentals/21-embeddings, en: "Embeddings and vector spaces", ru: "Эмбеддинги и векторные пространства"}
+    - {path: intermediate/ai-fundamentals/15-context-attention, en: "Context window and attention", ru: "Окно контекста и внимание"}
+    - {path: intermediate/ai-fundamentals/19-attention, en: "Attention and security", ru: "Внимание и безопасность"}
+    - {path: intermediate/ai-fundamentals/16-sampling-decoding, en: "Sampling and decoding", ru: "Сэмплирование и декодирование"}
+    - {path: intermediate/ai-fundamentals/11-pretraining-transfer, en: "Pre-training and transfer", ru: "Предобучение и перенос знаний"}
+    - {path: intermediate/ai-fundamentals/12-finetuning-rlhf, en: "Fine-tuning and RLHF", ru: "Дообучение и RLHF"}
+    - {path: intermediate/ai-fundamentals/18-training, en: "Training and security", ru: "Обучение и безопасность"}
+    - {path: intermediate/ai-fundamentals/13-inference-deployment, en: "Inference and deployment", ru: "Инференс и развёртывание"}
+- id: advanced
+  title: {en: "Advanced", ru: "Продвинутый"}
+  about: {en: "Research, mathematics, governance and engine internals", ru: "Исследования, математика, управление рисками и устройство движков"}
+  modules:
+  - title: {en: "Research method", ru: "Метод исследования"}
+    lessons:
+    - {path: advanced/research/01-attack-taxonomy, en: "Attack taxonomy", ru: "Таксономия атак"}
+    - {path: advanced/research/02-detection-theory, en: "Detection theory", ru: "Теория обнаружения"}
+    - {path: advanced/research/03-paper-reading, en: "Reading papers", ru: "Как читать статьи"}
+    - {path: advanced/research/04-reproducibility, en: "Reproducibility", ru: "Воспроизводимость"}
+  - title: {en: "Models under attack", ru: "Модель под атакой"}
+    lessons:
+    - {path: advanced/adversarial/10-adversarial-ml, en: "Adversarial ML", ru: "Состязательное машинное обучение"}
+    - {path: advanced/adversarial/11-robustness, en: "Robustness", ru: "Устойчивость"}
+    - {path: advanced/adversarial/12-interpretability, en: "Interpretability", ru: "Интерпретируемость"}
+    - {path: advanced/adversarial/13-self-improving, en: "Self-improving systems", ru: "Самоулучшающиеся системы"}
+    - {path: advanced/red-team/red-teaming, en: "Red teaming AI", ru: "Red teaming для ИИ"}
+  - title: {en: "Threat intelligence", ru: "Разведка угроз"}
+    lessons:
+    - {path: advanced/threat-intel/19-cve-analysis, en: "CVE analysis", ru: "Разбор CVE"}
+    - {path: advanced/threat-intel/20-attack-attribution, en: "Attack attribution", ru: "Кто атаковал"}
+    - {path: advanced/threat-intel/21-responsible-disclosure, en: "Responsible disclosure", ru: "Ответственное раскрытие"}
+  - title: {en: "Governance", ru: "Управление рисками"}
+    lessons:
+    - {path: advanced/governance/policies, en: "Policy framework", ru: "Политики безопасности ИИ"}
+    - {path: advanced/governance/compliance, en: "Compliance mapping", ru: "Соответствие требованиям"}
+    - {path: advanced/governance/audit, en: "Audit trail", ru: "Журнал аудита"}
+  - title: {en: "Mathematics", ru: "Математика"}
+    lessons:
+    - {path: advanced/math/05-tda, en: "Topological data analysis", ru: "Топологический анализ данных"}
+    - {path: advanced/math/intro-tda, en: "TDA in depth", ru: "TDA подробно"}
+    - {path: advanced/math/tda-for-embeddings, en: "TDA for embeddings", ru: "TDA для эмбеддингов"}
+    - {path: advanced/math/mapper-algorithm, en: "The Mapper algorithm", ru: "Алгоритм Mapper"}
+    - {path: advanced/math/persistent-homology, en: "Persistent homology", ru: "Устойчивые гомологии"}
+    - {path: advanced/math/persistent-homology-detection, en: "Homology for detection", ru: "Гомологии для обнаружения атак"}
+    - {path: advanced/math/06-sheaf-coherence, en: "Sheaf coherence", ru: "Согласованность пучков"}
+    - {path: advanced/math/07-hyperbolic-geometry, en: "Hyperbolic geometry", ru: "Гиперболическая геометрия"}
+    - {path: advanced/math/08-optimal-transport, en: "Optimal transport", ru: "Оптимальный транспорт"}
+    - {path: advanced/math/09-chaos-theory, en: "Chaos theory", ru: "Теория хаоса"}
+  - title: {en: "Engine internals", ru: "Устройство движков"}
+    lessons:
+    - {path: intermediate/defense/sentinel-engine-architecture, en: "Engine architecture", ru: "Архитектура движков"}
+    - {path: intermediate/defense/sentinel-practical-integration, en: "Practical integration", ru: "Интеграция на практике"}
+    - {path: advanced/internals/14-sentinel-codebase, en: "The Sentinel codebase", ru: "Код Sentinel"}
+    - {path: advanced/internals/15-engine-development, en: "Writing an engine", ru: "Как написать движок"}
+    - {path: advanced/internals/16-testing-standards, en: "Testing standards", ru: "Требования к тестам"}
+    - {path: advanced/internals/17-pr-process, en: "Pull requests", ru: "Как проходит pull request"}
+    - {path: advanced/internals/18-rnd-methodology, en: "R&D method", ru: "Как устроен R&D"}
+- id: labs
+  title: {en: "Labs", ru: "Лабораторные"}
+  about: {en: "Attack and defend something on your own computer", ru: "Атакуйте и защищайте на своём компьютере"}
+  modules:
+  - title: {en: "Red team", ru: "Красная команда"}
+    lessons:
+    - {path: labs/red-team/lab-001-basic-injection, en: "Basic prompt injection", ru: "Базовая инъекция"}
+    - {path: labs/red-team/lab-002-indirect-injection, en: "Indirect injection", ru: "Непрямая инъекция"}
+    - {path: labs/red-team/lab-003-jailbreak-techniques, en: "Jailbreak techniques", ru: "Техники джейлбрейка"}
+    - {path: labs/red-team/lab-004-agent-attacks, en: "Attacks on agents", ru: "Атаки на агентов"}
+  - title: {en: "Blue team", ru: "Синяя команда"}
+    lessons:
+    - {path: labs/blue-team/lab-001-installation, en: "Installing Sentinel", ru: "Установка Sentinel"}
+    - {path: labs/blue-team/lab-002-attack-detection, en: "Detecting attacks", ru: "Обнаружение атак"}
+    - {path: labs/blue-team/lab-003-custom-rules, en: "Custom rules", ru: "Собственные правила"}
+    - {path: labs/blue-team/lab-004-production-monitoring, en: "Production monitoring", ru: "Мониторинг в эксплуатации"}
+- id: self-check
+  title: {en: "Self-check", ru: "Проверка знаний"}
+  about: {en: "Questions with answers for each level", ru: "Вопросы с ответами для каждого уровня"}
+  modules:
+  - title: {en: "Exams", ru: "Экзамены"}
+    lessons:
+    - {path: self-check/beginner-exam, en: "Beginner exam", ru: "Начальный уровень"}
+    - {path: self-check/intermediate-exam, en: "Intermediate exam", ru: "Средний уровень"}
+    - {path: self-check/advanced-exam, en: "Advanced exam", ru: "Продвинутый уровень"}

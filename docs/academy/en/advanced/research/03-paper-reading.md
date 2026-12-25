@@ -1,4 +1,4 @@
-# 📖 Lesson 1.3: Paper Reading
+# Reading papers
 
 > **Time: 30 minutes** | Expert Module 1
 
@@ -55,8 +55,8 @@
 - [ ] Research needed
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [1.4: Reproducibility](./04-reproducibility.md)
+**Next:** [Reproducibility](04-reproducibility.md)

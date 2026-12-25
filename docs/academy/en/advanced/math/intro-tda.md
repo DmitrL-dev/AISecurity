@@ -1,6 +1,5 @@
-﻿# Introduction to TDA for Attack Detection
+# TDA in depth
 
-> **Lesson:** 06.2.1 - Introduction to Topological Data Analysis  
 > **Time:** 45 minutes  
 > **Level:** Advanced
 
@@ -400,6 +399,8 @@ if result.topological_anomaly {
 4. **Combine with ML** - TDA features enhance classifiers
 5. **SENTINEL integration** - Built-in TDA engine support
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 06.2.1*
+**Next:** [TDA for embeddings](tda-for-embeddings.md)

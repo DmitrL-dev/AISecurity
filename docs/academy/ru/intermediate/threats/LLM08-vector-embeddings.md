@@ -1,6 +1,5 @@
-# LLM08: Vector and Embedding Weaknesses
+# LLM08: Уязвимости векторов и эмбеддингов
 
-> **Урок:** 02.1.8 - Vector and Embedding Weaknesses  
 > **OWASP ID:** LLM08  
 > **Время:** 40 минут  
 > **Уровень риска:** Medium
@@ -233,6 +232,8 @@ for doc in &retrieved_docs {
 4. **Изолируйте RAG context** от instructions
 5. **Мониторьте anomalous** embeddings
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Урок 02.1.8*
+**Дальше:** [LLM09: Дезинформация](LLM09-misinformation.md)

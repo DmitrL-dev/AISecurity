@@ -1,6 +1,5 @@
-# LLM05: Improper Output Handling
+# LLM05: Небезопасная обработка вывода
 
-> **Урок:** 02.1.5 - Improper Output Handling  
 > **OWASP ID:** LLM05  
 > **Время:** 40 минут  
 > **Уровень риска:** Medium-High
@@ -337,6 +336,8 @@ if result.detected {
 4. **Least privilege** - Минимизируйте downstream permissions
 5. **Monitor and log** - Отслеживайте все output-related security events
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Урок 02.1.5*
+**Дальше:** [LLM06: Избыточные полномочия](LLM06-excessive-agency.md)

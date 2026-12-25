@@ -1,4 +1,4 @@
-# 🌪️ Урок 2.5: Chaos Theory
+# Теория хаоса
 
 > **Время: 45 минут** | Expert Module 2 — Strange Math™
 
@@ -90,8 +90,8 @@ fn reconstruct_phase_space(series: &[f64], dim: usize, tau: usize) -> Array2<f64
 }
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [3.1: Adversarial ML](./10-adversarial-ml.md)
+**Дальше:** [Архитектура движков](../../intermediate/defense/sentinel-engine-architecture.md)

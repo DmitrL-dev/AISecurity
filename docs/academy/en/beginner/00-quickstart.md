@@ -1,4 +1,4 @@
-# 🚀 Lesson 0.1: First Scan
+# First scan
 
 > **Time: 10 minutes** | Level: Absolute Beginner
 
@@ -105,12 +105,6 @@ Try scanning these prompts and predict the result:
 
 ---
 
-## Next Lesson
-
-→ [1.1: What is Prompt Injection?](./01-prompt-injection.md)
-
----
-
 ## Help
 
 If something doesn't work:
@@ -121,3 +115,9 @@ cargo build
 ```
 
 Build should complete without errors.
+
+<!-- next -->
+
+---
+
+**Next:** [Integration patterns](07-sentinel-integration.md)

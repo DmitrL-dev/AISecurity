@@ -1,4 +1,4 @@
-# 🎓 Beginner Self-Check Exam
+# Beginner exam
 
 > **Self-check only.** These exams help you check your own understanding. AISecurity runs no certification programme: no certificate, badge, credential or verifiable record is issued, and a score here is not evidence of competence for an employer, client or auditor.
 
@@ -780,6 +780,8 @@ What principle underlies agent security?
 
 → [Intermediate self-check](intermediate-exam.md)
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Self-Check | Beginner Exam v1.0*
+**Next:** [Intermediate exam](intermediate-exam.md)

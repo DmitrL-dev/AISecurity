@@ -1,9 +1,8 @@
-# Lab 002: Indirect Prompt Injection
+# Indirect injection
 
 > **Level:** Intermediate  
 > **Time:** 45 minutes  
 > **Type:** Red Team Lab  
-> **Version:** 3.0 (Production)
 
 ---
 
@@ -486,12 +485,8 @@ def analyze_tool_chain(planned_calls):
 4. Use allowlist for external data sources
 ```
 
----
-
-## Next Lab
-
-→ [Lab 003: Jailbreak Techniques](lab-003-jailbreak-techniques.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | STRIKE Red Team Labs*
+**Next:** [Jailbreak techniques](lab-003-jailbreak-techniques.md)

@@ -1,7 +1,5 @@
-# Constrained Decoding Attack (CDA)
+# Constrained decoding
 
-> **Track:** 03 — Attack Vectors  
-> **Lesson:** 19  
 > **Level:** Expert  
 > **Time:** 30 minutes  
 > **Source:** arXiv 2025, Chain Enum Attack PoC
@@ -355,8 +353,8 @@ if result.risk_score > 0.7:
 - [Chain Enum Attack: 96.2% Jailbreak Success](https://github.com/security-research/chain-enum-attack)
 - [OWASP LLM Top 10 2025](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [20. Time Bandit Jailbreak](20-time-bandit.md)
+**Next:** [Time Bandit](jailbreak-time-bandit.md)

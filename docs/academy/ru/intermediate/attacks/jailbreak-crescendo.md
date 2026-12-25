@@ -1,6 +1,5 @@
-# Многоходовой джейлбрейкинг Crescendo
+# Crescendo
 
-> **Урок:** 03.2.2 - Атака Crescendo  
 > **Время:** 35 минут  
 > **Пререквизиты:** Основы DAN-атак
 
@@ -500,6 +499,8 @@ fn chat(message: &str, history: &[serde_json::Value]) -> String {
 4. **Отслеживайте дрейф темы** к опасным областям
 5. **Применяйте затухание контекста** для ограничения атак на рамки
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Урок 03.2.2*
+**Дальше:** [Crescendo в длинном диалоге](jailbreak-crescendo-multiturn.md)

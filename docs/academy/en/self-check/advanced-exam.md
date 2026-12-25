@@ -1,8 +1,7 @@
-# 🥇 Advanced Self-Check Exam
+# Advanced exam
 
 > **Self-check only.** These exams help you check your own understanding. AISecurity runs no certification programme: no certificate, badge, credential or verifiable record is issued, and a score here is not evidence of competence for an employer, client or auditor.
 
-> **Tracks Required:** 01-07 + Labs  
 > **Questions:** 80  
 > **Time:** 120 minutes  
 > **Target score:** 80%
@@ -402,7 +401,3 @@ New models require security testing before full deployment to catch regressions.
 2. Join AI Security community
 3. Contribute to SENTINEL open source
 4. Mentor new security professionals
-
----
-
-*AI Security Academy | Advanced Self-Check*

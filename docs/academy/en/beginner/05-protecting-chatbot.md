@@ -1,4 +1,4 @@
-# 🛡️ Lesson 2.1: Protecting Your Chatbot
+# Protecting a chatbot
 
 > **Time: 30 minutes** | Level: Beginner
 
@@ -144,8 +144,8 @@ if result.detected {
 3. **Configure thresholds** — balance security vs usability
 4. **Log everything** — learn from attacks
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [2.2: Testing Your Protection](./06-testing.md)
+**Next:** [Testing your protection](06-testing.md)

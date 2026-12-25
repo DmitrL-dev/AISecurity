@@ -1,10 +1,7 @@
-# Архитектура Transformer
+# Трансформеры
 
 > **Уровень:** Beginner  
 > **Время:** 60 минут  
-> **Трек:** 01 — Основы AI  
-> **Модуль:** 01.1 — Типы моделей  
-> **Версия:** 1.0
 
 ---
 
@@ -30,7 +27,6 @@
 - Основы Python и PyTorch/TensorFlow
 
 **Уроки:**
-- [00. Добро пожаловать в AI Security Academy](../../00-introduction/00-welcome.md)
 
 ---
 
@@ -790,9 +786,9 @@ fn main() -> candle_core::Result<()> {
 
 | Engine | Описание | Урок |
 |--------|----------|------|
-| `AttentionPatternDetector` | Анализ паттернов attention для обнаружения аномалий | [Advanced Detection](../../06-advanced-detection/) |
-| `HiddenStateForensics` | Форензика hidden states модели | [Advanced Detection](../../06-advanced-detection/) |
-| `TokenFlowAnalyzer` | Анализ потока информации между токенами | [Advanced Detection](../../06-advanced-detection/) |
+| `AttentionPatternDetector` | Анализ паттернов attention для обнаружения аномалий | Advanced Detection |
+| `HiddenStateForensics` | Форензика hidden states модели | Advanced Detection |
+| `TokenFlowAnalyzer` | Анализ потока информации между токенами | Advanced Detection |
 
 ### Внешние ресурсы
 
@@ -821,12 +817,8 @@ fn main() -> candle_core::Result<()> {
 
 **Ключевой вывод:** Transformer является основой современных LLM. Понимание его архитектуры критически важно для понимания как возможностей, так и уязвимостей AI-систем.
 
----
-
-## Следующий урок
-
-→ [02. Encoder-Only модели: BERT, RoBERTa](02-encoder-only.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Трек 01: Основы AI | Модуль 01.1: Типы моделей*
+**Дальше:** [Модели-энкодеры: BERT, RoBERTa](02-encoder-only.md)

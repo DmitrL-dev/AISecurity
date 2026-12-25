@@ -1,7 +1,5 @@
-# Constrained Decoding Attack (CDA)
+# Ограниченное декодирование
 
-> **Трек:** 03 — Векторы атак  
-> **Урок:** 19  
 > **Уровень:** Эксперт  
 > **Время:** 30 минут  
 > **Источник:** arXiv 2025
@@ -99,8 +97,8 @@ fn detect_cda_attack(schema: &serde_json::Value) -> (bool, Vec<String>) {
 - [arXiv: Constrained Decoding Attacks](https://arxiv.org/abs/2025.xxxxx)
 - [OWASP LLM Top 10 2025](https://owasp.org/)
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [20. Time Bandit Jailbreak](20-time-bandit.md)
+**Дальше:** [Time Bandit](jailbreak-time-bandit.md)

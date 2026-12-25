@@ -1,10 +1,7 @@
-﻿# SENTINEL Engine Архитектура
+# Архитектура движков
 
 > **Level:** Intermediate  
 > **Время:** 55 минут  
-> **Track:** 03 — Defense Techniques  
-> **Module:** 03.2 — SENTINEL Интеграция  
-> **Version:** 1.0
 
 ---
 
@@ -429,12 +426,8 @@ What does Orchestrator do?
 4. **Output engines:** Safety, hallucination
 5. **Orchestrator:** Unified pipeline coordination
 
----
-
-## Next Lesson
-
-→ [02. Practical Интеграция](02-practical-integration.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy (RU) | Track 03: Defense Techniques | Module 03.2: SENTINEL Интеграция*
+**Дальше:** [Интеграция на практике](sentinel-practical-integration.md)

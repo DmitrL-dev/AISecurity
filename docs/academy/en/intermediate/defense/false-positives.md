@@ -1,4 +1,4 @@
-# 🎯 Lesson 3.4: False Positive Reduction
+# Fewer false positives
 
 > **Time: 25 minutes** | Mid-Level Module 3
 
@@ -91,8 +91,8 @@ def scan_with_verification(text: str) -> ScanResult:
     return ScanResult(is_threat=False)  # Likely FP
 ```
 
+<!-- next -->
+
 ---
 
-## Next Lesson
-
-→ [4.1: STRIKE Deep Dive](./13-strike-deep-dive.md)
+**Next:** [Custom engines](custom-engines.md)

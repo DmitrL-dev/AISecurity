@@ -1,10 +1,9 @@
-﻿# Supervisor Patterns
+<!-- {% raw %} -->
+
+# The supervisor pattern
 
 > **Level:** Intermediate  
 > **Time:** 35 minutes  
-> **Track:** 04 — Agentic Security  
-> **Module:** 04.1 — Agent Architectures  
-> **Version:** 1.0
 
 ---
 
@@ -425,12 +424,10 @@ if worker_result_check.detected {
 3. **Defense:** Authentication, validation, limits
 4. **SENTINEL:** Integrated supervisor security
 
----
+<!-- {% endraw %} -->
 
-## Next Module
-
-→ [Module 04.2: Protocols](../02-protocols/README.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 04: Agentic Security | Module 04.1: Agent Architectures*
+**Next:** [Agentic loops](loops.md)

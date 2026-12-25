@@ -1,9 +1,10 @@
-# Lab 004: Production Monitoring
+<!-- {% raw %} -->
+
+# Production monitoring
 
 > **Level:** Advanced  
 > **Time:** 60 minutes  
 > **Type:** Blue Team Lab  
-> **Version:** 1.0
 
 ---
 
@@ -454,6 +455,10 @@ After labs 001-004, you have covered:
 
 **Next:** try the [self-check exams](../../self-check/index.md). No certificate is issued.
 
+<!-- {% endraw %} -->
+
+<!-- next -->
+
 ---
 
-*AI Security Academy | SENTINEL Blue Team Labs*
+**Next:** [Beginner exam](../../self-check/beginner-exam.md)

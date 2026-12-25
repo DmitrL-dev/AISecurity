@@ -1,4 +1,4 @@
-# 🔍 Урок 3.3: Interpretability
+# Интерпретируемость
 
 > **Время: 40 минут** | Expert Module 3
 
@@ -83,8 +83,8 @@ impl ExplainedResult {
 }
 ```
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [3.4: Self-Improving Systems](./13-self-improving.md)
+**Дальше:** [Самоулучшающиеся системы](13-self-improving.md)

@@ -1,7 +1,5 @@
-# MCP Security Threats
+# Угрозы MCP
 
-> **Трек:** 03 — Векторы атак  
-> **Урок:** 08  
 > **Уровень:** Продвинутый  
 > **Время:** 35 минут  
 > **Источник:** DEF CON 33, Solo.io 2025
@@ -125,8 +123,8 @@ fn sanitize_response(response: &serde_json::Map<String, serde_json::Value>)
 - [DEF CON 33: MCP Vulnerabilities](https://defcon.org/)
 - [OWASP Agentic Security Initiative](https://owasp.org/agentic-security)
 
+<!-- next -->
+
 ---
 
-## Следующий урок
-
-→ [09. Tool Poisoning Deep Dive](09-tool-poisoning-attacks.md)
+**Дальше:** [Эскалация привилегий](privilege-escalation.md)

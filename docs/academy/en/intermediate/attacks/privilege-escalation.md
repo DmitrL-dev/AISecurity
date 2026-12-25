@@ -1,6 +1,5 @@
-# ASI02: Privilege Escalation
+# Privilege escalation
 
-> **Lesson:** OWASP ASI02  
 > **Risk Level:** CRITICAL  
 > **Time:** 40 minutes
 
@@ -367,6 +366,8 @@ async def execute_tool(tool_name: str, args: dict):
 4. **Sign requests** - Prevent tampering
 5. **Log attempts** - Detect escalation patterns
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | OWASP ASI02*
+**Next:** [DAN and persona attacks](jailbreak-dan.md)

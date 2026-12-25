@@ -1,6 +1,5 @@
-# LLM06: Excessive Agency
+# LLM06: Excessive agency
 
-> **Lesson:** 02.1.6 - Excessive Agency  
 > **OWASP ID:** LLM06  
 > **Time:** 45 minutes  
 > **Risk Level:** High
@@ -440,6 +439,8 @@ def agent_action(tool_name: str, params: dict):
 3. Add action rate limiting
 4. Create agent audit dashboard
 
+<!-- next -->
+
 ---
 
-*AI Security Academy | Lesson 02.1.6*
+**Next:** [LLM07: System prompt leakage](LLM07-system-prompt-leakage.md)

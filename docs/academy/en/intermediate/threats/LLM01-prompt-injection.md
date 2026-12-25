@@ -1,10 +1,7 @@
-# LLM01: Prompt Injection
+# LLM01: Prompt injection
 
 > **Level:** Beginner  
 > **Time:** 45 minutes  
-> **Track:** 02 — Threat Landscape  
-> **Module:** 02.1 — OWASP LLM Top 10  
-> **Verified:** ✅ 2026-01-26 | API Aligned
 
 ---
 
@@ -140,12 +137,8 @@ Injections: #2, #4
 
 </details>
 
----
-
-## Next Lesson
-
-→ [LLM02: Sensitive Information Disclosure](02-LLM02-sensitive-disclosure.md)
+<!-- next -->
 
 ---
 
-*AI Security Academy | Track 02: Threat Landscape*
+**Next:** [LLM02: Sensitive information disclosure](LLM02-sensitive-disclosure.md)
