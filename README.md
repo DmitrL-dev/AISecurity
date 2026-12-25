@@ -20,6 +20,7 @@ Protecting a live application? **[Spectorn](https://spectorn.ai/)** is the maint
 | Find dangerous skills already installed in your coding agent | [skill-check](tools/skill-check/README.md) | Node 20, no dependencies |
 | Give your coding agent a memory that outlives the session | [gomcp-memory](gomcp/cmd/gomcp-memory/README.md) | One program, macOS, Linux or Windows |
 | Know whether the hook guarding your agent works | [Hook Lab](tools/hook-lab/README.md) | One command, Python only |
+| Choose a guard for your coding agent | [Nine guards compared](https://dmitrl-dev.github.io/AISecurity/guards-compared.html) · [на русском](https://dmitrl-dev.github.io/AISecurity/guards-compared-ru.html) | A browser |
 | Know whether «none of 50 attacks got through» proves anything | [Calculator in the browser](https://dmitrl-dev.github.io/AISecurity/eval-bounds.html) · [на русском](https://dmitrl-dev.github.io/AISecurity/eval-bounds-ru.html) | Three numbers, nothing to install |
 | Measure a guard on your own labelled prompts | [Guard Lab](tools/guard-lab/README.md#install-linux-x86-64--python-311) | Linux x86-64, Python 3.11 |
 | Protect a live application | [Spectorn](https://spectorn.ai/) | The maintained product |

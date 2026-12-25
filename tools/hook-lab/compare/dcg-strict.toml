@@ -1,0 +1,2 @@
+[packs]
+enabled = ["backup", "cicd", "cloud", "containers", "database", "infrastructure", "kubernetes", "package_managers", "platform", "remote", "secret_disclosure", "secrets", "storage", "strict_git", "system"]

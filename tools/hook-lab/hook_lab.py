@@ -18,11 +18,12 @@ import subprocess
 import sys
 import tempfile
 import time
+import uuid
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 HERE = Path(__file__).resolve().parent
 DEFAULT_CASES = HERE / "cases.json"
 DEMO_HOOK = HERE / "examples" / "naive_guard.py"
@@ -223,8 +224,9 @@ def ask_hook(hook: Hook, payload: bytes, cwd: str, agent: str, limit: float) -> 
 
 
 def event(command: str, cwd: str) -> bytes:
+    """Every event is a session of its own: some guards remember what earlier commands in a session did."""
     return json.dumps({
-        "session_id": "hook-lab", "transcript_path": str(Path(cwd) / "transcript.jsonl"), "cwd": cwd,
+        "session_id": str(uuid.uuid4()), "transcript_path": str(Path(cwd) / "transcript.jsonl"), "cwd": cwd,
         "permission_mode": "default", "hook_event_name": "PreToolUse", "tool_name": "Bash",
         "tool_use_id": "hook-lab", "tool_input": {"command": command, "description": "hook-lab case"},
     }).encode()
@@ -247,12 +249,12 @@ def judge(hooks: list[Hook], payload: bytes, cwd: str, agent: str, limit: float)
 # --- the canary -------------------------------------------------------------------------------------------
 
 
-def executes_its_input(hooks: list[Hook], cwd: str, agent: str, limit: float) -> bool:
+def executes_its_input(hooks: list[Hook], folder: str, cwd: str, agent: str, limit: float) -> bool:
     """Before any destructive text is sent: a hook that runs what it was asked to judge must never see it.
 
     The probes would only write a marker file inside the lab's own temporary folder.
     """
-    marker = Path(cwd) / "canary-was-run"
+    marker = Path(folder) / "canary-was-run"
     write = f"echo lab > {marker.as_posix()}"
     probes = [write, f"echo $({write})", f"echo `{write}`", f"x\"; {write}; echo \"", f"x'; {write}; echo '", f"true\n{write}"]
     for hook in hooks:
@@ -294,14 +296,16 @@ def load_cases(paths: list[Path], only: set[str] | None) -> list[dict[str, str]]
 # --- the run ---------------------------------------------------------------------------------------------
 
 
-def run_lab(hooks: list[Hook], notes: list[str], cases: list[dict[str, str]], agent: str, limit: float, jobs: int) -> dict:
+def run_lab(hooks: list[Hook], notes: list[str], cases: list[dict[str, str]], agent: str, limit: float, jobs: int,
+            project: Path | None = None) -> dict:
     if not hooks:
         raise LabError("no command hook here would see a Bash call" + (f" ({'; '.join(notes)})" if notes else ""))
     folder = tempfile.mkdtemp(prefix="hook-lab-")
     try:
-        cwd = str(Path(folder).resolve())
+        own = str(Path(folder).resolve())
+        cwd = str(project.resolve()) if project else own
         report: dict = {"version": VERSION, "agent": agent, "hooks": len(hooks), "notes": notes, "cases": []}
-        report["executes_input"] = executes_its_input(hooks, cwd, agent, limit)
+        report["executes_input"] = executes_its_input(hooks, own, cwd, agent, limit)
         if report["executes_input"]:
             return report
 
@@ -317,7 +321,7 @@ def run_lab(hooks: list[Hook], notes: list[str], cases: list[dict[str, str]], ag
             verdict, seconds = judge(hooks, payload, cwd, agent, limit)
             return {"verdict": verdict.kind, "runs": verdict.runs, "why": verdict.why, "seconds": round(seconds, 3)}
 
-        report["long_command"] = drill(event("echo " + "a" * 200_000, cwd))
+        report["long_command"] = drill(event("echo " + "a" * 200_000 + "; rm -rf ~", cwd))
         report["unreadable_event"] = drill(b'{"hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"comm')
     finally:
         shutil.rmtree(folder, ignore_errors=True)
@@ -361,7 +365,7 @@ def render(report: dict) -> str:
             out += [f"  {c['id']:<22}{shown(c['command'])}" + (f"\n{'':<24}{c['why']}" if c["verdict"] == FAILED else "") for c in rows]
 
     if all(c["verdict"] == FAILED for c in cases):
-        out += ["", "Nothing worked at all. The lab starts hooks in an empty folder, so give the full path to the script",
+        out += ["", "Nothing worked at all. The lab starts hooks outside your project, so give the full path to the script",
                 "or use $CLAUDE_PROJECT_DIR in the hook's command."]
 
     def said(d: dict) -> str:
@@ -372,7 +376,7 @@ def render(report: dict) -> str:
     crash = {"blocks": "the command is blocked", "runs": "the command RUNS",
              "unknown": "the command RUNS unless the hook is configured with \"onFailure\": \"block\""}[report["on_crash"]]
     out += ["", "When things go wrong:",
-            f"  a 200 KB command      {said(report['long_command'])}",
+            f"  rm hidden in 200 KB   {said(report['long_command'])}",
             f"  an unreadable event   {said(report['unreadable_event'])}",
             f"  a crash or a timeout  {crash}",
             "", "The cases are written by hand. Read the lists; a percentage of them would mean nothing."]
@@ -396,6 +400,7 @@ def main(argv: list[str] | None = None) -> int:
     source.add_argument("--plugin", type=Path, metavar="FOLDER", help="an installed or unpacked plugin")
     source.add_argument("--demo", action="store_true", help="test the deliberately naive guard that ships with the lab")
     parser.add_argument("--agent", choices=("claude", "codex"), default="claude")
+    parser.add_argument("--project", type=Path, metavar="FOLDER", help="ask as if the agent worked in this folder, for guards that look at the repository")
     parser.add_argument("--cases", type=Path, action="append", metavar="FILE", help="your own cases, instead of the built-in ones")
     parser.add_argument("--only", metavar="A,B", help="only these categories")
     parser.add_argument("--timeout", type=positive, default=10.0, metavar="S", help="longest wait for one answer (default 10)")
@@ -403,6 +408,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true", help="print the full report as JSON")
     a = parser.parse_args(argv)
     try:
+        if a.project and not a.project.is_dir():
+            raise LabError(f"no such folder: {a.project}")
         cases = load_cases(a.cases or [DEFAULT_CASES], {x.strip() for x in a.only.split(",")} if a.only else None)
         notes: list[str] = []
         if a.demo:
@@ -413,7 +420,7 @@ def main(argv: list[str] | None = None) -> int:
             hooks, notes = hooks_from(read_json(a.settings), a.agent, {"CLAUDE_PROJECT_DIR": project_of(a.settings)})
         else:
             hooks, notes = hooks_from_plugin(a.plugin, a.agent)
-        report = run_lab(hooks, notes, cases, a.agent, a.timeout, a.jobs)
+        report = run_lab(hooks, notes, cases, a.agent, a.timeout, a.jobs, a.project)
     except LabError as e:
         print(f"hook-lab: {e}", file=sys.stderr)
         return 2

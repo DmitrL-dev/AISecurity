@@ -3,9 +3,9 @@ name: academy
 on:
   push:
     branches: [main]
-    paths: ["docs/**", ".github/scripts/academy.py", ".github/tests/test_academy_site.py", ".github/workflows/academy.yml"]
+    paths: ["docs/**", "tools/hook-lab/cases.json", ".github/scripts/academy.py", ".github/tests/test_*.py", ".github/workflows/academy.yml"]
   pull_request:
-    paths: ["docs/**", ".github/scripts/academy.py", ".github/tests/test_academy_site.py", ".github/workflows/academy.yml"]
+    paths: ["docs/**", "tools/hook-lab/cases.json", ".github/scripts/academy.py", ".github/tests/test_*.py", ".github/workflows/academy.yml"]
 
 permissions:
   contents: read
@@ -24,6 +24,6 @@ jobs:
         with:
           source: ./docs
           destination: ./_site
-      - run: python -m unittest discover -s .github/tests -p 'test_academy_site.py' -v
+      - run: python -m unittest discover -s .github/tests -p 'test_*.py' -v
         env:
           ACADEMY_SITE: ${{ github.workspace }}/_site
