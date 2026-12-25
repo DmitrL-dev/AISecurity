@@ -20,3 +20,6 @@ defaults:
     values: {sitemap: false}
   - scope: {path: images}
     values: {sitemap: false}
+  # Proves to Google Search Console who owns the site. Deleting the file withdraws the proof.
+  - scope: {path: googleb6283f12d5f44465.html}
+    values: {sitemap: false}
