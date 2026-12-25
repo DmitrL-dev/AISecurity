@@ -93,7 +93,9 @@
       <section>
         <h2>{{ t.start }}</h2>
         <ul class="start">
-          {%- for item in site.data.academy_text.start -%}{%- for tr in site.data.academy -%}{%- for mo in tr.modules -%}{%- for le in mo.lessons -%}{%- if le.path == item.path %}
+          {%- for item in site.data.academy_text.start -%}{%- for tr in site.data.academy -%}{%- if item.track == tr.id %}
+          <li><a href="{{ root }}{{ tr.id }}/">{{ tr.title[lang] }}</a><span>{{ item[lang] }}</span></li>
+          {%- endif -%}{%- for mo in tr.modules -%}{%- for le in mo.lessons -%}{%- if le.path == item.path %}
           <li><a href="{{ root }}{{ le.path }}.html">{{ le[lang] }}</a><span>{{ item[lang] }}</span></li>
           {%- endif -%}{%- endfor -%}{%- endfor -%}{%- endfor -%}{%- endfor %}
         </ul>

@@ -1,5 +1,17 @@
 # Table of contents of the academy. The site menu, search, and the links between lessons come from here.
 # After editing, run: python3 .github/scripts/academy.py
+- id: agent
+  title: {en: "Protect your agent in an hour", ru: "Защитите своего агента за час"}
+  about: {en: "Six short steps for anyone who uses a coding agent", ru: "Шесть коротких шагов для всех, кто работает с агентом для кода"}
+  modules:
+  - title: {en: "Six steps", ru: "Шесть шагов"}
+    lessons:
+    - {path: agent/01-what-it-reaches, en: "What can your agent reach?", ru: "До чего дотянется ваш агент?", checked: "2026-12-25"}
+    - {path: agent/02-check-skills, en: "Check what you installed", ru: "Проверьте, что вы установили", checked: "2026-12-25"}
+    - {path: agent/03-lock-secrets, en: "Lock the secrets", ru: "Закройте секреты", checked: "2026-12-25"}
+    - {path: agent/04-guard, en: "Add a guard and test it", ru: "Поставьте защиту и проверьте её", checked: "2026-12-25"}
+    - {path: agent/05-undo, en: "Make mistakes reversible", ru: "Сделайте ошибки обратимыми", checked: "2026-12-25"}
+    - {path: agent/06-drill, en: "Fire drill", ru: "Учебная тревога", checked: "2026-12-25"}
 - id: beginner
   title: {en: "Beginner", ru: "Начальный"}
   about: {en: "What attacks look like and how a simple chatbot fails", ru: "Как выглядят атаки и на чём ломается простой чат-бот"}

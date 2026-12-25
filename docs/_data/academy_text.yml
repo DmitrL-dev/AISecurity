@@ -50,6 +50,9 @@ ru:
   missing_text: Возможно, урок переехал. Найдите его по названию.
   notes: {NOTE: Заметка, TIP: Совет, IMPORTANT: Важно, WARNING: Внимание, CAUTION: Осторожно}
 start:
+  - track: agent
+    en: Six short steps, each with a check at the end
+    ru: Шесть коротких шагов, в конце каждого проверка
   - path: beginner/01-prompt-injection
     en: How a stranger's text turns into a command for the model
     ru: Как чужой текст становится командой для модели
