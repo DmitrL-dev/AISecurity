@@ -43,8 +43,11 @@ sample size a claim needs, and a paired test for «did the fix help». The same 
 **What is installed in it?** In December 2026 thousands of malicious skills reached the skills.sh listings, and
 the agent ran their script without asking. [skill-check](tools/skill-check/README.md) looks through the skills
 already on your computer, notices files that change later, and as a plugin keeps a dangerous skill from starting.
+Its [threat list](tools/skill-check/README.md#threat-list-updates) is signed, rebuilt every day and refreshed by the
+plugin itself. Without the plugin, update the list by hand, then check:
 
 ```bash
+node tools/skill-check/skill-check.mjs update
 node tools/skill-check/skill-check.mjs
 ```
 

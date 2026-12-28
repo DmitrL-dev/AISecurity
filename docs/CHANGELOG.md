@@ -1,6 +1,35 @@
-# 📋 SENTINEL Changelog
+# Changelog
 
-All notable changes to the SENTINEL AI Security Platform.
+What changed in the tools and lessons of this repository. The entries up to 3.0.0 describe the historical SENTINEL
+platform; their figures were not revalidated.
+
+---
+
+## 2026-12-28
+
+- **skill-check 0.4.0.** A threat list signed with two keys, rebuilt every day from public OpenSSF records. The plugin
+  refreshes it by itself and says when a newer version of the plugin is out. The list is also served from
+  [spectorn.ai](https://spectorn.ai/skill-check/threats.json), with GitHub releases as the second source.
+  [Details](../tools/skill-check/README.md#threat-list-updates)
+
+## 2026-12-25
+
+- **Course: [protect your coding agent in an hour](academy/en/agent/index.md)**, in English and Russian.
+- **[Nine guards compared](https://dmitrl-dev.github.io/AISecurity/guards-compared.html)** on the same 41 dangerous and
+  28 ordinary commands.
+- The academy became a site with a menu and search.
+
+## 2026-12-23
+
+- **[skill-check](../tools/skill-check/README.md)**: finds dangerous skills installed in a coding agent and, as a
+  plugin for Claude Code and Codex, keeps them from starting.
+- **[Hook Lab](../tools/hook-lab/README.md)**: tests the hook that guards an agent, without running a command.
+- **[gomcp-memory 0.1.0](https://github.com/DmitrL-dev/AISecurity/releases/tag/gomcp-memory-v0.1.0)**: a memory that
+  outlives the session, for macOS, Linux and Windows.
+
+## 2026-09-09
+
+- **[Guard Lab 0.1.1 and public core 2.0.1](https://github.com/DmitrL-dev/AISecurity/releases/tag/public-lab-v0.1.1)**.
 
 ---
 
@@ -112,8 +141,6 @@ Lattice primitives now cover ASI01-ASI04, ASI06, ASI09, ASI10 formally.
 | [arXiv:2505.23416](https://arxiv.org/abs/2505.23416) | KVzip — Query-agnostic compression | Medium |
 
 **Potential integration:** RLM-Toolkit InfiniRetri, H-MEM scoring, SENTINEL Brain long-context engines
-
-📖 **[Full Analysis](../../../.gemini/antigravity/brain/c41f5779-6ac2-4e40-a956-367d7b1fd6ea/kvzap_research_analysis.md)**
 
 ### 📊 Statistics
 
@@ -585,4 +612,4 @@ All engines added in response to AISecHub Telegram (Jan 7, 2026):
 
 ---
 
-**[Full version history →](./releases/)**
+**[All releases →](https://github.com/DmitrL-dev/AISecurity/releases)**
