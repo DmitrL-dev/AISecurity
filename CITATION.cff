@@ -10,8 +10,9 @@ url: "https://dmitrl-dev.github.io/AISecurity/"
 license: Apache-2.0
 abstract: >-
   An open-source lab for AI security: an English and Russian academy, a frozen
-  legacy Rust pattern core with Python bindings, a local evaluation tool (Guard Lab)
-  and research notes.
+  legacy Rust pattern core with Python bindings, local evaluation tools (Guard Lab,
+  eval-bounds, Hook Lab), tools for coding agents (skill-check, gomcp-memory) and
+  research notes.
 keywords:
   - ai-security
   - llm-security

@@ -7,7 +7,7 @@
   - title: {en: "Six steps", ru: "Шесть шагов"}
     lessons:
     - {path: agent/01-what-it-reaches, en: "What can your agent reach?", ru: "До чего дотянется ваш агент?", checked: "2026-12-25"}
-    - {path: agent/02-check-skills, en: "Check what you installed", ru: "Проверьте, что вы установили", checked: "2026-12-25"}
+    - {path: agent/02-check-skills, en: "Check what you installed", ru: "Проверьте, что вы установили", checked: "2026-12-28"}
     - {path: agent/03-lock-secrets, en: "Lock the secrets", ru: "Закройте секреты", checked: "2026-12-25"}
     - {path: agent/04-guard, en: "Add a guard and test it", ru: "Поставьте защиту и проверьте её", checked: "2026-12-25"}
     - {path: agent/05-undo, en: "Make mistakes reversible", ru: "Сделайте ошибки обратимыми", checked: "2026-12-25"}

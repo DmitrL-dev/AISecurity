@@ -17,7 +17,7 @@ credentials or other people's data in a report; describe where they are instead.
 **Include:**
 - Description of the vulnerability
 - Steps to reproduce
-- Affected component (sentinel-core, shield, brain, etc.)
+- Affected component and version (skill-check, gomcp-memory, Hook Lab, Guard Lab, etc.)
 - Potential impact
 - Your suggested fix (optional)
 
@@ -43,60 +43,31 @@ Best-effort targets for a small team, not a service-level guarantee.
 
 ---
 
-## Security Best Practices
-
-### API Keys
-
-```python
-# Never hardcode credentials
-import os
-api_key = os.environ.get("SENTINEL_API_KEY")
-```
-
-### Production Deployment
-
-```bash
-# 1. Set strong secrets in .env
-cp .env.example .env
-# Edit .env — change all placeholder values
-
-# 2. Use docker-compose with restricted ports
-docker-compose up -d
-
-# 3. Run behind a reverse proxy (nginx/caddy) with TLS
-```
-
-### Prompt Data
-
-Sentinel scans prompts but does **not** store them by default. For privacy compliance, configure:
-
-```yaml
-logging:
-  include_prompts: false
-  hash_only: true
-```
-
----
-
 ## Scope
 
-This security policy covers:
+**Maintained.** Reports about these come first:
 
-| Component | Language | Notes |
-|-----------|----------|-------|
-| [sentinel-core](./sentinel-core) | Rust | Public pattern core (frozen legacy snapshot) |
-| [brain](./src/brain) | Python | API backend — network-facing |
-| [shield](./shield) | C11 | DMZ — memory safety critical |
-| [immune](./immune) | C | EDR — kernel-level, highest severity |
-| [strike](./strike) | Python | Red team tools — handle with care |
+| Component | What matters most |
+|-----------|-------------------|
+| [skill-check](./tools/skill-check) and its plugin | A dangerous skill that starts anyway, a crash that lets commands through, code that runs from a checked folder |
+| Its [signed threat list](./tools/skill-check/scripts/README.md) | A list accepted without both valid signatures, an older list that replaces a newer one |
+| [gomcp-memory](./gomcp/cmd/gomcp-memory) | Text from outside that becomes a rule for every session, a stored password or key |
+| [Hook Lab](./tools/hook-lab) | A command from its cases that is executed |
+| [Guard Lab](./tools/guard-lab), [eval-bounds](./tools/eval-bounds) | Input text that leaks into a report, a wrong number |
 
----
+A dangerous skill that skill-check does not recognise is a gap, not a vulnerability, and may already be public. Tell us
+about it privately anyway, with a link and without a copy of the files.
+
+**Historical.** `sentinel-core`, `src`, `shield`, `immune`, `strike`, `micro-swarm` and `sentinel-sdk` are kept for
+study. We read reports about them, but a fix is not promised. Do not expose them to the internet or run them in
+production.
+
+[Spectorn](https://spectorn.ai/) is a separate product. Send reports about it to security@spectorn.ai.
 
 ## Known Considerations
 
-- `signatures/jailbreaks.json` is ~51 MB. If you fork, consider Git LFS.
-- The `strike/` directory contains real attack payloads (39K+). Treat as sensitive.
-- Docker images should not be exposed to public internet without a TLS reverse proxy.
+- `signatures/jailbreaks.json` is about 51 MB. If you fork, consider Git LFS.
+- `strike/` contains real attack payloads. Use them only on systems you own or are authorized to test.
 
 ---
 
@@ -108,4 +79,4 @@ This security policy covers:
 
 ---
 
-*Last updated: February 2026*
+*Last updated: December 2026*
