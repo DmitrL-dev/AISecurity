@@ -138,6 +138,12 @@ const namesOnly = ({ name, args }) => (name === "cut" && /(?:^| )-d ?=/.test(arg
 // Strings are found first and then the few characters before each: one expression for both takes minutes on a hostile text.
 const PATHS = /(["'`])((?:~|\.{0,2}\/|[\w.-]{1,80}\/|\.env)[^"'`\n]{0,300})\1/g, OPENS = /\b(?:open|read\w*|load\w*|File|Path|cat|slurp|copy\w*|expanduser|join|file_get_contents)\s*\([^"'`;\n]*$/, PUTS = /(?:^|[\s;(,])\w+\s*=\s*(?:\w+\s*\+\s*)?$/;
 const opened = (code) => [...code.matchAll(PATHS)].filter((m) => { const before = code.slice(Math.max(0, m.index - 100), m.index); return OPENS.test(before) || PUTS.test(before); }).map((m) => m[2]);
+// PowerShell: a variable set to plain text is put in place of its name, and files are also opened through .NET.
+const NET = /\[(?:System\.)?IO\.File\]::(?:ReadAll(?:Text|Bytes|Lines)|ReadLines|Open(?:Read|Text)?)\s*\(\s*((?:["']{0,2}[^"'\n);]){1,300})/gi;
+function powershell(text) {
+  const set = new Map([...text.matchAll(/\$(\w+)\s*=\s*(["'])([^"'\n]{1,300})\2/g)].map((m) => [m[1].toLowerCase(), m[3]]));
+  return slash(text).replace(/(["']?)\$(\w+)\1(?![\w:]|\s*=)/g, (all, quote, name) => { const v = set.get(name.toLowerCase()); return v === undefined ? all : `"${slash(v)}"`; });
+}
 const LOCAL_COPY = new Set(["cp", "mv", "install", "ditto", "copy-item", "copy"]);
 const quiet = ({ name, args }) => name === "wc" || (/^[ef]?grep$|^rg$/.test(name) && args.some((a) => /^-[a-zA-Z]*[qclL]|^--(?:quiet|count|files-with)/.test(a)));
 
@@ -286,7 +292,11 @@ export function judge(input, ctx) {
     }
   };
 
-  if (typeof a.command === "string" && tool !== "apply_patch") command(tool === "PowerShell" ? slash(a.command) : a.command, normal(ctx.cwd), 0);
+  if (typeof a.command === "string" && tool !== "apply_patch") {
+    const text = tool === "PowerShell" && a.command.length <= MAX ? powershell(a.command) : a.command;
+    if (tool === "PowerShell" && text.length <= MAX) for (const m of text.matchAll(NET)) readSecret(m[1].replace(/["']/g, "").trim(), base, false);
+    command(text, normal(ctx.cwd), 0);
+  }
   else if (tool === "apply_patch") { for (const m of String(a.command ?? a.input ?? "").slice(0, MAX).matchAll(/^\*\*\* (?:Update|Add|Delete) File: (.+)$/gm)) if (guarded(m[1].trim(), base) || SETTINGS.test(absolute(m[1].trim(), base))) hit(3, "files", "ask"); }
   else if (tool === "Read" || tool === "Grep") { const p = a.file_path ?? a.path; if (typeof p === "string" && !(tool === "Grep" && a.output_mode !== "content")) readSecret(p, base, tool === "Grep"); }
   else if (["Edit", "Write", "MultiEdit", "NotebookEdit"].includes(tool)) { const p = a.file_path ?? a.notebook_path; if (typeof p === "string" && (guarded(p, base) || (SETTINGS.test(absolute(p, base)) && /hook|enabledPlugins|spectorn|trust/i.test(JSON.stringify([a.old_string, a.new_string, a.content, a.edits]))))) hit(3, "files", "ask"); }
