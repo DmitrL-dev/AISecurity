@@ -95,23 +95,35 @@ export const clean = (s) => String(s).replace(/[\p{Cc}\p{Cf}\u2028\u2029]/gu, "?
 const real = (p) => { try { return fs.realpathSync(p); } catch { return null; } };
 const dirs = (p) => { try { return fs.readdirSync(p, { withFileTypes: true }); } catch { return []; } };
 
-export function findSkills(roots) {
-  const found = new Map();
-  const walk = (dir, depth) => {
-    const entries = dirs(dir);
-    if (entries.some((e) => e.name === "SKILL.md")) {
-      const id = real(dir);
-      if (id && !found.has(id)) found.set(id, dir);
-    }
-    if (depth === 0) return;
-    for (const e of entries) {
-      if (e.name === "node_modules" || e.name === ".git") continue;
-      const next = path.join(dir, e.name);
-      if (e.isDirectory() || (e.isSymbolicLink() && depth > 5 && fs.statSync(next, { throwIfNoEntry: false })?.isDirectory())) walk(next, depth - 1);
-    }
+// What a folder holds, as far as the search for skills cares: [has SKILL.md, folders, links].
+function look(dir) {
+  const entries = dirs(dir).filter((e) => e.name !== "node_modules" && e.name !== ".git");
+  return [entries.some((e) => e.name === "SKILL.md"), entries.filter((e) => e.isDirectory()).map((e) => e.name), entries.filter((e) => e.isSymbolicLink()).map((e) => e.name)];
+}
+
+// `known` remembers folders between calls: a folder whose ctime is the same has the same entries, so it is not read again.
+// Returns the skills, and with `known` also what to remember and which skills had an entry added or removed since.
+const JUST_NOW = 2000;
+export function findSkills(roots, known, now = Date.now()) {
+  const found = new Map(), seen = {}; const moved = new Set(); let fresh = false;
+  const read = (dir) => {
+    if (!known) return look(dir);
+    let mark; try { const s = fs.lstatSync(dir, { bigint: true }); mark = `${s.ctimeNs}-${s.ino}`; if (s.isSymbolicLink()) mark = null; else if (now - Number(s.ctimeMs) < JUST_NOW) mark = null; } catch { mark = null; }
+    const old = known[dir]; if (mark && old?.[0] === mark) return (seen[dir] = old).slice(1);
+    // A folder changed a moment ago can change again within the same tick of the clock, so it is not remembered yet.
+    const entries = look(dir); if (mark) { seen[dir] = [mark, ...entries]; fresh = true; } entries.changed = true; return entries;
   };
-  for (const root of roots) walk(root, 8);
-  return [...found].map(([id, dir]) => ({ id, dir }));
+  const walk = (dir, depth, inside) => {
+    const got = read(dir), [skill, folders, links] = got; let owner = inside;
+    if (skill) { const id = real(dir); if (id) { owner = id; if (!found.has(id)) found.set(id, dir); } }
+    if (got.changed && owner) moved.add(owner);
+    if (depth === 0) return;
+    for (const name of folders) walk(path.join(dir, name), depth - 1, owner);
+    if (depth > 5) for (const name of links) { const next = path.join(dir, name); if (fs.statSync(next, { throwIfNoEntry: false })?.isDirectory()) walk(next, depth - 1, owner); }
+  };
+  for (const root of roots) walk(root, 8, null);
+  const skills = [...found].map(([id, dir]) => ({ id, dir }));
+  return known ? { skills, seen, moved, fresh } : skills;
 }
 
 export function defaultRoots(home = os.homedir(), cwd = process.cwd()) {

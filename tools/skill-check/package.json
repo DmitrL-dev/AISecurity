@@ -11,7 +11,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test test/skill-check.test.mjs test/gate.test.mjs"
+    "test": "node --test test/skill-check.test.mjs test/gate.test.mjs test/quick.test.mjs"
   },
   "license": "Apache-2.0"
 }
