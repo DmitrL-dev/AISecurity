@@ -1,74 +1,39 @@
 # AISecurity documentation
 
-[Project home](https://dmitrl-dev.github.io/AISecurity/) · **[Spectorn](https://spectorn.ai/)** · [Academy EN](academy/en/index.md) · [Академия RU](academy/ru/index.md) · [Guard Lab](../tools/guard-lab/README.md)
+[Project home](https://dmitrl-dev.github.io/AISecurity/) · [Academy EN](https://dmitrl-dev.github.io/AISecurity/academy/en/) · [Академия RU](https://dmitrl-dev.github.io/AISecurity/academy/ru/) · **[Spectorn](https://spectorn.ai/)**
 
-Learn the failure modes, inspect the public mechanisms and evaluate your own inputs.
-Start with the [new local Guard Lab](../tools/guard-lab/README.md) for a pinned,
-documented evaluation path, or choose an academy track for English/Russian lessons.
-The platform documentation below is historical: engine counts, performance figures
-and old installation instructions are not fresh verification of a production stack.
+## Tools you can use today
 
----
+| Tool | What it answers |
+| --- | --- |
+| [skill-check](../tools/skill-check/README.md) | Is a dangerous skill installed in my coding agent? |
+| [Hook Lab](../tools/hook-lab/README.md) | Does the hook that guards my agent work? |
+| [gomcp-memory](../gomcp/cmd/gomcp-memory/README.md) | How does my agent keep notes between sessions? |
+| [Guard Lab](../tools/guard-lab/README.md) | What does a guard miss on my own labelled prompts? |
+| [eval-bounds](../tools/eval-bounds/README.md) | What does a test result prove? |
 
-## Structure
+[What changed and when](CHANGELOG.md) · [How to contribute](CONTRIBUTING.md) · [Report a vulnerability](../SECURITY.md)
 
-```
-docs/
-├── rnd/                         R&D notes and architecture design
-│   ├── sentinel-lattice-architecture.md    Full Sentinel Lattice architecture (1430 lines)
-│   ├── sentinel-lattice-announcements.md   Launch announcement templates
-│   ├── deep-research.md                    Cross-domain research findings
-│   └── full-research.md                    Initial research compilation
-│
-├── reference/                   Technical reference
-│   ├── engines-en.md            Historical engine catalogue — English
-│   ├── engines.md               Historical engine catalogue — Russian
-│   ├── api.md                   REST API reference
-│   ├── compliance.md            Compliance mapping
-│   ├── design-review.md         Design review process
-│   ├── micro-swarm.md           ML ensemble reference
-│   └── requirements.md          System requirements
-│
-├── academy/                     Educational content
-│   ├── ru/                      Full Russian curriculum (8 modules)
-│   ├── expert/en/               Expert track — English (21 lessons)
-│   ├── expert/ru/               Expert track — Russian (22 lessons)
-│   └── labs/                    Hands-on exercises with attack targets
-│
-├── security/                    Security advisories
-│   └── QWEN-2026-001-advisory.md
-│
-├── images/                      Diagrams and figures
-│
-├── ARCHITECTURE.md              Platform architecture overview
-├── CHANGELOG.md                 Version history
-├── CONTRIBUTING.md              How to contribute
-└── owasp_agentic_mapping.md     OWASP Agentic AI coverage
-```
+## Learn
 
----
+- [Protect your coding agent in an hour](academy/en/agent/index.md) · [на русском](academy/ru/agent/index.md)
+- [Academy](academy/README.md): beginner, intermediate and advanced tracks with labs
+- [Agent action evaluation checklist](agent-action-evaluation.md)
+- [Sentinel Lattice, the two-page paper](../papers/sentinel-lattice/main.pdf)
 
-## Key Documents
+## Historical platform documents
 
-| Document | Description |
-|----------|-------------|
-| [Architecture](./ARCHITECTURE.md) | Platform components, detection cascade, data flow |
-| [Engine Reference (EN)](./reference/engines-en.md) | Historical engine catalogue with categories and descriptions |
-| [Sentinel Lattice Architecture](./rnd/2026-02-25-sentinel-lattice-architecture.md) | Full design of 7 novel security primitives |
-| [OWASP Mapping](./owasp_agentic_mapping.md) | Coverage of OWASP Agentic AI Top 10 |
-| [API Reference](./reference/api.md) | REST API endpoints and examples |
-| [Changelog](./CHANGELOG.md) | Release history |
+Kept for study. Engine counts, performance figures and installation steps in them were not revalidated and do not
+describe a production system or the current Spectorn.
 
----
-
-## Getting Started
-
-For the newly verified local evaluation path, use the
-[Guard Lab installation guide](../tools/guard-lab/README.md#install-linux-x86-64--python-311).
-The root [QUICKSTART.md](../QUICKSTART.md) is archived and points to the supported paths.
+| Document | About |
+| --- | --- |
+| [Architecture](ARCHITECTURE.md) | Components and data flow of the old platform |
+| [Engine catalogue](reference/engines-en.md) · [на русском](reference/engines.md) | The old detection engines |
+| [API](reference/api.md), [requirements](reference/requirements.md), [compliance](reference/compliance.md) | Reference pages |
+| [OWASP Agentic AI mapping](owasp_agentic_mapping.md) | How the old engines were mapped |
+| [Research notes](rnd/) | Design notes, including the full Sentinel Lattice design |
 
 ## Contact
 
-- **Issues:** [github.com/DmitrL-dev/AISecurity/issues](https://github.com/DmitrL-dev/AISecurity/issues)
-- **Telegram:** [@DmLabincev](https://t.me/DmLabincev)
-- **Email:** chg@live.ru
+[Issues](https://github.com/DmitrL-dev/AISecurity/issues) · Telegram [@DmLabincev](https://t.me/DmLabincev) · chg@live.ru
