@@ -108,10 +108,16 @@ One sign is not enough, because each has honest uses. Red needs a chain:
   is what remains after a loader has cleaned up after itself;
 - a file, string or package is on the threat list. The built-in entries were published by JFrog Security Research.
 
+A single sign gives **LOOK**: read the reason and decide. One of them is a command in the text of the skill that downloads a
+script, or decodes a hidden one, and runs it straight away. Honest installers are written the same way.
+
 ## What it cannot do
 
 - "Nothing found" does not mean safe.
-- It was tested on harmless mock-ups, not on live malware. **We have not measured what share of attacks it catches.**
+- **It does not recognise harm by the text alone.** On the held-out part of the open set [MaliciousSkillBench](https://github.com/protectskills/MaliciousSkillBench) it marked
+  0 of 839 malicious and 0 of 545 ordinary skills as dangerous, and gave LOOK to 11 and 14 of them. That set has only
+  `SKILL.md` files, while the main signs need the scripts beside them.
+- How it does on complete malicious skills we have not measured. It was tested on harmless mock-ups.
 - It misses code split into pieces or packed another way, a plain unpacked stealer, and harm written as ordinary prose.
 - It reads commands as text. A skill downloaded and started by one command, or a cleverly hidden path, gets past it.
 - It checks skills and actions. Instructions in a repository's own `CLAUDE.md`, `AGENTS.md` or `.cursorrules` are not checked.

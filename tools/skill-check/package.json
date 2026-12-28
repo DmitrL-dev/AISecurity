@@ -1,6 +1,6 @@
 {
   "name": "spectorn-skill-check",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "description": "Lists the agent skills installed on this machine, looks for loader behaviour, and reports files that changed.",
   "type": "module",

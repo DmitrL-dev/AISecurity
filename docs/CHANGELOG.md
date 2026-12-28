@@ -7,6 +7,8 @@ platform; their figures were not revalidated.
 
 ## 2026-12-28
 
+- **skill-check 0.5.1.** A command in the text of a skill that downloads or decodes a script and runs it straight away gets
+  LOOK. The README has the first numbers from an open set of malicious skills, and they are poor for text alone.
 - **skill-check 0.5.0.** The plugin also reads each action of the agent and writes down the ones worth stopping: reading
   keys and passwords, sending them away, running a script straight from the network, installing a package from the threat
   list. It only watches for now and refuses none of them. Package names are checked in every common way to install.

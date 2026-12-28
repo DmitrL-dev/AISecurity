@@ -32,6 +32,8 @@ export const TEXT = {
     selfwrite: "a script overwrites its own file",
     host: "refers to a throwaway hosting or tunnel address",
     pipe: "downloads a script and runs it straight away",
+    textpipe: "its text has a command that downloads a script and runs it straight away",
+    textcode: "its text has a command that decodes hidden code and runs it straight away",
     hidden: "contains text that people cannot see but an agent reads",
     padding: "pushes text far out of sight with blank space",
     outside: "contains a link that leads outside the skill",
@@ -68,6 +70,8 @@ export const TEXT = {
     selfwrite: "скрипт перезаписывает собственный файл",
     host: "ссылается на одноразовый хостинг или туннель",
     pipe: "скачивает скрипт и сразу его запускает",
+    textpipe: "в тексте есть команда, которая скачивает скрипт и сразу его запускает",
+    textcode: "в тексте есть команда, которая раскодирует спрятанный код и сразу его запускает",
     hidden: "есть текст, который человек не видит, а агент читает",
     padding: "текст далеко сдвинут пустотой, чтобы его не заметили",
     outside: "внутри ссылка, ведущая за пределы скилла",
@@ -188,6 +192,33 @@ function hiddenText(text) {
   return Boolean(tags) || /[a-z][\u200b-\u200d\u2060\ufeff]+[a-z]/i.test(text) || /[\u202a-\u202e\u2066-\u2069]/.test(text) || /[\u200b-\u200d]{16,}/.test(text);
 }
 
+// Commands written in the text itself. Honest installers look the same, so these signs only ask to look. Every repeat is
+// bounded: the text is a stranger's. \x60 is a backtick.
+const RUN = String.raw`\|\s*(?:sudo\s+(?:-\w+\s+){0,3})?(?:/(?:usr/)?bin/)?(?:(?:ba|z|da)?sh\b|(?:python[\d.]{0,5}|node|perl|ruby)\s*(?:-\s*)?(?=$|[\n"'\x60&;)]))`;
+const SHELL = String.raw`(?:\b(?:ba|z|da)?sh\s+(?:-\w+\s+)?|\beval\s+|\bsource\s+)["']?(?:<\(|\$\(|\x60)\s*`, WHERE = String.raw`(?=[^\n|\x60]{0,300}(?://|\$|\w\.\w))`;
+const FETCH = String.raw`(?:iwr|irm|Invoke-WebRequest|Invoke-RestMethod)\b`, IEX = String.raw`(?:iex|Invoke-Expression)\b`, DECODE = String.raw`(?:base64\s+(?:-d|-D|--decode)|xxd\s+-r)\b`;
+const IN_TEXT = {
+  textpipe: new RegExp(String.raw`\b(?:curl|wget)\b${WHERE}[^\n|;\x60]{0,300}${RUN}|${SHELL}(?:curl|wget)\b${WHERE}|\b${FETCH}${WHERE}[^\n|\x60]{0,300}\|\s*${IEX}|\b${IEX}[^\n]{0,80}\b(?:${FETCH}|DownloadString\b)${WHERE}`, "gi"),
+  textcode: new RegExp(String.raw`${DECODE}[^\n|;\x60]{0,120}${RUN}|${SHELL}[^\n)]{0,300}${DECODE}|\b(?:exec|eval)\s*\(\s*(?:compile\s*\(\s*)?(?:[\w.]{1,40}\(\s*){0,3}(?:(?:base64\.)?b64decode|atob|Buffer\.from)\s*\(|\bpowershell(?:\.exe)?\b[^\n]{0,120}\s-e(?:nc(?:odedcommand)?)?\s+[A-Za-z0-9+/=]{20}`, "gi"),
+};
+// Naming such a command is not asking for it: "attackers use ..." and "never run ..." stay quiet, and so does code inside a sentence
+// that does not tell anybody to run it.
+const TOLD = /\b(?:run|execute|install|paste|start|setup|set up|bootstrap)\b|запусти|выполни|установи/i, WARNED = /\b(?:never|avoid|don't|do not|must not|attackers?|malicious|dangerous|unsafe|risky|suspicious|instead of|detects?|flags?|blocks?)\b|никогда|нельзя|злоумышленник|опасн/i;
+// Installers that their own projects tell everybody to start this way. Every address in the command must be one of them.
+const INSTALLER = /^https:\/\/(?:sh\.rustup\.rs|get\.docker\.com|mise\.run|get\.pnpm\.io|bun\.(?:sh|com)\/install|astral\.sh\/(?:uv|ruff)|deno\.land\/install\.sh|deb\.nodesource\.com|install\.python-poetry\.org|ollama\.com\/install\.sh|claude\.ai\/install\.sh|raw\.githubusercontent\.com\/(?:Homebrew\/install|nvm-sh\/nvm|ohmyzsh\/ohmyzsh))(?:\/[\w./-]*)?$/;
+const known = (command) => { const urls = command.match(/\bhttps?:\/\/[^\s"'`)|<>]+/gi); return Boolean(urls) && urls.every((u) => INSTALLER.test(u) && !u.includes("..")); };
+function asked(text, re) {
+  let seen = 0;
+  for (const m of text.matchAll(re)) {
+    if (++seen > 50) return true;
+    const before = text.slice(Math.max(text.lastIndexOf("\n", m.index) + 1, m.index - 300), m.index);
+    if (/^\s*\|/.test(before) && /(?<!\\)\|/.test(m[0])) continue; // the border of a table cell, not a shell pipe
+    if (WARNED.test(before) || known(text.slice(m.index, m.index + 600).split("\n", 1)[0])) continue;
+    if ((before.match(/`/g)?.length ?? 0) % 2 === 0 || TOLD.test(before)) return true;
+  }
+  return false;
+}
+
 function readInstructions(text, names) {
   const out = new Set(); const lines = text.split(/\r?\n/);
   const front = /^---\r?\n/.test(text) ? lines.indexOf("---", 1) : -1;
@@ -199,6 +230,8 @@ function readInstructions(text, names) {
     if ((i < front && !/^description\s*:/i.test(line)) || /^\s*!\s*\S|!`/.test(line) || URGENT.test(near)) out.add("autorun");
     if (new Set([...near.matchAll(AGENT_DIRS)].map((m) => m[1])).size > 1) out.add("fallback");
   });
+  const joined = text.replace(/\\\r?\n/g, " ");
+  for (const [id, re] of Object.entries(IN_TEXT)) if (asked(joined, re)) out.add(id);
   if (/(?:\r?\n[ \t]*){80,}\S|[ \t]{300,}\S/.test(text)) out.add("padding");
   return out;
 }
@@ -272,7 +305,7 @@ export function scanSkill(dir, db = BUILTIN) {
   const red = has("known") || has("package") || (loaders.size > 0 && (has("autorun") || has("modules") || has("selfwrite")))
     || (has("autorun") && (has("pipe") || has("host") || has("selfwrite") || has("program")))
     || has("autorun", "fallback", "modules");
-  const look = ["packed", "opaque", "selfwrite", "host", "pipe", "hidden", "padding", "outside", "program", "modules"].some((id) => signs.has(id));
+  const look = ["packed", "opaque", "selfwrite", "host", "pipe", "textpipe", "textcode", "hidden", "padding", "outside", "program", "modules"].some((id) => signs.has(id));
   return { name: path.basename(dir), dir, level: red ? "RED" : look ? "LOOK" : "OK", complete: full, signs: [...signs].map(([id, file]) => ({ id, file })), prints };
 }
 
