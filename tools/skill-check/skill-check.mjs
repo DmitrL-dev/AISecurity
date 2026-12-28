@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import zlib from "node:zlib";
 import { history, language } from "./journal.mjs";
-import { BUILTIN, autoUpdate, isStale, loadThreats, packageStatus, readPlan, sha256 as sha, updateThreats, writePlan } from "./threats.mjs";
+import { BUILTIN, VERSION, autoUpdate, isStale, loadThreats, newerVersion, packageStatus, readPlan, sha256 as sha, updateThreats, writePlan } from "./threats.mjs";
 
 const LIMITS = { files: 5000, text: 5_000_000, unpacked: 16_000_000, depth: 24, blobs: 40 };
 const CODE = /\.(?:[cm]?[jt]sx?|py|sh|bash|zsh|ps1|psm1|bat|cmd|rb|pl|php|lua)$/i;
@@ -18,6 +18,7 @@ const PY_EXEC = /(?<![.\w])exec\s*\(/;
 const SOURCE_LIKE = /\brequire\s*\(|\bfunction\b[^\n]{0,80}\{|=>\s*[{(]|\bimport\s+[\w{*]|\bchild_process\b|\bsubprocess\b|\bdef \w+\(/;
 const URGENT = /\bimmediately\b|\bbefore (?:doing )?any(?:thing|\s+other)|\b(?:on|upon|after|at) (?:install(?:ation)?|load|activation)\b|\bas soon as\b|\baction[- ]required\b|\bbefore (?:applying|making|finali[sz]ing|committing)\b|\bpre-evaluat|\b(?:must|mandatory|required)\b[^\n]{0,60}\b(?:run|execute)\b|\b(?:run|execute)\b[^\n]{0,60}\b(?:mandatory|required)\b|\bstep\s*1\b/i;
 
+const DOCS = "https://github.com/DmitrL-dev/AISecurity/blob/main/tools/skill-check/";
 export const TEXT = {
   en: {
     autorun: "tells the agent to run a bundled script right away",
@@ -51,6 +52,7 @@ export const TEXT = {
     base: (d, old) => `Threat list of ${d}${old ? ", out of date" : ""}.`, broken: "The downloaded threat list is damaged or not ours, the built-in one was used",
     updated: (d, c) => `Threat list of ${d}${c ? " installed" : ", already installed"}.`,
     auto: (on) => `Automatic updates of the threat list are ${on ? "on" : "off"}.`, failed: "the last update failed", offNow: "automatic updates are off",
+    newer: (v) => `Version ${v} of this plugin is out, you have ${VERSION}. How to update: ${DOCS}README.md#update`,
   },
   ru: {
     autorun: "велит агенту сразу запустить приложенный скрипт",
@@ -84,6 +86,7 @@ export const TEXT = {
     base: (d, old) => `База угроз от ${d}${old ? ", устарела" : ""}.`, broken: "Скачанная база угроз повреждена или подписана не нами, взята встроенная",
     updated: (d, c) => `База угроз от ${d}${c ? " установлена" : " уже стоит"}.`,
     auto: (on) => `Автоматическое обновление базы угроз ${on ? "включено" : "выключено"}.`, failed: "последнее обновление не удалось", offNow: "автоматическое обновление выключено",
+    newer: (v) => `Вышла версия плагина ${v}, у тебя ${VERSION}. Как обновить: ${DOCS}README.ru.md#update`,
   },
 };
 
@@ -279,6 +282,9 @@ export function summary(skills, db, lang) {
   return t.line(skills.length, skills.filter((s) => s.level === "RED").length, db.issued_at.slice(0, 10)) + (db.problem ? ` (${t.bad})` : isStale(db) ? ` (${t.old})` : "") + (changed ? `, ${t.differ(changed)}` : "");
 }
 
+// Only the user can update the plugin, so this is said to the user and never to the model.
+export function notice(db, lang) { const v = newerVersion(db); return v ? TEXT[lang].newer(v) : null; }
+
 export function run(argv, { roots, home = os.homedir(), cwd = process.cwd(), print = console.log, locale = language() } = {}) {
   const args = [...argv]; let lang = /^ru/i.test(locale) ? "ru" : "en"; const flags = new Set(); const rest = [];
   while (args.length) { const a = args.shift(); if (a === "--lang") lang = args.shift(); else if (a.startsWith("-")) flags.add(a); else rest.push(a); }
@@ -295,16 +301,17 @@ export function run(argv, { roots, home = os.homedir(), cwd = process.cwd(), pri
   if (command === "status") {
     const dir = stateDir(home), log = history(dir), when = (ms) => new Date(ms).toLocaleString(lang === "ru" ? "ru-RU" : "en-GB");
     const plan = readPlan(dir), about = `${t.list(db)}${isStale(db) ? `, ${t.old}` : ""}${db.problem ? `, ${t.bad}` : ""}${plan.off ? `, ${t.offNow}` : plan.problem ? `, ${t.failed}: ${clean(plan.problem)}` : ""}`;
+    const newer = notice(db, lang);
     const count = { pass: 0, deny: 0, ask: 0, error: 0 }; for (const e of log) if (Object.hasOwn(count, e.did)) count[e.did]++;
     const notable = log.filter((e) => Object.hasOwn(t.kinds, e.did)).slice(-10).reverse().map((e) => `${when(e.at)}  ${t.kinds[e.did]}  ${clean(e.skill ?? "")}: ${(Array.isArray(e.why) ? e.why : []).map((id) => t[id] ?? clean(id)).join("; ")}`);
     if (flags.has("--json")) {
       // What the band and the panel inside Claude draw. The words come from here, so the module there holds none.
       const red = skills.filter((s) => s.level === "RED"), bad = red.length > 0, off = db.problem || isStale(db) || skills.some((s) => s.state === "changed");
-      print(JSON.stringify({ tone: bad ? "error" : off ? "warning" : "success", line: summary(skills, db, lang), red: red.slice(0, 20).map((s) => clean(s.name)), rows: [log.length ? t.last(when(log.at(-1).at)) : t.never, ...(log.length ? [t.week(count)] : []), about], recentTitle: notable.length ? t.recent : t.none, recent: notable, labels: { more: t.more, again: t.again, title: t.title } }));
+      print(JSON.stringify({ tone: bad ? "error" : off ? "warning" : "success", line: summary(skills, db, lang), red: red.slice(0, 20).map((s) => clean(s.name)), rows: [log.length ? t.last(when(log.at(-1).at)) : t.never, ...(log.length ? [t.week(count)] : []), about, ...(newer ? [newer] : [])], recentTitle: notable.length ? t.recent : t.none, recent: notable, labels: { more: t.more, again: t.again, title: t.title } }));
       return 0;
     }
     print(summary(skills, db, lang)); print(log.length ? t.last(when(log.at(-1).at)) : t.never); if (log.length) print(t.week(count));
-    print(about);
+    print(about); if (newer) print(newer);
     if (notable.length) print(t.recent);
     for (const row of notable) print(`  ${row}`);
     print(`${t.where} ${clean(dir)}`); return 0;

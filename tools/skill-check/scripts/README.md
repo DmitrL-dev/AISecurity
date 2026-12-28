@@ -7,6 +7,9 @@ list, signs it and puts it into the release `skill-check-threats`. `https://spec
 passes the same file on and holds no key. New hashes and strings are added to `BUILTIN` in `threats.mjs` by pull
 request, only from published research, and reach users with the next daily build.
 
+The list also carries the version from `package.json` on `main`. Users with an older plugin are told about it, so raise
+the version there and in both `plugin.json` files only when the change is ready for everybody.
+
 | Key | Where | What it does |
 | --- | --- | --- |
 | Root | Offline, with the owner, behind a passphrase. Its public half is `ROOT_KEYS` in `threats.mjs` | Vouches for a working key |

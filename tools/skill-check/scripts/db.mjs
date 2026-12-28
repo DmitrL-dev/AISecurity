@@ -3,7 +3,7 @@
 import { createPrivateKey, createPublicKey, generateKeyPairSync, sign } from "node:crypto";
 import fs from "node:fs";
 import zlib from "node:zlib";
-import { BUILTIN, DOMAIN, KEY_DOMAIN, ROOT_KEYS, openDatabase } from "../threats.mjs";
+import { BUILTIN, DOMAIN, KEY_DOMAIN, ROOT_KEYS, VERSION, newerVersion, openDatabase } from "../threats.mjs";
 
 const DAY = 86_400_000;
 const signature = (message, key) => sign(null, Buffer.from(message), key).toString("base64");
@@ -72,10 +72,11 @@ async function main([command, ...a]) {
     if (bad.length) throw new Error(`the feed looks wrong:\n${bad.join("\n")}`);
     console.log("the feed looks normal");
   } else if (command === "build" && a.length === 2) {
-    const now = new Date(), text = signDatabase({ format: 1, serial: Math.floor(now / 1000), issued_at: now.toISOString(), hashes: BUILTIN.hashes, strings: BUILTIN.strings,
+    const now = new Date(), text = signDatabase({ format: 1, serial: Math.floor(now / 1000), issued_at: now.toISOString(), plugin: VERSION, hashes: BUILTIN.hashes, strings: BUILTIN.strings,
       sources: ["OpenSSF malicious-packages, Apache-2.0", "JFrog Security Research, published indicators"], packages: JSON.parse(fs.readFileSync(a[0], "utf8")) }, createPrivateKey(process.env.THREATS_KEY), JSON.parse(process.env.THREATS_CERTIFICATE));
-    const db = openDatabase(Buffer.from(text)); fs.writeFileSync(a[1], text);
-    console.log(`serial ${db.serial}, ${text.length} bytes, key ${db.key} until ${db.key_until}`);
+    const db = openDatabase(Buffer.from(text)); if (!newerVersion(db, "0.0.0")) throw new Error("the list does not name the version of the plugin");
+    fs.writeFileSync(a[1], text);
+    console.log(`serial ${db.serial}, ${text.length} bytes, plugin ${db.plugin}, key ${db.key} until ${db.key_until}`);
     // Read by the last step of the workflow, after the list is out: a failed run is what reminds the maintainer.
     if (Date.parse(db.key_until) - now < 14 * DAY) { console.log("::warning::the working key ends in less than 14 days"); fs.writeFileSync(`${a[1]}.key-ends-soon`, db.key_until); }
   } else { console.error(usage); process.exitCode = 2; }
