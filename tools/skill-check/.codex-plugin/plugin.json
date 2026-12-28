@@ -1,7 +1,7 @@
 {
   "name": "spectorn-skill-gate",
-  "version": "0.2.0",
-  "description": "Blocks dangerous agent skills before they load or run. Works on this computer and sends nothing out.",
+  "version": "0.3.0",
+  "description": "Blocks dangerous agent skills before they load or run. Your files stay on this computer.",
   "author": {
     "name": "Spectorn"
   },

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Local: skill files are read as data, never imported or run. Only `update` uses the network, and it sends nothing about you.
+// Local: skill files are read as data, never imported or run. Only updating the threat list uses the network, and it sends nothing about you.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import zlib from "node:zlib";
 import { history, language } from "./journal.mjs";
-import { BUILTIN, isStale, loadThreats, packageStatus, sha256 as sha, updateThreats } from "./threats.mjs";
+import { BUILTIN, autoUpdate, isStale, loadThreats, packageStatus, readPlan, sha256 as sha, updateThreats, writePlan } from "./threats.mjs";
 
 const LIMITS = { files: 5000, text: 5_000_000, unpacked: 16_000_000, depth: 24, blobs: 40 };
 const CODE = /\.(?:[cm]?[jt]sx?|py|sh|bash|zsh|ps1|psm1|bat|cmd|rb|pl|php|lua)$/i;
@@ -42,7 +42,7 @@ export const TEXT = {
     redHint: "Do not run it. Removing the skill does not undo a script that already ran.",
     noStore: "No saved fingerprints yet. Run `save` to notice later changes.",
     saved: (n, s) => `Fingerprints saved: ${n}. Left out as dangerous or not fully checked: ${s}.`,
-    use: "Usage: spectorn-skill-check [check|save] [folder ...] [--all] [--json] [--lang en|ru]\n       spectorn-skill-check update [--from file|https-address]\n       spectorn-skill-check status",
+    use: "Usage: spectorn-skill-check [check|save] [folder ...] [--all] [--json] [--lang en|ru]\n       spectorn-skill-check update [on|off | --from file|https-address]\n       spectorn-skill-check status",
     line: (n, red, d) => `Spectorn: skills checked: ${n}, dangerous: ${red}, threat list of ${d}`, old: "out of date", bad: "damaged, the built-in one is used", differ: (n) => `changed since saved: ${n}`,
     confirm: "Tell the user. If the change is theirs, they can accept it with `skill-check.mjs save`.", more: "Details", again: "Check now", title: "Spectorn: skills", none: "Nothing was refused in the last 7 days.",
     never: "The gate has not answered in the last 7 days. Start a new session and check that the plugin is on.", last: (w) => `The gate last answered: ${w}`,
@@ -50,6 +50,7 @@ export const TEXT = {
     list: (db) => `Threat list: ${db.serial ? `no. ${db.serial}, signature verified` : "built in, no downloaded list yet"}, ${db.issued_at.slice(0, 10)}`, where: "Journal (no commands inside):",
     base: (d, old) => `Threat list of ${d}${old ? ", out of date" : ""}.`, broken: "The downloaded threat list is damaged or not ours, the built-in one was used",
     updated: (d, c) => `Threat list of ${d}${c ? " installed" : ", already installed"}.`,
+    auto: (on) => `Automatic updates of the threat list are ${on ? "on" : "off"}.`, failed: "the last update failed", offNow: "automatic updates are off",
   },
   ru: {
     autorun: "велит агенту сразу запустить приложенный скрипт",
@@ -74,7 +75,7 @@ export const TEXT = {
     redHint: "Не запускай его. Удаление скилла не отменит то, что скрипт уже сделал.",
     noStore: "Сохранённых отпечатков нет. Команда `save` запомнит файлы, чтобы заметить подмену.",
     saved: (n, s) => `Сохранено отпечатков: ${n}. Пропущено опасных и проверенных не полностью: ${s}.`,
-    use: "Запуск: spectorn-skill-check [check|save] [папка ...] [--all] [--json] [--lang en|ru]\n        spectorn-skill-check update [--from файл|https-адрес]\n        spectorn-skill-check status",
+    use: "Запуск: spectorn-skill-check [check|save] [папка ...] [--all] [--json] [--lang en|ru]\n        spectorn-skill-check update [on|off | --from файл|https-адрес]\n        spectorn-skill-check status",
     line: (n, red, d) => `Spectorn: проверено скиллов: ${n}, опасных: ${red}, база угроз от ${d}`, old: "устарела", bad: "повреждена, взята встроенная", differ: (n) => `изменились после сохранения: ${n}`,
     confirm: "Скажи пользователю. Если менял он сам, пусть подтвердит командой `skill-check.mjs save`.", more: "Подробнее", again: "Проверить сейчас", title: "Spectorn: скиллы", none: "За 7 дней запретов не было.",
     never: "Плагин не отвечал последние 7 дней. Начни новый сеанс и проверь, что он включён.", last: (w) => `Плагин последний раз отвечал: ${w}`,
@@ -82,6 +83,7 @@ export const TEXT = {
     list: (db) => `База угроз: ${db.serial ? `№ ${db.serial}, подпись проверена` : "встроенная, скачанной ещё нет"}, ${db.issued_at.slice(0, 10)}`, where: "Журнал (команд в нём нет):",
     base: (d, old) => `База угроз от ${d}${old ? ", устарела" : ""}.`, broken: "Скачанная база угроз повреждена или подписана не нами, взята встроенная",
     updated: (d, c) => `База угроз от ${d}${c ? " установлена" : " уже стоит"}.`,
+    auto: (on) => `Автоматическое обновление базы угроз ${on ? "включено" : "выключено"}.`, failed: "последнее обновление не удалось", offNow: "автоматическое обновление выключено",
   },
 };
 
@@ -277,13 +279,13 @@ export function summary(skills, db, lang) {
   return t.line(skills.length, skills.filter((s) => s.level === "RED").length, db.issued_at.slice(0, 10)) + (db.problem ? ` (${t.bad})` : isStale(db) ? ` (${t.old})` : "") + (changed ? `, ${t.differ(changed)}` : "");
 }
 
-export function run(argv, { keys, home = os.homedir(), cwd = process.cwd(), print = console.log, locale = language() } = {}) {
+export function run(argv, { roots, home = os.homedir(), cwd = process.cwd(), print = console.log, locale = language() } = {}) {
   const args = [...argv]; let lang = /^ru/i.test(locale) ? "ru" : "en"; const flags = new Set(); const rest = [];
   while (args.length) { const a = args.shift(); if (a === "--lang") lang = args.shift(); else if (a.startsWith("-")) flags.add(a); else rest.push(a); }
   const t = TEXT[lang]; const command = ["check", "save", "status"].includes(rest[0]) ? rest.shift() : "check";
   if (!t || flags.has("--help") || [...flags].some((f) => !["--all", "--json"].includes(f))) { print((t ?? TEXT.en).use); return flags.has("--help") ? 0 : 2; }
   const given = rest.map((p) => path.resolve(cwd, p)); if (given.some((p) => !fs.existsSync(p))) { print(t.use); return 2; }
-  const db = loadThreats(stateDir(home), keys);
+  const db = loadThreats(stateDir(home), roots);
   let store; try { store = loadStore(home); } catch (e) { print(clean(`${storePath(home)}: ${e.message}`)); return 2; }
   const skills = findSkills(given.length ? given : defaultRoots(home, cwd)).map(({ id, dir }) => ({ id, ...scanSkill(dir, db) }));
   if (given.length && !skills.length) { print(t.use); return 2; }
@@ -292,16 +294,17 @@ export function run(argv, { keys, home = os.homedir(), cwd = process.cwd(), prin
   }
   if (command === "status") {
     const dir = stateDir(home), log = history(dir), when = (ms) => new Date(ms).toLocaleString(lang === "ru" ? "ru-RU" : "en-GB");
+    const plan = readPlan(dir), about = `${t.list(db)}${isStale(db) ? `, ${t.old}` : ""}${db.problem ? `, ${t.bad}` : ""}${plan.off ? `, ${t.offNow}` : plan.problem ? `, ${t.failed}: ${clean(plan.problem)}` : ""}`;
     const count = { pass: 0, deny: 0, ask: 0, error: 0 }; for (const e of log) if (Object.hasOwn(count, e.did)) count[e.did]++;
     const notable = log.filter((e) => Object.hasOwn(t.kinds, e.did)).slice(-10).reverse().map((e) => `${when(e.at)}  ${t.kinds[e.did]}  ${clean(e.skill ?? "")}: ${(Array.isArray(e.why) ? e.why : []).map((id) => t[id] ?? clean(id)).join("; ")}`);
     if (flags.has("--json")) {
       // What the band and the panel inside Claude draw. The words come from here, so the module there holds none.
       const red = skills.filter((s) => s.level === "RED"), bad = red.length > 0, off = db.problem || isStale(db) || skills.some((s) => s.state === "changed");
-      print(JSON.stringify({ tone: bad ? "error" : off ? "warning" : "success", line: summary(skills, db, lang), red: red.slice(0, 20).map((s) => clean(s.name)), rows: [log.length ? t.last(when(log.at(-1).at)) : t.never, ...(log.length ? [t.week(count)] : []), `${t.list(db)}${isStale(db) ? `, ${t.old}` : ""}${db.problem ? `, ${t.bad}` : ""}`], recentTitle: notable.length ? t.recent : t.none, recent: notable, labels: { more: t.more, again: t.again, title: t.title } }));
+      print(JSON.stringify({ tone: bad ? "error" : off ? "warning" : "success", line: summary(skills, db, lang), red: red.slice(0, 20).map((s) => clean(s.name)), rows: [log.length ? t.last(when(log.at(-1).at)) : t.never, ...(log.length ? [t.week(count)] : []), about], recentTitle: notable.length ? t.recent : t.none, recent: notable, labels: { more: t.more, again: t.again, title: t.title } }));
       return 0;
     }
     print(summary(skills, db, lang)); print(log.length ? t.last(when(log.at(-1).at)) : t.never); if (log.length) print(t.week(count));
-    print(`${t.list(db)}${isStale(db) ? `, ${t.old}` : ""}${db.problem ? `, ${t.bad}` : ""}`);
+    print(about);
     if (notable.length) print(t.recent);
     for (const row of notable) print(`  ${row}`);
     print(`${t.where} ${clean(dir)}`); return 0;
@@ -337,10 +340,14 @@ export function run(argv, { keys, home = os.homedir(), cwd = process.cwd(), prin
   return skills.every((s) => s.complete) ? 0 : 2;
 }
 
-export async function update(argv, { keys, get, home = os.homedir(), print = console.log, locale = language() } = {}) {
+export async function update(argv, { roots, get, home = os.homedir(), print = console.log, locale = language() } = {}) {
   const opt = (n) => { const i = argv.indexOf(n); return i < 0 ? undefined : argv[i + 1]; };
-  const t = TEXT[opt("--lang") ?? (/^ru/i.test(locale) ? "ru" : "en")] ?? TEXT.en;
-  try { const r = await updateThreats(stateDir(home), { from: opt("--from"), keys, get }); print(t.updated(r.issued_at.slice(0, 10), r.changed)); return 0; } catch (e) { print(clean(e.message)); return 2; }
+  const t = TEXT[opt("--lang") ?? (/^ru/i.test(locale) ? "ru" : "en")] ?? TEXT.en, dir = stateDir(home);
+  try {
+    if (argv[0] === "--auto") return (await autoUpdate(dir, { roots, get })).problem ? 2 : 0;
+    if (["on", "off"].includes(argv[0])) { writePlan(dir, argv[0] === "off" ? { off: true } : {}); print(t.auto(argv[0] === "on")); return 0; }
+    const r = await updateThreats(dir, { from: opt("--from"), roots, get }); print(t.updated(r.issued_at.slice(0, 10), r.changed)); return 0;
+  } catch (e) { print(clean(e.message)); return 2; }
 }
 
 if (process.argv[1] && real(process.argv[1]) === fileURLToPath(import.meta.url)) {
