@@ -7,6 +7,10 @@ platform; their figures were not revalidated.
 
 ## 2026-12-28
 
+- **skill-check 0.5.0.** The plugin also reads each action of the agent and writes down the ones worth stopping: reading
+  keys and passwords, sending them away, running a script straight from the network, installing a package from the threat
+  list. It only watches for now and refuses none of them. Package names are checked in every common way to install.
+  [What it notices and what it does not see](../tools/skill-check/README.md#watch-what-the-agent-does)
 - **skill-check 0.4.0.** A threat list signed with two keys, rebuilt every day from public OpenSSF records. The plugin
   refreshes it by itself and says when a newer version of the plugin is out. The list is also served from
   [spectorn.ai](https://spectorn.ai/skill-check/threats.json), with GitHub releases as the second source.
