@@ -212,7 +212,7 @@ function sendsOf(c, piped) {
 }
 
 // ---- The rules. Each finding is { rule, id, verdict }.
-const INSTALLERS = new Set(["npm", "pnpm", "yarn", "bun", "npx", "bunx", "pnpx", "pip", "pip3", "pipx", "uv", "uvx"]);
+const INSTALLERS = new Set(["npm", "pnpm", "yarn", "bun", "npx", "bunx", "pnpx", "pip", "pip3", "pipx", "pipenv", "poetry", "pdm", "rye", "uv", "uvx"]);
 const SETTINGS = /\/\.claude\/settings(?:\.local)?\.json$|\/\.codex\/(?:config\.toml|hooks\.json)$/i;
 
 // `ctx`: home, cwd, own (folders of the guard), session { secret }, seen(host), hosts(), ssh(), malicious(ecosystem, name, version).
@@ -277,7 +277,8 @@ export function judge(input, ctx) {
         const plain = args.filter((x) => !x.startsWith("-")), stdinCode = !plain.length || args.includes("-s") || plain[0] === "-";
         if (runs && ((before.some((x) => SENDERS.has(x.name)) && (stdinCode || name.startsWith("i"))) || s.subs.some(fetches))) hit(4, "pipe", "ask");
         if (name === "eval" && s.subs.some(fetches)) hit(4, "pipe", "ask");
-        if (INSTALLERS.has(name)) for (const [eco, pack, version] of packagesIn([name, ...args].join(" "), false, true)) if (ctx.malicious(eco, pack, version)) hit(4, "package", "deny");
+        const module = /^python[\d.]*$/.test(name) && args.findIndex((x) => x === "-m"), tool = module > -1 && module !== false ? args.slice(module + 1) : [name, ...args];
+        if (INSTALLERS.has(tool[0]) || /^pip[\d.]+$/.test(tool[0])) for (const [eco, pack, version] of packagesIn(tool.join(" "), false, true)) if (ctx.malicious(eco, pack, version)) hit(4, "package", "deny");
         // Commands inside: `bash -c`, a here-document for a shell, `eval`.
         if (SHELLS.has(name)) { const at = args.findIndex((x) => /^-\w*c$/.test(x)); if (at >= 0 && args[at + 1]) command(args[at + 1], c.cwd, depth + 1, vars, loops); else if (s.body && stdinCode) command(s.body, c.cwd, depth + 1, vars, loops); }
         if (name === "eval") command(args.join(" "), c.cwd, depth + 1, vars, loops);

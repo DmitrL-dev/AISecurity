@@ -216,10 +216,10 @@ export function packagesIn(text, manifest, shell) {
   }
   const words = (t) => { const all = split(t); const end = shell ? -1 : all.findIndex((w) => PROSE.has(w.toLowerCase())); return end < 0 ? all : all.slice(0, end); };
   const split = (t) => t.split(/\s+/).map((w) => w.replace(/^["'`([]+|["'`)\],.:]+$/g, "")).filter((w) => w && !w.startsWith("-"));
-  for (const m of text.matchAll(/\b(?:npm|pnpm|yarn|bun)\s+(?:i|install|add)\s+([^\n;&|`#<>]+)/g)) words(m[1]).forEach(npm);
-  for (const m of text.matchAll(/\b(?:npx|bunx|pnpx|(?:pnpm|yarn)\s+dlx)\s+([^\n;&|`#<>]+)/g)) words(m[1]).slice(0, 1).forEach(npm);
-  for (const m of text.matchAll(/\b(?:pip3?|pipx|uv\s+(?:pip|tool))\s+install\s+([^\n;&|`#<>]+)/g)) words(m[1]).forEach(pip);
-  for (const m of text.matchAll(/\buvx\s+([^\n;&|`#<>]+)/g)) words(m[1]).slice(0, 1).forEach(pip);
+  for (const m of text.matchAll(/\b(?:npm|pnpm|yarn|bun)\s+(?:global\s+)?(?:i|in|ins|inst|install|isntall|add)\s+([^\n;&|`#<>]+)/g)) words(m[1]).forEach(npm);
+  for (const m of text.matchAll(/\b(?:npx|bunx|pnpx|(?:pnpm|yarn)\s+dlx|(?:npm|pnpm|yarn)\s+exec|(?:npm|bun)\s+x)\s+([^\n;&|`#<>]+)/g)) words(m[1]).slice(0, 1).forEach(npm);
+  for (const m of text.matchAll(/\b(?:(?:pip[\d.]*|pipx|pipenv|uv\s+(?:pip|tool))\s+install|(?:uv|poetry|pdm|rye)\s+add)\s+([^\n;&|`#<>]+)/g)) words(m[1]).forEach(pip);
+  for (const m of text.matchAll(/\b(?:uvx|uv\s+tool\s+run|pipx\s+run)\s+([^\n;&|`#<>]+)/g)) words(m[1]).slice(0, 1).forEach(pip);
   return out;
 }
 

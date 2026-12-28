@@ -94,6 +94,7 @@ What it does not see:
 - A file you add to the prompt yourself with `@`.
 - In Codex: input typed into a program that is already running, and its built-in web search.
 - What a remote command does on the server: `ssh host 'cat .env'`.
+- Packages that a plain `npm install` or `pip install -r` takes from a file: only names in the command are checked.
 
 ## When it turns red
 
