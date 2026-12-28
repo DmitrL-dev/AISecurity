@@ -92,8 +92,11 @@ test("the real process answers, and fails loudly on bad input or a damaged store
 
 test("every hook that can block also blocks when the check itself fails", () => {
   const hooks = JSON.parse(fs.readFileSync(new URL("../hooks/hooks.json", import.meta.url))).hooks;
-  for (const event of ["PreToolUse", "PreSkillShellCommand", "UserPromptExpansion"]) for (const g of hooks[event]) for (const h of g.hooks) { assert.equal(h.onFailure, "block"); assert.deepEqual(h.args, ["${CLAUDE_PLUGIN_ROOT}/gate.mjs"]); }
+  for (const event of ["PreToolUse", "PreSkillShellCommand", "UserPromptExpansion"]) for (const g of hooks[event].slice(0, 1)) for (const h of g.hooks) { assert.equal(h.onFailure, "block"); assert.deepEqual(h.args, ["${CLAUDE_PLUGIN_ROOT}/gate.mjs"]); }
   assert.equal(hooks.PreToolUse[0].matcher, "Skill|Bash|PowerShell|Monitor");
+  // The second entry only watches, so trouble in it lets the tool run. It shares no tool with the first.
+  const [{ matcher, hooks: [h] }, ...more] = hooks.PreToolUse.slice(1); assert.deepEqual(more, []); assert.equal(h.onFailure, undefined); assert.deepEqual(h.args.slice(1), ["watch"]);
+  const each = new RegExp(`^(?:${matcher})$`); for (const t of ["Read", "Grep", "Edit", "Write", "WebFetch", "mcp__a__b"]) assert.match(t, each); for (const t of ["Skill", "Bash", "PowerShell", "Monitor"]) assert.doesNotMatch(t, each);
 });
 
 test("only a database signed by us is opened", () => {
@@ -259,7 +262,9 @@ test("Codex: a skill called by name and its script are refused, a changed one is
 test("Codex hooks refuse when Node or the check itself is missing", { skip: process.platform === "win32" }, () => {
   const manifest = JSON.parse(fs.readFileSync(new URL("../.codex-plugin/plugin.json", import.meta.url))); assert.equal(manifest.hooks, "./hooks/codex.json"); assert.equal(manifest.version, JSON.parse(fs.readFileSync(new URL("../.claude-plugin/plugin.json", import.meta.url))).version);
   const { hooks } = JSON.parse(fs.readFileSync(new URL("../hooks/codex.json", import.meta.url))); assert.deepEqual(Object.keys(hooks), ["SessionStart", "UserPromptSubmit", "PreToolUse"]);
-  for (const groups of Object.values(hooks)) for (const g of groups) for (const h of g.hooks) {
+  assert.equal(hooks.PreToolUse.length, 2); assert.equal(hooks.PreToolUse[0].matcher, "Bash"); // trust in Codex goes by place, so the first entry stays first
+  for (const [event, groups] of Object.entries(hooks)) for (const [n, g] of groups.entries()) for (const h of g.hooks) {
+    if (event === "PreToolUse" && n === 1) { assert.equal(spawnSync("/bin/sh", ["-c", h.command], { env: { PATH: "/nowhere", PLUGIN_ROOT: home, HOME: home }, input: "{}" }).status, 0); assert.match("apply_patch", new RegExp(`^(?:${g.matcher})$`)); continue; }
     assert.equal(spawnSync("/bin/sh", ["-c", h.command], { env: { PATH: "/nowhere", PLUGIN_ROOT: home, HOME: home }, input: "{}" }).status, 2);
     const broken = spawnSync("/bin/sh", ["-c", h.command], { env: { PATH: path.dirname(process.execPath), PLUGIN_ROOT: home, HOME: home }, input: "{}" }).status; assert.equal(broken, 2, "missing gate.mjs");
   }

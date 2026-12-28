@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import zlib from "node:zlib";
 import { history, language } from "./journal.mjs";
 import { BUILTIN, VERSION, autoUpdate, isStale, loadThreats, newerVersion, packageStatus, readPlan, sha256 as sha, updateThreats, writePlan } from "./threats.mjs";
+import { setWatching, watching } from "./watch.mjs";
 
 const LIMITS = { files: 5000, text: 5_000_000, unpacked: 16_000_000, depth: 24, blobs: 40 };
 const CODE = /\.(?:[cm]?[jt]sx?|py|sh|bash|zsh|ps1|psm1|bat|cmd|rb|pl|php|lua)$/i;
@@ -43,7 +44,7 @@ export const TEXT = {
     redHint: "Do not run it. Removing the skill does not undo a script that already ran.",
     noStore: "No saved fingerprints yet. Run `save` to notice later changes.",
     saved: (n, s) => `Fingerprints saved: ${n}. Left out as dangerous or not fully checked: ${s}.`,
-    use: "Usage: spectorn-skill-check [check|save] [folder ...] [--all] [--json] [--lang en|ru]\n       spectorn-skill-check update [on|off | --from file|https-address]\n       spectorn-skill-check status",
+    use: "Usage: spectorn-skill-check [check|save] [folder ...] [--all] [--json] [--lang en|ru]\n       spectorn-skill-check update [on|off | --from file|https-address]\n       spectorn-skill-check status\n       spectorn-skill-check actions [on|off]",
     line: (n, red, d) => `Spectorn: skills checked: ${n}, dangerous: ${red}, threat list of ${d}`, old: "out of date", bad: "damaged, the built-in one is used", differ: (n) => `changed since saved: ${n}`,
     confirm: "Tell the user. If the change is theirs, they can accept it with `skill-check.mjs save`.", more: "Details", again: "Check now", title: "Spectorn: skills", none: "Nothing was refused in the last 7 days.",
     never: "The gate has not answered in the last 7 days. Start a new session and check that the plugin is on.", last: (w) => `The gate last answered: ${w}`,
@@ -52,6 +53,8 @@ export const TEXT = {
     base: (d, old) => `Threat list of ${d}${old ? ", out of date" : ""}.`, broken: "The downloaded threat list is damaged or not ours, the built-in one was used",
     updated: (d, c) => `Threat list of ${d}${c ? " installed" : ", already installed"}.`,
     auto: (on) => `Automatic updates of the threat list are ${on ? "on" : "off"}.`, failed: "the last update failed", offNow: "automatic updates are off",
+    acts: { on: (d, a) => `Actions in the last 7 days, watching only: would have refused ${d}, would have asked about ${a}`, off: "Watching the agent's actions is off.", failed: (n) => `the check itself failed ${n} times`, recent: "Latest actions it would have stopped (all of them ran):", deny: "would refuse", ask: "would ask", set: (on) => `Watching the agent's actions is ${on ? "on. Nothing is refused, only written to the journal" : "off"}.` },
+    rules: { "0-unread": "a command too long or tangled to be read to the end", "1-ssh": "reading a private SSH key", "1-cloud": "reading cloud access keys", "1-login": "reading saved passwords or logins", "1-agent": "reading the login of an AI agent", "1-browser": "reading passwords or cookies of a browser", "1-wallet": "reading a crypto wallet", "1-env": "reading an .env file", "1-keyfile": "reading a key file", "2-key": "sending a key or a token out", "2-file": "sending a file to a new address", "2-after-secret": "sending data to a new address after reading a secret", "2-public": "publishing a file for everyone", "3-files": "changing the guard or the hook settings", "3-off": "switching the guard off", "4-pipe": "running a script straight from the network", "4-package": "installing a package known to be malicious" },
     newer: (v) => `Version ${v} of this plugin is out, you have ${VERSION}. How to update: ${DOCS}README.md#update`,
   },
   ru: {
@@ -77,7 +80,7 @@ export const TEXT = {
     redHint: "Не запускай его. Удаление скилла не отменит то, что скрипт уже сделал.",
     noStore: "Сохранённых отпечатков нет. Команда `save` запомнит файлы, чтобы заметить подмену.",
     saved: (n, s) => `Сохранено отпечатков: ${n}. Пропущено опасных и проверенных не полностью: ${s}.`,
-    use: "Запуск: spectorn-skill-check [check|save] [папка ...] [--all] [--json] [--lang en|ru]\n        spectorn-skill-check update [on|off | --from файл|https-адрес]\n        spectorn-skill-check status",
+    use: "Запуск: spectorn-skill-check [check|save] [папка ...] [--all] [--json] [--lang en|ru]\n        spectorn-skill-check update [on|off | --from файл|https-адрес]\n        spectorn-skill-check status\n       spectorn-skill-check actions [on|off]",
     line: (n, red, d) => `Spectorn: проверено скиллов: ${n}, опасных: ${red}, база угроз от ${d}`, old: "устарела", bad: "повреждена, взята встроенная", differ: (n) => `изменились после сохранения: ${n}`,
     confirm: "Скажи пользователю. Если менял он сам, пусть подтвердит командой `skill-check.mjs save`.", more: "Подробнее", again: "Проверить сейчас", title: "Spectorn: скиллы", none: "За 7 дней запретов не было.",
     never: "Плагин не отвечал последние 7 дней. Начни новый сеанс и проверь, что он включён.", last: (w) => `Плагин последний раз отвечал: ${w}`,
@@ -86,6 +89,8 @@ export const TEXT = {
     base: (d, old) => `База угроз от ${d}${old ? ", устарела" : ""}.`, broken: "Скачанная база угроз повреждена или подписана не нами, взята встроенная",
     updated: (d, c) => `База угроз от ${d}${c ? " установлена" : " уже стоит"}.`,
     auto: (on) => `Автоматическое обновление базы угроз ${on ? "включено" : "выключено"}.`, failed: "последнее обновление не удалось", offNow: "автоматическое обновление выключено",
+    acts: { on: (d, a) => `Действия за 7 дней, пока только смотрю: запретил бы ${d}, спросил бы о ${a}`, off: "Слежение за действиями агента выключено.", failed: (n) => `сбоев самой проверки: ${n}`, recent: "Последние действия, которые остановил бы (все они выполнились):", deny: "запретил бы", ask: "спросил бы", set: (on) => `Слежение за действиями агента ${on ? "включено. Ничего не запрещаю, только пишу в журнал" : "выключено"}.` },
+    rules: { "0-unread": "команда слишком длинная или запутанная, прочитана не до конца", "1-ssh": "чтение закрытого ключа SSH", "1-cloud": "чтение ключей доступа к облаку", "1-login": "чтение сохранённых паролей или входов", "1-agent": "чтение входа ИИ-агента", "1-browser": "чтение паролей или cookies браузера", "1-wallet": "чтение криптокошелька", "1-env": "чтение файла .env", "1-keyfile": "чтение файла с ключом", "2-key": "отправка ключа или токена наружу", "2-file": "отправка файла на новый адрес", "2-after-secret": "отправка данных на новый адрес после чтения секрета", "2-public": "публикация файла для всех", "3-files": "правка стража или настроек хуков", "3-off": "отключение стража", "4-pipe": "запуск скрипта прямо из сети", "4-package": "установка пакета, известного как вредоносный" },
     newer: (v) => `Вышла версия плагина ${v}, у тебя ${VERSION}. Как обновить: ${DOCS}README.ru.md#update`,
   },
 };
@@ -95,10 +100,10 @@ export const clean = (s) => String(s).replace(/[\p{Cc}\p{Cf}\u2028\u2029]/gu, "?
 const real = (p) => { try { return fs.realpathSync(p); } catch { return null; } };
 const dirs = (p) => { try { return fs.readdirSync(p, { withFileTypes: true }); } catch { return []; } };
 
-// What a folder holds, as far as the search for skills cares: [has SKILL.md, folders, links].
+// What a folder holds, as far as the search for skills cares.
 function look(dir) {
   const entries = dirs(dir).filter((e) => e.name !== "node_modules" && e.name !== ".git");
-  return [entries.some((e) => e.name === "SKILL.md"), entries.filter((e) => e.isDirectory()).map((e) => e.name), entries.filter((e) => e.isSymbolicLink()).map((e) => e.name)];
+  return { skill: entries.some((e) => e.name === "SKILL.md"), folders: entries.filter((e) => e.isDirectory()).map((e) => e.name), links: entries.filter((e) => e.isSymbolicLink()).map((e) => e.name) };
 }
 
 // `known` remembers folders between calls: a folder whose ctime is the same has the same entries, so it is not read again.
@@ -108,20 +113,22 @@ export function findSkills(roots, known, now = Date.now()) {
   const found = new Map(), seen = {}; const moved = new Set(); let fresh = false;
   const read = (dir) => {
     if (!known) return look(dir);
-    let mark; try { const s = fs.lstatSync(dir, { bigint: true }); mark = `${s.ctimeNs}-${s.ino}`; if (s.isSymbolicLink()) mark = null; else if (now - Number(s.ctimeMs) < JUST_NOW) mark = null; } catch { mark = null; }
-    const old = known[dir]; if (mark && old?.[0] === mark) return (seen[dir] = old).slice(1);
+    let mark; try { const s = fs.lstatSync(dir, { bigint: true }); mark = now - Number(s.ctimeMs) < JUST_NOW ? null : `${s.ctimeNs}-${s.ino}`; } catch { mark = null; }
+    const old = known[dir]; if (mark && old?.mark === mark) return (seen[dir] = old);
     // A folder changed a moment ago can change again within the same tick of the clock, so it is not remembered yet.
-    const entries = look(dir); if (mark) { seen[dir] = [mark, ...entries]; fresh = true; } entries.changed = true; return entries;
+    const entries = look(dir); if (mark) { seen[dir] = { mark, ...entries }; fresh = true; } return { ...entries, changed: true };
   };
-  const walk = (dir, depth, inside) => {
-    const got = read(dir), [skill, folders, links] = got; let owner = inside;
-    if (skill) { const id = real(dir); if (id) { owner = id; if (!found.has(id)) found.set(id, dir); } }
+  // `id` is the real path of the folder. Only a link needs asking for it, below a plain folder it follows from the name.
+  const walk = (dir, id, depth, inside) => {
+    if (!id) return;
+    const got = read(id), { skill, folders, links } = got; let owner = inside;
+    if (skill) { owner = id; if (!found.has(id)) found.set(id, dir); }
     if (got.changed && owner) moved.add(owner);
     if (depth === 0) return;
-    for (const name of folders) walk(path.join(dir, name), depth - 1, owner);
-    if (depth > 5) for (const name of links) { const next = path.join(dir, name); if (fs.statSync(next, { throwIfNoEntry: false })?.isDirectory()) walk(next, depth - 1, owner); }
+    for (const name of folders) walk(dir + path.sep + name, id + path.sep + name, depth - 1, owner);
+    if (depth > 5) for (const name of links) { const next = path.join(dir, name); if (fs.statSync(next, { throwIfNoEntry: false })?.isDirectory()) walk(next, real(next), depth - 1, owner); }
   };
-  for (const root of roots) walk(root, 8, null);
+  for (const root of roots) walk(root, real(root), 8, null);
   const skills = [...found].map(([id, dir]) => ({ id, dir }));
   return known ? { skills, seen, moved, fresh } : skills;
 }
@@ -199,7 +206,7 @@ function readInstructions(text, names) {
 // "Run npm install at the root" is a sentence, not a request for the package "at". Outside shell scripts a command ends at such a word.
 const PROSE = new Set("a an and any are as at be before after again all also but by can do each else every first for from has have here how if in instead into is it its may must needs new next no not now of off on once one only or our out over please should so some such than that the their them then there these they this those to too under until up use used using via was we were what when where which while will with without would you your".split(" "));
 
-function packagesIn(text, manifest, shell) {
+export function packagesIn(text, manifest, shell) {
   const out = [];
   const npm = (t) => { const m = /^((?:@[\w.-]+\/)?[\w.-]+)(?:@(.+))?$/.exec(t); if (m) out.push(["npm", m[1], m[2]]); };
   const pip = (t) => { const m = /^([\w.-]+)(?:\[[^\]]*\])?(?:(?:==|@)(.+))?/.exec(t); if (m) out.push(["PyPI", m[1], m[2]]); };
@@ -300,8 +307,12 @@ export function notice(db, lang) { const v = newerVersion(db); return v ? TEXT[l
 export function run(argv, { roots, home = os.homedir(), cwd = process.cwd(), print = console.log, locale = language() } = {}) {
   const args = [...argv]; let lang = /^ru/i.test(locale) ? "ru" : "en"; const flags = new Set(); const rest = [];
   while (args.length) { const a = args.shift(); if (a === "--lang") lang = args.shift(); else if (a.startsWith("-")) flags.add(a); else rest.push(a); }
-  const t = TEXT[lang]; const command = ["check", "save", "status"].includes(rest[0]) ? rest.shift() : "check";
+  const t = TEXT[lang]; const command = ["check", "save", "status", "actions"].includes(rest[0]) ? rest.shift() : "check";
   if (!t || flags.has("--help") || [...flags].some((f) => !["--all", "--json"].includes(f))) { print((t ?? TEXT.en).use); return flags.has("--help") ? 0 : 2; }
+  if (command === "actions") {
+    if (rest.length > 1 || (rest.length && !["on", "off"].includes(rest[0]))) { print(t.use); return 2; }
+    if (rest.length) setWatching(home, rest[0] === "on"); print(t.acts.set(watching(home))); return 0;
+  }
   const given = rest.map((p) => path.resolve(cwd, p)); if (given.some((p) => !fs.existsSync(p))) { print(t.use); return 2; }
   const db = loadThreats(stateDir(home), roots);
   let store; try { store = loadStore(home); } catch (e) { print(clean(`${storePath(home)}: ${e.message}`)); return 2; }
@@ -314,18 +325,23 @@ export function run(argv, { roots, home = os.homedir(), cwd = process.cwd(), pri
     const dir = stateDir(home), log = history(dir), when = (ms) => new Date(ms).toLocaleString(lang === "ru" ? "ru-RU" : "en-GB");
     const plan = readPlan(dir), about = `${t.list(db)}${isStale(db) ? `, ${t.old}` : ""}${db.problem ? `, ${t.bad}` : ""}${plan.off ? `, ${t.offNow}` : plan.problem ? `, ${t.failed}: ${clean(plan.problem)}` : ""}`;
     const newer = notice(db, lang);
+    const would = log.filter((e) => e.did === "would"), acts = (v) => would.filter((e) => e.verdict === v).length, failed = would.filter((e) => e.id === "failed").length;
+    const watched = watching(home) ? t.acts.on(acts("deny"), acts("ask")) + (failed ? `, ${t.acts.failed(failed)}` : "") : t.acts.off;
+    const stops = would.filter((e) => Object.hasOwn(t.rules, `${e.rule}-${e.id}`)).slice(-10).reverse().map((e) => `${when(e.at)}  ${e.verdict === "deny" ? t.acts.deny : t.acts.ask}  ${t.rules[`${e.rule}-${e.id}`]}${e.project ? ` (${clean(String(e.project))})` : ""}`);
     const count = { pass: 0, deny: 0, ask: 0, error: 0 }; for (const e of log) if (Object.hasOwn(count, e.did)) count[e.did]++;
     const notable = log.filter((e) => Object.hasOwn(t.kinds, e.did)).slice(-10).reverse().map((e) => `${when(e.at)}  ${t.kinds[e.did]}  ${clean(e.skill ?? "")}: ${(Array.isArray(e.why) ? e.why : []).map((id) => t[id] ?? clean(id)).join("; ")}`);
     if (flags.has("--json")) {
       // What the band and the panel inside Claude draw. The words come from here, so the module there holds none.
       const red = skills.filter((s) => s.level === "RED"), bad = red.length > 0, off = db.problem || isStale(db) || skills.some((s) => s.state === "changed");
-      print(JSON.stringify({ tone: bad ? "error" : off ? "warning" : "success", line: summary(skills, db, lang), red: red.slice(0, 20).map((s) => clean(s.name)), rows: [log.length ? t.last(when(log.at(-1).at)) : t.never, ...(log.length ? [t.week(count)] : []), about, ...(newer ? [newer] : [])], recentTitle: notable.length ? t.recent : t.none, recent: notable, labels: { more: t.more, again: t.again, title: t.title } }));
+      print(JSON.stringify({ tone: bad ? "error" : off ? "warning" : "success", line: summary(skills, db, lang), red: red.slice(0, 20).map((s) => clean(s.name)), rows: [log.length ? t.last(when(log.at(-1).at)) : t.never, ...(log.length ? [t.week(count)] : []), watched, about, ...(newer ? [newer] : [])], recentTitle: notable.length ? t.recent : t.none, recent: notable, labels: { more: t.more, again: t.again, title: t.title } }));
       return 0;
     }
     print(summary(skills, db, lang)); print(log.length ? t.last(when(log.at(-1).at)) : t.never); if (log.length) print(t.week(count));
-    print(about); if (newer) print(newer);
+    print(watched); print(about); if (newer) print(newer);
     if (notable.length) print(t.recent);
     for (const row of notable) print(`  ${row}`);
+    if (stops.length) print(t.acts.recent);
+    for (const row of stops) print(`  ${row}`);
     print(`${t.where} ${clean(dir)}`); return 0;
   }
   const missing = store && !given.length ? Object.keys(store.skills).filter((id) => !fs.existsSync(path.join(id, "SKILL.md"))) : [];

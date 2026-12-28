@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { language, note, prune } from "./journal.mjs";
 import { TEXT, compare, defaultRoots, findSkills, loadStore, notice, scanSkill, stamp, stateDir, summary } from "./skill-check.mjs";
 import { claimUpdate, databaseId, loadThreats, sha256 } from "./threats.mjs";
+import { forget, watch } from "./watch.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ENGINE = ["skill-check.mjs", "threats.mjs", "gate.mjs"].map((f) => sha256(fs.readFileSync(path.join(HERE, f)))).join("").slice(0, 192);
@@ -79,6 +80,8 @@ export function decide(input, { home = os.homedir(), roots, lang: speak = "en", 
     return { systemMessage: reason, hookSpecificOutput: { hookEventName: event, permissionDecision: "deny", permissionDecisionReason: reason } };
   };
   const command = input.tool_input?.command, called = input.command_name ?? (input.tool_name === "Skill" ? input.tool_input?.skill : null);
+  // The rules for actions see every call, also those that only look: reading a key is looking. They write down, they refuse nothing.
+  if (event === "PreToolUse") watch(input, { home, roots, agent });
   // Looking at files is allowed whatever the verdict, so it does not wait for one.
   if (event === "PreToolUse" && !called && typeof command === "string" && onlyLooks(command)) return null;
   const hits = typeof command === "string" ? reach(command, cwd) : null, name = called && String(called).replace(/^\//, "").split(":").pop();
@@ -86,7 +89,7 @@ export function decide(input, { home = os.homedir(), roots, lang: speak = "en", 
   const names = new Set(event === "UserPromptSubmit" ? [...String(input.prompt ?? "").matchAll(/\$([\w.:-]+)/g)].map((m) => m[1].split(":").pop().replace(/[.-]+$/, "")) : []);
   const skills = survey(home, cwd, roots, event === "SessionStart" ? undefined : (s) => s.name === name || names.has(s.name) || Boolean(hits?.(s, { broad: true })), now);
   if (event === "SessionStart") {
-    words(); prune(stateDir(home)); const saved = loadStore(home)?.skills ?? {}; const db = loadThreats(stateDir(home), roots); did("session");
+    words(); prune(stateDir(home)); forget(home); const saved = loadStore(home)?.skills ?? {}; const db = loadThreats(stateDir(home), roots); did("session");
     for (const s of skills) if (saved[s.id] && compare(saved[s.id], s.prints).length) s.state = "changed";
     // One line even when all is well: silence would look the same as a plugin that did not load.
     const line = summary(skills, db, lang); const red = skills.filter((s) => s.level === "RED");
@@ -130,8 +133,10 @@ export function refresh(home, { roots, start = spawn } = {}) {
 }
 
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  // `watch` is for tools that only the watching rules look at, so nothing that goes wrong there may stop the tool.
+  if (process.argv[2] === "watch") try { watch(JSON.parse(fs.readFileSync(0, "utf8")), { home: os.homedir(), agent: process.argv[3] === "codex" ? "codex" : "claude" }); } catch { /* not our input */ }
   // A failed check refuses: 2 blocks in both agents, while any other code would let Codex go on.
-  try {
+  else try {
     const input = JSON.parse(fs.readFileSync(0, "utf8"));
     const answer = decide(input, { lang: language, agent: process.argv[2] === "codex" ? "codex" : "claude" });
     if (answer) console.log(JSON.stringify(answer));
