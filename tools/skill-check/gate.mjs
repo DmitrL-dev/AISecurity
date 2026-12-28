@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Hook for Claude Code and Codex. Runs before a skill loads and before a command starts, and refuses dangerous skills.
+import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { language, note, prune } from "./journal.mjs";
 import { TEXT, compare, defaultRoots, findSkills, loadStore, scanSkill, stamp, stateDir, summary } from "./skill-check.mjs";
-import { databaseId, loadThreats, sha256 } from "./threats.mjs";
+import { claimUpdate, databaseId, loadThreats, sha256 } from "./threats.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ENGINE = ["skill-check.mjs", "threats.mjs", "gate.mjs"].map((f) => sha256(fs.readFileSync(path.join(HERE, f)))).join("").slice(0, 192);
@@ -21,13 +22,13 @@ function readCache(file, key) {
   return {};
 }
 
-export function survey(home, cwd, keys) {
+export function survey(home, cwd, roots) {
   const dir = stateDir(home), file = path.join(dir, "cache.json"), key = sha256(`${ENGINE}\n${databaseId(dir)}`);
   const cache = readCache(file, key), next = {}; let db = null, fresh = false;
   for (const { id, dir: where } of findSkills(defaultRoots(home, cwd))) {
     const mark = stamp(id); let row = cache[id];
     if (row?.mark !== mark) {
-      db ??= loadThreats(dir, keys); const r = scanSkill(id, db); fresh = true;
+      db ??= loadThreats(dir, roots); const r = scanSkill(id, db); fresh = true;
       row = { mark, level: r.level, complete: r.complete, signs: r.signs.map((s) => s.id), prints: r.prints, scripts: Object.keys(r.prints).filter((f) => /\.\w+$/.test(f) && !/\.(?:md|txt|json|ya?ml|html|css|svg|png|jpe?g)$/i.test(f)).map((f) => path.posix.basename(f)) };
     }
     next[id] = row; row.where = where;
@@ -53,7 +54,7 @@ export function touches(skill, command, cwd, { broad = false } = {}) {
   return words.some((w) => skill.scripts.includes(w.split("/").pop())) || /\bskills\/[^\s]*[*?[{$]/.test(text) || (/\bcd\b/.test(text) && words.includes(skill.name));
 }
 
-export function decide(input, { home = os.homedir(), keys, lang = "en", agent = "claude" } = {}) {
+export function decide(input, { home = os.homedir(), roots, lang = "en", agent = "claude" } = {}) {
   const did = (what, s, why) => note(stateDir(home), { did: what, ...(s && { skill: label(s.name), why }) });
   const event = input.hook_event_name, cwd = input.cwd || process.cwd(), t = TEXT[lang];
   const why = (s) => s.signs.filter((id) => t[id]).map((id) => t[id]).join("; ");
@@ -66,9 +67,9 @@ export function decide(input, { home = os.homedir(), keys, lang = "en", agent = 
   const command = input.tool_input?.command, called = input.command_name ?? (input.tool_name === "Skill" ? input.tool_input?.skill : null);
   // Looking at files is allowed whatever the verdict, so it does not wait for one.
   if (event === "PreToolUse" && !called && typeof command === "string" && onlyLooks(command)) return null;
-  const skills = survey(home, cwd, keys);
+  const skills = survey(home, cwd, roots);
   if (event === "SessionStart") {
-    prune(stateDir(home)); const saved = loadStore(home)?.skills ?? {}; const db = loadThreats(stateDir(home), keys); did("session");
+    prune(stateDir(home)); const saved = loadStore(home)?.skills ?? {}; const db = loadThreats(stateDir(home), roots); did("session");
     for (const s of skills) if (saved[s.id] && compare(saved[s.id], s.prints).length) s.state = "changed";
     // One line even when all is well: silence would look the same as a plugin that did not load.
     const line = summary(skills, db, lang); const red = skills.filter((s) => s.level === "RED");
@@ -103,10 +104,21 @@ export function decide(input, { home = os.homedir(), keys, lang = "en", agent = 
   return { hookSpecificOutput: { hookEventName: event, permissionDecision: "ask", permissionDecisionReason: reason } };
 }
 
+// The download runs on its own, so a slow network never holds up a session, and a failure changes no verdict.
+export function refresh(home, { roots, start = spawn } = {}) {
+  try {
+    if (!claimUpdate(stateDir(home), { roots })) return false;
+    const child = start(process.execPath, [path.join(HERE, "skill-check.mjs"), "update", "--auto"], { cwd: home, detached: true, stdio: "ignore", windowsHide: true });
+    child.on("error", () => {}); child.unref(); return true;
+  } catch { return false; }
+}
+
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   // A failed check refuses: 2 blocks in both agents, while any other code would let Codex go on.
   try {
-    const answer = decide(JSON.parse(fs.readFileSync(0, "utf8")), { lang: language(), agent: process.argv[2] === "codex" ? "codex" : "claude" });
+    const input = JSON.parse(fs.readFileSync(0, "utf8"));
+    const answer = decide(input, { lang: language(), agent: process.argv[2] === "codex" ? "codex" : "claude" });
     if (answer) console.log(JSON.stringify(answer));
+    if (input.hook_event_name === "SessionStart") refresh(os.homedir());
   } catch (e) { note(stateDir(os.homedir()), { did: "error", why: [String(e.message).slice(0, 200)] }); console.error(`Spectorn: the skill check failed, so nothing runs. ${e.message}`); process.exitCode = 2; }
 }

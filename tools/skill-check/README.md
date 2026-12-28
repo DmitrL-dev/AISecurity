@@ -29,6 +29,8 @@ It finds skills of Claude Code, Codex, Cursor and other agents in your home fold
 | `node skill-check.mjs save` | Remember fingerprints, so a later change is noticed |
 | `node skill-check.mjs --all` | Also list the skills where nothing was found |
 | `node skill-check.mjs status` | What the plugin checked and refused |
+| `node skill-check.mjs update` | Get the latest threat list now |
+| `node skill-check.mjs update off` | Stop automatic updates; `update on` brings them back |
 
 Exit code: `0` nothing found and nothing changed, `1` a dangerous or changed skill, `2` something could not be
 checked. After `save`, `1` means some skills were left out.
@@ -85,11 +87,24 @@ One sign is not enough, because each has honest uses. Red needs a chain:
 - It reads commands as text. A skill downloaded and started by one command, or a cleverly hidden path, gets past it.
 - It checks skills. Instructions in a repository's own `CLAUDE.md`, `AGENTS.md` or `.cursorrules` are not checked.
 - Fingerprints help only if saved before the first run. A program with your rights can change them too.
-- The threat list is built in and gets newer only with a newer version of this tool. `update` has no address yet.
+- The threat list holds public records only: malicious npm and PyPI packages from
+  [OpenSSF](https://github.com/ossf/malicious-packages) and indicators from published research. A new threat is
+  missed until somebody has reported it.
+
+## Threat list updates
+
+With the plugin on, the list is refreshed in the background when a session starts, at most once a day. The file
+(about 2 MB) comes from `spectorn.ai`, or from this repository's releases if that fails or lags behind. An update is
+used only if two signatures match, and an older list never replaces a newer one. If updates keep failing, the last
+list stays in use and after 14 days the status line calls it out of date.
+
+A signed list is data and cannot run code. [How it is built and signed](scripts/README.md).
 
 ## Your data
 
-The check sends nothing anywhere. Fingerprints, a cache and a 30-day journal of decisions stay in
+Your skills, their names and the results stay on your computer. The only request is the download of the threat list:
+it carries no account, no identifier and nothing about your skills, but the server sees your IP address, as with any
+download. Fingerprints, a cache and a 30-day journal of decisions stay in
 `~/.spectorn-skill-check`. The journal never contains the text of your commands.
 
 ## Run the tests
