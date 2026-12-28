@@ -61,6 +61,14 @@ export function openDatabase(bytes, roots = ROOT_KEYS) {
   return { ...db, key: key.number, key_until: key.not_after };
 }
 
+// The list also names the newest version of the plugin. It ends up in front of the user, so nothing but three numbers passes.
+export const VERSION = (() => { try { return JSON.parse(fs.readFileSync(new URL("package.json", import.meta.url), "utf8")).version; } catch { return null; } })();
+const numbers = (v) => (text(v) && /^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(v) ? v.split(".").map(Number) : null);
+export function newerVersion(db, own = VERSION) {
+  const a = numbers(db.plugin), b = numbers(own); if (!a || !b) return null;
+  const i = a.findIndex((n, k) => n !== b[k]); return i >= 0 && a[i] > b[i] ? db.plugin : null;
+}
+
 const merge = (db) => ({ ...db, hashes: { ...BUILTIN.hashes, ...db.hashes }, strings: { ...BUILTIN.strings, ...db.strings } });
 export function loadThreats(dir, roots = ROOT_KEYS) {
   const file = path.join(dir, "threats.json");

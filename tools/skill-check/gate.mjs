@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { language, note, prune } from "./journal.mjs";
-import { TEXT, compare, defaultRoots, findSkills, loadStore, scanSkill, stamp, stateDir, summary } from "./skill-check.mjs";
+import { TEXT, compare, defaultRoots, findSkills, loadStore, notice, scanSkill, stamp, stateDir, summary } from "./skill-check.mjs";
 import { claimUpdate, databaseId, loadThreats, sha256 } from "./threats.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -73,11 +73,12 @@ export function decide(input, { home = os.homedir(), roots, lang = "en", agent =
     for (const s of skills) if (saved[s.id] && compare(saved[s.id], s.prints).length) s.state = "changed";
     // One line even when all is well: silence would look the same as a plugin that did not load.
     const line = summary(skills, db, lang); const red = skills.filter((s) => s.level === "RED");
-    if (!red.length) return { systemMessage: line };
+    const newer = notice(db, lang), tell = (s) => (newer ? `${s}. ${newer}` : s);
+    if (!red.length) return { systemMessage: tell(line) };
     const names = red.slice(0, 10).map((s) => label(s.name)).join(", ");
     const more = agent === "codex" ? `node "${path.join(HERE, "skill-check.mjs")}" status` : "/spectorn-skill-gate:status";
     const text = `${line}. ${lang === "ru" ? `Запуск запрещён: ${names}. Подробности покажет ${more}` : `Blocked: ${names}. Details: ${more}`}`;
-    return { systemMessage: text, hookSpecificOutput: { hookEventName: event, additionalContext: text } };
+    return { systemMessage: tell(text), hookSpecificOutput: { hookEventName: event, additionalContext: text } };
   }
   if (event === "UserPromptSubmit") {
     // Codex calls a skill by $name in the prompt.

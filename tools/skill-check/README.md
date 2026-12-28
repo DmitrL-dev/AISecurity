@@ -100,6 +100,27 @@ list stays in use and after 14 days the status line calls it out of date.
 
 A signed list is data and cannot run code. [How it is built and signed](scripts/README.md).
 
+<a id="update"></a>
+
+## Update the plugin
+
+The threat list updates itself, the plugin does not. When a newer version is out, the line at the start of a session
+says so. The newest version number comes inside the signed list, so there is no extra request.
+
+**Claude Code**, then start a new session:
+
+```bash
+claude plugin marketplace update aisecurity
+claude plugin update spectorn-skill-gate@aisecurity
+```
+
+**Codex**, then trust the hooks again, because until then the plugin protects nothing there:
+
+```bash
+codex plugin marketplace upgrade aisecurity
+codex plugin add spectorn-skill-gate@aisecurity
+```
+
 ## Your data
 
 Your skills, their names and the results stay on your computer. The only request is the download of the threat list:
