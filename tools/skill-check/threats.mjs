@@ -5,9 +5,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import zlib from "node:zlib";
 
-// The owner's root public key goes here before the first release. While the list is empty, nothing is downloaded or accepted.
-// The root key stays offline and only vouches for a working key, which signs the daily list for a limited time.
-export const ROOT_KEYS = [];
+// The public half of the owner's root key. The key itself stays offline and only vouches for a working key,
+// which signs the daily list for a limited time. With an empty list nothing would be downloaded or accepted.
+export const ROOT_KEYS = [
+  `-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAcWYkD8taxKAYCZbFDkVywbn2qfQzSxdEf0id5P69gxU=
+-----END PUBLIC KEY-----`,
+];
 export const UPDATE_URLS = [
   "https://spectorn.ai/skill-check/threats.json",
   "https://github.com/DmitrL-dev/AISecurity/releases/download/skill-check-threats/threats.json",

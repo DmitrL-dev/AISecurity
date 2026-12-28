@@ -1,7 +1,7 @@
 // The gate is judged by what it answers Claude Code. Nothing here runs a skill.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { generateKeyPairSync } from "node:crypto";
+import { createPublicKey, generateKeyPairSync } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -10,7 +10,7 @@ import { afterEach, beforeEach, test } from "node:test";
 import { decide, refresh } from "../gate.mjs";
 import { history, language, note, prune } from "../journal.mjs";
 import { findSkills, run, scanSkill, stateDir, update } from "../skill-check.mjs";
-import { BUILTIN, UPDATE_URLS, autoUpdate, claimUpdate, isStale, loadThreats, openDatabase, readPlan, updateThreats } from "../threats.mjs";
+import { BUILTIN, ROOT_KEYS, UPDATE_URLS, autoUpdate, claimUpdate, isStale, loadThreats, openDatabase, readPlan, updateThreats } from "../threats.mjs";
 import { certify, objections, signDatabase } from "../scripts/db.mjs";
 
 const DAY = 86_400_000, HOUR = 3_600_000;
@@ -192,6 +192,7 @@ test("a feed that shrank, exploded or calls a famous package malicious is not pu
 });
 
 test("the published versions agree", () => {
+  assert.ok(ROOT_KEYS.length); for (const k of ROOT_KEYS) assert.equal(createPublicKey(k).asymmetricKeyType, "ed25519"); // without a key there are no updates
   const read = (f) => JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", f), "utf8")).version;
   assert.equal(read(".claude-plugin/plugin.json"), read("package.json")); assert.equal(read(".codex-plugin/plugin.json"), read("package.json"));
 });
