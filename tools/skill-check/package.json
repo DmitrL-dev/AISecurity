@@ -1,6 +1,6 @@
 {
   "name": "spectorn-skill-check",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "description": "Lists the agent skills installed on this machine, looks for loader behaviour, and reports files that changed.",
   "type": "module",
@@ -11,7 +11,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test test/skill-check.test.mjs test/gate.test.mjs"
+    "test": "node --test test/skill-check.test.mjs test/gate.test.mjs test/quick.test.mjs test/actions.test.mjs"
   },
   "license": "Apache-2.0"
 }

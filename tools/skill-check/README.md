@@ -29,6 +29,7 @@ It finds skills of Claude Code, Codex, Cursor and other agents in your home fold
 | `node skill-check.mjs save` | Remember fingerprints, so a later change is noticed |
 | `node skill-check.mjs --all` | Also list the skills where nothing was found |
 | `node skill-check.mjs status` | What the plugin checked and refused |
+| `node skill-check.mjs actions off` | Stops watching what the agent does, `actions on` starts again |
 | `node skill-check.mjs update` | Get the latest threat list now |
 | `node skill-check.mjs update off` | Stop automatic updates; `update on` brings them back |
 
@@ -67,6 +68,34 @@ Trust them in **Settings > Hooks** or with `/hooks`, and again after every updat
 question, so a changed skill is refused until you `save` it. If a check takes longer than 30 seconds, Codex lets
 the command through.
 
+## Watch what the agent does
+
+The plugin also reads each action before it runs and writes down the ones worth stopping. **For now it only watches:
+nothing here is refused, and every action runs.** Look at `status` after a few days to see what it would have stopped.
+
+| It notices | Later it would |
+| --- | --- |
+| Reading private SSH keys, cloud keys, saved passwords, browser logins, crypto wallets, the logins of AI agents | refuse |
+| Reading an `.env` file or a key file | ask |
+| A key or token sent anywhere but its own service | refuse |
+| A file sent to a new address, or any data sent to one after the session has read a secret | ask |
+| A file published for everyone | ask |
+| Changes to this plugin or to the agents' hook settings | ask |
+| A script run straight from the network | ask |
+| Installing a package from the threat list | refuse |
+
+An address is new if it is not local, not a remote of the project's Git repository, not a known SSH host, and no file
+has been sent there before. Turn this off with `node skill-check.mjs actions off`.
+
+What it does not see:
+
+- A command is read as text. A program that opens a key by itself gets past, and so does a path put together while the
+  program runs. The sandbox of the agent is the real border, turn it on.
+- A file you add to the prompt yourself with `@`.
+- In Codex: input typed into a program that is already running, and its built-in web search.
+- What a remote command does on the server: `ssh host 'cat .env'`.
+- Packages that a plain `npm install` or `pip install -r` takes from a file: only names in the command are checked.
+
 ## When it turns red
 
 One sign is not enough, because each has honest uses. Red needs a chain:
@@ -85,7 +114,7 @@ One sign is not enough, because each has honest uses. Red needs a chain:
 - It was tested on harmless mock-ups, not on live malware. **We have not measured what share of attacks it catches.**
 - It misses code split into pieces or packed another way, a plain unpacked stealer, and harm written as ordinary prose.
 - It reads commands as text. A skill downloaded and started by one command, or a cleverly hidden path, gets past it.
-- It checks skills. Instructions in a repository's own `CLAUDE.md`, `AGENTS.md` or `.cursorrules` are not checked.
+- It checks skills and actions. Instructions in a repository's own `CLAUDE.md`, `AGENTS.md` or `.cursorrules` are not checked.
 - Fingerprints help only if saved before the first run. A program with your rights can change them too.
 - The threat list holds public records only: malicious npm and PyPI packages from
   [OpenSSF](https://github.com/ossf/malicious-packages) and indicators from published research. A new threat is
@@ -127,6 +156,8 @@ Your skills, their names and the results stay on your computer. The only request
 it carries no account, no identifier and nothing about your skills, but the server sees your IP address, as with any
 download. Fingerprints, a cache and a 30-day journal of decisions stay in
 `~/.spectorn-skill-check`. The journal never contains the text of your commands.
+For actions it keeps the rule, the time, the agent and the name of the project folder. Addresses that files were sent to are
+kept as hashes.
 
 ## Run the tests
 

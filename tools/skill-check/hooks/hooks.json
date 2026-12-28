@@ -1,5 +1,5 @@
 {
-  "description": "Checks agent skills before they load and before their scripts start",
+  "description": "Checks agent skills before they load, and watches what the agent reads, sends and installs",
   "hooks": {
     "SessionStart": [
       {
@@ -60,6 +60,20 @@
             ],
             "timeout": 30,
             "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Grep|Edit|Write|MultiEdit|NotebookEdit|WebFetch|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/gate.mjs",
+              "watch"
+            ],
+            "timeout": 10
           }
         ]
       }
